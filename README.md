@@ -1,50 +1,52 @@
-# 🛡️ Inspect Caller
+# 🛡️ INSPECT CALLER
 
 ### Global Digital Fraud Intelligence & Protection Platform
 
-Inspect Caller is a Bangladesh-origin startup vision focused on building a global digital fraud intelligence and protection ecosystem.
+Inspect Caller is a Bangladesh-origin technology initiative focused on building a global digital fraud intelligence and protection platform.
 
-Our goal is to help people identify suspicious digital activity, understand potential risks, report scams, and access responsible fraud-response tools from one platform.
+Our mission is to help people identify suspicious digital activity, understand potential risks, report scams, and access responsible fraud-protection tools.
 
 ---
 
-## 🚀 Vision
+## 🚀 Our Vision
 
-> **“Building technology that helps people recognize digital threats before they become victims.”**
+> Building technology that helps people recognize digital threats before they become victims.
 
-Our long-term vision is to make the digital world safer by connecting users, AI-assisted analysis, fraud intelligence, reporting systems, and responsible security partnerships.
+We aim to create a safer digital environment through AI-assisted analysis, fraud intelligence, user reporting, and responsible security partnerships.
 
 ---
 
 ## 🎯 The Problem
 
-Digital fraud is growing across:
+Digital fraud affects individuals, families, businesses, and organizations worldwide.
 
-- Phishing & fake websites
+Common threats include:
+
+- Phishing and fake websites
 - Scam phone numbers
-- Fake social-media profiles
-- Investment & financial scams
+- Fake social media profiles
+- Investment and financial scams
 - Fake online stores
 - Job scams
 - Romance scams
-- QR scams
+- QR-code scams
 - Fake emails and messages
 - Identity-related fraud
-- Online extortion and other digital threats
+- Other forms of online deception
 
-Victims often do not have a simple way to analyze suspicious information or report incidents in an organized manner.
+People need accessible tools to examine suspicious information and report possible fraud.
 
 ---
 
 ## 💡 Our Solution
 
-Inspect Caller aims to provide a unified platform for:
+Inspect Caller aims to bring multiple fraud-awareness and protection tools together in one platform.
 
 - 🔎 Suspicious URL analysis
 - 📞 Phone-number checking
 - 📧 Email checking
 - 🤖 AI-assisted scam analysis
-- 📷 QR scanning
+- 📷 QR-code scanning
 - 🚨 Scam reporting
 - 📊 Fraud intelligence
 - 🌐 Global scam awareness
@@ -53,104 +55,103 @@ Inspect Caller aims to provide a unified platform for:
 
 ---
 
-## 🧩 Core Platform
+## 🧩 Core Platform Features
 
 | Feature | Purpose |
 |---|---|
-| URL Scanner | Analyze suspicious websites |
-| Phone Checker | Check available fraud intelligence |
-| Email Checker | Analyze suspicious email information |
-| AI Chat | AI-assisted scam analysis |
-| QR Scanner | Inspect QR destinations |
-| Facebook Scanner | Authorized public-data intelligence |
-| Telegram Scanner | Authorized security/reporting integrations |
-| WhatsApp Scanner | Authorized security/reporting integrations |
-| Scam Report | Submit suspected fraud incidents |
-| Dashboard | Manage user activity |
+| URL Scanner | Analyze suspicious website links |
+| Phone Checker | Check available phone-number fraud information |
+| Email Checker | Examine suspicious email information |
+| AI Chat | AI-assisted scam awareness and analysis |
+| QR Scanner | Inspect QR-code destinations |
+| Facebook Scanner | Support authorized public-information checks |
+| Telegram Scanner | Support authorized security and reporting workflows |
+| WhatsApp Scanner | Support authorized security and reporting workflows |
+| Scam Report | Submit suspected fraud reports |
+| User Dashboard | Manage user activity |
 | Admin Panel | Platform administration |
 
 ---
 
 ## 🧠 Technology
 
-The prototype is designed around:
+The platform prototype is designed using:
 
 - HTML5
 - CSS3
 - JavaScript
 - Firebase
 - Firebase Authentication
-- Firestore
-- AI/API integrations
-- Secure API architecture
-- Responsive web design
+- Cloud Firestore
+- AI and API integrations
+- Responsive web technologies
 
 ---
 
 ## 🔐 Privacy & Security
 
-Inspect Caller is designed with privacy and responsible data handling in mind.
+Privacy and responsible data handling are important principles of Inspect Caller.
 
-The platform will only use data that is:
+The platform is intended to use information that is:
 
 - Publicly available
-- User-provided
-- Authorized through official APIs
+- Provided by the user
+- Accessed through authorized APIs
 - Legally accessible
-- Required for the specific security function
+- Necessary for the requested security function
 
-Private government databases, National ID records, SIM-registration records, private account information, or other restricted information will not be exposed without appropriate authorization and legal access.
+Inspect Caller does not claim unauthorized access to private government, banking, telecommunications, National ID, SIM-registration, or private social-media databases.
 
 ---
 
 ## 🚨 Scam Reporting
 
-Users can submit information related to suspected scams, including:
+Users may submit information about suspected scams, such as:
 
-- Suspicious URLs
+- Suspicious website links
 - Phone numbers
 - Email addresses
-- Social-media pages
+- Social media pages
 - Transaction information
 - Screenshots
-- Other supporting evidence
+- Supporting evidence
 
-Reports are intended to support investigation, awareness and responsible reporting.
+Reports are intended to support awareness, review, and responsible reporting.
 
-**Inspect Caller does not independently determine criminal guilt or guarantee legal action.**
+Inspect Caller does not independently determine criminal guilt or guarantee legal action.
 
 ---
 
 ## 🌍 Global Vision
 
-Inspect Caller is being developed with a global vision.
+Inspect Caller is being developed in Bangladesh with a global vision.
 
-The long-term platform may support integrations with authorized:
+Potential future partnerships and integrations may include:
 
-- Security services
-- Fraud databases
+- Cybersecurity organizations
 - Financial institutions
 - E-commerce platforms
 - Social platforms
 - Messaging platforms
-- Government or law-enforcement systems
-- Cybersecurity organizations
+- Government organizations
+- Law-enforcement agencies
+- Authorized fraud-intelligence services
 
-Any such integration will depend on official API access, agreements, applicable laws and technical feasibility.
+All integrations will depend on official access, applicable laws, agreements, and technical feasibility.
 
 ---
 
 ## 👥 Leadership
 
+### Sornika Sayoni Trisha
+**Chairman**
+
+Providing organizational leadership and supporting the strategic direction and corporate development of Inspect Caller.
+
 ### Mohammad Sajedur Rahman Biplob
 **Founder & CEO**
 
-Leading Inspect Caller's vision, product direction and global anti-fraud technology strategy.
-
-### Sornika Sayoni Trisha 
-**Chairmen & Co-Founder **
-
-Supporting operations, team coordination, growth and platform development.
+Leading the vision, product strategy, innovation, development, and global digital fraud intelligence direction of Inspect Caller.
 
 ---
 
@@ -158,7 +159,7 @@ Supporting operations, team coordination, growth and platform development.
 
 **Bangladesh**
 
-Inspect Caller is being developed from Bangladesh with a global technology vision.
+Inspect Caller is a Bangladesh-origin technology initiative with an ambition to serve users globally.
 
 ---
 
@@ -166,76 +167,76 @@ Inspect Caller is being developed from Bangladesh with a global technology visio
 
 **Pre-Launch / Prototype**
 
-Current focus:
+Current priorities:
 
 - Product validation
 - Prototype development
 - Core platform architecture
 - Security research
 - AI integration
-- User experience
+- User experience improvement
 - Fraud reporting workflow
 - Future partnership preparation
 
 ---
 
-## 💼 Business Model
+## 💼 Potential Business Model
 
-Potential future revenue streams include:
+Possible future revenue streams include:
 
 - Freemium user plans
 - Premium subscriptions
-- B2B security services
+- Business-to-business security services
 - API services
 - Enterprise integrations
-- B2G partnerships
-- Security intelligence services
+- Authorized institutional partnerships
+- Fraud-intelligence services
+
+These are planned possibilities and are not claims of currently available paid services.
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ Product Roadmap
 
 ### Phase 1 — Prototype
 - Core website
-- Authentication
+- User authentication
 - Scanner interfaces
 - Reporting system
 - Customer support
 
 ### Phase 2 — MVP
 - AI integration
-- Database intelligence
-- Real user accounts
-- Improved reporting
+- Authorized intelligence sources
+- User accounts
+- Improved reporting workflow
 - Security monitoring
 
 ### Phase 3 — Growth
-- B2B integrations
+- Business integrations
 - Enterprise services
-- Global expansion
-- Authorized data partnerships
+- Authorized partnerships
+- International expansion
 
 ### Phase 4 — Global Platform
 - International fraud intelligence
-- Large-scale security partnerships
-- Advanced AI systems
+- Advanced AI-assisted analysis
 - Global reporting ecosystem
+- Large-scale security partnerships
 
 ---
 
 ## ⚠️ Prototype Notice
 
-This repository represents an early-stage startup prototype.
+Inspect Caller is an early-stage project.
 
-Some scanners, intelligence results, API integrations and security features may currently operate in **demo/simulated mode** until the required authorized APIs, databases and infrastructure are connected.
+Some scanners, analysis results, and integrations may be limited, simulated, or unavailable until the required authorized APIs, databases, and infrastructure are connected.
 
-The prototype must not be interpreted as having access to private government, banking, social-media or telecommunications databases.
+The prototype should not be interpreted as having access to private government, banking, telecommunications, or social-media databases.
 
 ---
 
-## 📄 Legal
-
-Please review:
+## 📄 Legal & Policies
 
 - [Privacy Policy](privacy-policy.html)
 - [Terms & Conditions](terms.html)
@@ -246,12 +247,17 @@ Please review:
 
 ## 📧 Contact
 
-**CHAIRMAN & CEO:**  
-Sornika Sayoni Trisha 
+**Chairman:**  
+Sornika Sayoni Trisha
+
+**Founder & CEO:**  
 Mohammad Sajedur Rahman Biplob
 
 **Email:**  
 rbiplob1005@gmail.com
+
+**Website:**  
+https://inspectcaller.github.io/inspectcaller/
 
 ---
 
@@ -259,7 +265,7 @@ rbiplob1005@gmail.com
 
 **Detect. Understand. Report. Protect.**
 
-### Make the digital world safer for everyone.
+### Making the digital world safer for everyone.
 
 ---
 
