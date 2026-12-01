@@ -1,356 +1,437 @@
-let scanner = null;
-let lastScan = "";
+
+"use strict";
+
+/* =====================================
+   INSPECT CALLER - GLOBAL SCRIPT
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* GLOBAL CONFIGURATION */
+
+    const CONFIG = {
+        websiteName: "INSPECT CALLER",
+        home: "index.html",
+        login: "login.html",
+        register: "register.html",
+        dashboard: "dashboard.html",
+        privacy: "privacy-policy.html",
+        cookie: "cookie-policy.html"
+    };
 
 
-/* =========================
-   CAMERA SCANNER
-========================= */
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
 
-function startScanner() {
+    const menuButton = document.getElementById("menuToggle");
+    const navigation = document.getElementById("mainNav");
 
-  if (scanner) {
-    scanner.clear().catch(() => {});
-  }
+    if (menuButton && navigation) {
 
-  scanner = new Html5Qrcode("reader");
+        menuButton.addEventListener("click", function () {
 
-  document.getElementById("status").textContent =
-    "📷 Starting camera...";
+            const isOpen = navigation.classList.toggle("active");
 
-  scanner.start(
-    { facingMode: "environment" },
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
-    {
-      fps: 10,
-      qrbox: {
-        width: 250,
-        height: 250
-      }
-    },
+        });
 
-    function (decodedText) {
+        navigation.querySelectorAll("a").forEach(function (link) {
 
-      if (decodedText === lastScan) {
-        return;
-      }
+            link.addEventListener("click", function () {
 
-      lastScan = decodedText;
+                navigation.classList.remove("active");
 
-      stopScanner();
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-      analyzeQR(decodedText);
-    },
+            });
 
-    function () {
-      // Continuous scan errors ignored.
-    }
-
-  ).then(() => {
-
-    document.getElementById("status").textContent =
-      "Point the camera at a QR code.";
-
-  }).catch(() => {
-
-    document.getElementById("status").textContent =
-      "Camera permission is required.";
-
-  });
-}
-
-
-/* =========================
-   STOP CAMERA
-========================= */
-
-function stopScanner() {
-
-  if (!scanner) {
-    return;
-  }
-
-  scanner.stop().catch(() => {});
-}
-
-
-/* =========================
-   IMAGE QR SCANNER
-========================= */
-
-document
-  .getElementById("file")
-  .addEventListener("change", async function (event) {
-
-    const file = event.target.files[0];
-
-    if (!file) {
-      return;
-    }
-
-    try {
-
-      const imageScanner =
-        new Html5Qrcode("reader");
-
-      const decoded =
-        await imageScanner.scanFile(file, true);
-
-      analyzeQR(decoded);
-
-      imageScanner.clear();
-
-    } catch (error) {
-
-      document.getElementById("status").textContent =
-        "❌ No readable QR code found.";
+        });
 
     }
 
-  });
+
+    /* =====================================
+       ACTIVE NAVIGATION
+    ===================================== */
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop() || "index.html";
+
+    document.querySelectorAll("nav a").forEach(function (link) {
+
+        const href = link.getAttribute("href");
+
+        if (href === currentPage) {
+
+            link.classList.add("active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
 
 
-/* =========================
-   QR ANALYSIS
-========================= */
+    /* =====================================
+       FOOTER YEAR
+    ===================================== */
 
-function analyzeQR(payload) {
+    document.querySelectorAll(".current-year").forEach(function (element) {
 
-  document.getElementById("result").style.display =
-    "block";
+        element.textContent = new Date().getFullYear();
 
-  document.getElementById("rawPayload").textContent =
-    payload;
+    });
 
 
-  let type = "Text";
-  let provider = "Not encoded";
-  let bank = "Not encoded";
-  let merchant = "Not encoded";
-  let amount = "Not encoded";
-  let currency = "Not encoded";
-  let reference = "Not encoded";
-  let country = "Not encoded";
+    /* =====================================
+       BACK TO TOP
+    ===================================== */
 
-  let risk = 10;
+    const backToTop = document.getElementById("backToTop");
 
+    if (backToTop) {
 
-  /* URL detection */
+        window.addEventListener("scroll", function () {
 
-  if (/^https?:\/\//i.test(payload)) {
+            backToTop.style.display =
+                window.scrollY > 400 ? "block" : "none";
 
-    type = "Website / Payment URL";
+        });
 
-    const httpsStatus =
-      document.getElementById("httpsStatus");
+        backToTop.addEventListener("click", function () {
 
-    if (payload.startsWith("https://")) {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
-      httpsStatus.textContent = "HTTPS ✓";
-      httpsStatus.className = "value safe";
+        });
 
-    } else {
-
-      httpsStatus.textContent =
-        "HTTP — Review";
-
-      httpsStatus.className =
-        "value warning";
-
-      risk += 25;
-    }
-  }
-
-
-  /* Payment payload parsing */
-
-  try {
-
-    const queryPart =
-      payload.includes("?")
-        ? payload.split("?")[1]
-        : payload;
-
-    const params =
-      new URLSearchParams(queryPart);
-
-
-    if (params.has("provider"))
-      provider = params.get("provider");
-
-    if (params.has("bank"))
-      bank = params.get("bank");
-
-    if (params.has("merchant"))
-      merchant = params.get("merchant");
-
-    if (params.has("amount"))
-      amount = params.get("amount");
-
-    if (params.has("currency"))
-      currency = params.get("currency");
-
-    if (params.has("ref"))
-      reference = params.get("ref");
-
-    if (params.has("country"))
-      country = params.get("country");
-
-
-    if (
-      payload.toLowerCase().includes("payment")
-    ) {
-      type = "Payment QR";
     }
 
-  } catch (error) {
-    console.log("Payload parsing skipped.");
-  }
+
+    /* =====================================
+       GLOBAL SEARCH
+    ===================================== */
+
+    const searchButton = document.getElementById("globalSearchBtn");
+    const searchInput = document.getElementById("globalSearch");
+
+    const searchPages = [
+        { name: "Home", keywords: ["home", "main"], url: "index.html" },
+        { name: "About", keywords: ["about", "company"], url: "about.html" },
+        { name: "Features", keywords: ["features", "services"], url: "features.html" },
+        { name: "AI Chat", keywords: ["ai", "chat"], url: "ai-chat.html" },
+        { name: "Phone Checker", keywords: ["phone", "number"], url: "phone-checker.html" },
+        { name: "QR Scanner", keywords: ["qr", "code"], url: "qr-scanner.html" },
+        { name: "Email Checker", keywords: ["email"], url: "email-checker.html" },
+        { name: "Facebook Scanner", keywords: ["facebook", "social"], url: "facebook-scanner.html" },
+        { name: "Telegram Scanner", keywords: ["telegram"], url: "telegram-scanner.html" },
+        { name: "WhatsApp Scanner", keywords: ["whatsapp"], url: "whatsapp-scanner.html" },
+        { name: "Fraud Scanner", keywords: ["fraud", "scam", "link", "website"], url: "scanner.html" },
+        { name: "Report Fraud", keywords: ["report", "complaint"], url: "report.html" },
+        { name: "Contact", keywords: ["contact", "support"], url: "contact.html" },
+        { name: "Login", keywords: ["login", "signin"], url: "login.html" },
+        { name: "Register", keywords: ["register", "signup"], url: "register.html" },
+        { name: "Privacy Policy", keywords: ["privacy"], url: "privacy-policy.html" }
+    ];
+
+    function performSearch() {
+
+        if (!searchInput) return;
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (!query) {
+            showNotification("Please enter something to search.");
+            return;
+        }
+
+        const found = searchPages.find(function (page) {
+
+            return page.name.toLowerCase().includes(query) ||
+                page.keywords.some(function (keyword) {
+                    return keyword.includes(query);
+                });
+
+        });
+
+        if (found) {
+
+            window.location.href = found.url;
+
+        } else {
+
+            showNotification("No matching page found.");
+
+        }
+
+    }
+
+    if (searchButton) {
+        searchButton.addEventListener("click", performSearch);
+    }
+
+    if (searchInput) {
+
+        searchInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                performSearch();
+            }
+
+        });
+
+    }
 
 
-  /* Suspicious keyword detection */
+    /* =====================================
+       COOKIE CONSENT
+    ===================================== */
 
-  const suspicious =
-    /urgent|verify|password|login|claim|free|gift|wallet|otp/i
-      .test(payload);
+    const cookieBanner = document.getElementById("cookieBanner");
+    const acceptCookies = document.getElementById("acceptCookies");
+    const rejectCookies = document.getElementById("rejectCookies");
 
+    function getCookieChoice() {
 
-  if (suspicious) {
+        try {
+            return localStorage.getItem("inspectCallerCookieConsent");
+        } catch (error) {
+            return null;
+        }
 
-    risk += 45;
+    }
 
-    const riskStatus =
-      document.getElementById("riskStatus");
+    function saveCookieChoice(choice) {
 
-    riskStatus.textContent =
-      "Review Required";
+        try {
 
-    riskStatus.className =
-      "value warning";
+            localStorage.setItem(
+                "inspectCallerCookieConsent",
+                choice
+            );
 
-  } else {
+        } catch (error) {
 
-    const riskStatus =
-      document.getElementById("riskStatus");
+            console.warn("Cookie preference could not be saved.");
 
-    riskStatus.textContent =
-      "Low";
+        }
 
-    riskStatus.className =
-      "value safe";
-  }
+        if (cookieBanner) {
+            cookieBanner.style.display = "none";
+        }
 
+    }
 
-  if (risk > 100) {
-    risk = 100;
-  }
+    if (cookieBanner && !getCookieChoice()) {
 
+        cookieBanner.style.display = "block";
 
-  /* Risk display */
+    }
 
-  const riskScore =
-    document.getElementById("riskScore");
+    if (acceptCookies) {
 
-  const riskLabel =
-    document.getElementById("riskLabel");
+        acceptCookies.addEventListener("click", function () {
 
+            saveCookieChoice("accepted");
 
-  riskScore.textContent =
-    risk + "/100";
+        });
 
+    }
 
-  if (risk >= 70) {
+    if (rejectCookies) {
 
-    riskLabel.textContent =
-      "HIGH RISK";
+        rejectCookies.addEventListener("click", function () {
 
-    riskScore.style.color =
-      "#ff737e";
+            saveCookieChoice("rejected");
 
-    riskLabel.style.color =
-      "#ff737e";
+        });
 
-  } else if (risk >= 40) {
-
-    riskLabel.textContent =
-      "REVIEW";
-
-    riskScore.style.color =
-      "#f0b336";
-
-    riskLabel.style.color =
-      "#f0b336";
-
-  } else {
-
-    riskLabel.textContent =
-      "LOW RISK";
-
-    riskScore.style.color =
-      "#24e084";
-
-    riskLabel.style.color =
-      "#24e084";
-  }
+    }
 
 
-  /* Update result cards */
+    /* =====================================
+       NOTIFICATION SYSTEM
+    ===================================== */
 
-  document.getElementById("qrType").textContent =
-    type;
+    window.showNotification = function (message, type = "info") {
 
-  document.getElementById("provider").textContent =
-    provider;
+        let notification = document.getElementById("icNotification");
 
-  document.getElementById("bank").textContent =
-    bank;
+        if (!notification) {
 
-  document.getElementById("merchant").textContent =
-    merchant;
+            notification = document.createElement("div");
 
-  document.getElementById("amount").textContent =
-    amount;
+            notification.id = "icNotification";
 
-  document.getElementById("currency").textContent =
-    currency;
+            notification.style.cssText = `
+                position:fixed;
+                bottom:25px;
+                right:20px;
+                z-index:99999;
+                max-width:320px;
+                padding:15px 20px;
+                border-radius:12px;
+                background:#073b70;
+                color:#ffffff;
+                border:1px solid #54cfff;
+                box-shadow:0 8px 25px #0005;
+                font-family:Arial,sans-serif;
+            `;
 
-  document.getElementById("reference").textContent =
-    reference;
+            document.body.appendChild(notification);
 
-  document.getElementById("country").textContent =
-    country;
+        }
 
+        notification.textContent = message;
 
-  /* Scroll to result */
+        notification.dataset.type = type;
 
-  document.getElementById("result").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+        notification.style.display = "block";
 
+        if (notification.hideTimer) {
+            clearTimeout(notification.hideTimer);
+        }
 
-/* =========================
-   GENERATE REPORT
-========================= */
+        notification.hideTimer = setTimeout(function () {
 
-function generateReport() {
+            notification.style.display = "none";
 
-  const payload =
-    document.getElementById("rawPayload").textContent;
+        }, 3500);
 
-
-  if (
-    !payload ||
-    payload === "Waiting for scan..."
-  ) {
-
-    alert("Scan a QR code first.");
-
-    return;
-  }
+    };
 
 
-  window.location.href =
-    "report.html?type=qr&data=" +
-    encodeURIComponent(payload);
-}
+    /* =====================================
+       PASSWORD VISIBILITY
+    ===================================== */
+
+    document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = button.getAttribute("data-toggle-password");
+
+            const field = document.getElementById(targetId);
+
+            if (!field) return;
+
+            if (field.type === "password") {
+
+                field.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                field.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================
+       SMOOTH SCROLL
+    ===================================== */
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================
+       GLOBAL SECURITY HELPERS
+    ===================================== */
+
+    window.InspectCaller = {
+
+        config: CONFIG,
+
+        isValidEmail: function (email) {
+
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        },
+
+        isValidURL: function (url) {
+
+            try {
+
+                const parsed = new URL(url);
+
+                return ["http:", "https:"].includes(parsed.protocol);
+
+            } catch (error) {
+
+                return false;
+
+            }
+
+        },
+
+        copyText: async function (text) {
+
+            try {
+
+                await navigator.clipboard.writeText(text);
+
+                showNotification("Copied successfully.", "success");
+
+                return true;
+
+            } catch (error) {
+
+                showNotification("Unable to copy text.", "error");
+
+                return false;
+
+            }
+
+        }
+
+    };
+
+
+    /* =====================================
+       PAGE INITIALIZATION
+    ===================================== */
+
+    console.log(
+        "INSPECT CALLER initialized successfully."
+    );
+
+});
