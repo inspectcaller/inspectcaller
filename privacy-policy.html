@@ -1,1155 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Privacy Policy — Inspect Caller</title>
-
-    <meta
-        name="description"
-        content="Privacy Policy for Inspect Caller, a digital safety and anti-fraud technology platform."
-    >
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-    <style>
-
-        .legal-page {
-
-            min-height: 100vh;
-
-            padding: 70px 20px 100px;
-
-            background:
-                radial-gradient(
-                    circle at 50% 0%,
-                    rgba(0,150,255,.13),
-                    transparent 42%
-                ),
-                #050d18;
-
-        }
-
-
-        .legal-container {
-
-            width: min(950px, 100%);
-
-            margin: auto;
-
-        }
-
-
-        /* ================= HERO ================= */
-
-        .legal-hero {
-
-            text-align: center;
-
-            margin-bottom: 40px;
-
-        }
-
-
-        .legal-badge {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            padding: 9px 16px;
-
-            border:
-                1px solid #285873;
-
-            border-radius: 999px;
-
-            background: #071b2c;
-
-            color: #8bdcff;
-
-            font-size: 10px;
-
-            font-weight: 850;
-
-            letter-spacing: .7px;
-
-        }
-
-
-        .legal-hero h1 {
-
-            margin-top: 20px;
-
-            font-size:
-                clamp(38px, 7vw, 60px);
-
-            line-height: 1;
-
-            letter-spacing: -2.5px;
-
-        }
-
-
-        .legal-hero h1 span {
-
-            color: var(--blue);
-
-        }
-
-
-        .legal-hero p {
-
-            margin-top: 13px;
-
-            color: var(--muted);
-
-            font-size: 11px;
-
-        }
-
-
-        /* ================= DOCUMENT ================= */
-
-        .legal-document {
-
-            padding: 35px;
-
-            border:
-                1px solid var(--line);
-
-            border-radius: 24px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #0a2034,
-                    #061522
-                );
-
-            box-shadow:
-                0 25px 70px
-                rgba(0,80,140,.08);
-
-        }
-
-
-        .last-updated {
-
-            padding: 13px 15px;
-
-            margin-bottom: 30px;
-
-            border-left:
-                3px solid #25b5ff;
-
-            border-radius: 8px;
-
-            background:
-                rgba(0,150,255,.06);
-
-            color: #9dc0cf;
-
-            font-size: 10px;
-
-            line-height: 1.6;
-
-        }
-
-
-        .legal-section {
-
-            padding-bottom: 25px;
-
-            margin-bottom: 25px;
-
-            border-bottom:
-                1px solid #17364a;
-
-        }
-
-
-        .legal-section:last-child {
-
-            border-bottom: none;
-
-            margin-bottom: 0;
-
-        }
-
-
-        .legal-section h2 {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 11px;
-
-            color: #d7e9f0;
-
-            font-size: 17px;
-
-        }
-
-
-        .section-number {
-
-            width: 28px;
-
-            height: 28px;
-
-            display: grid;
-
-            place-items: center;
-
-            flex-shrink: 0;
-
-            border-radius: 8px;
-
-            background: #0b2941;
-
-            color: #70d3ff;
-
-            font-size: 10px;
-
-            font-weight: 900;
-
-        }
-
-
-        .legal-section p {
-
-            margin-bottom: 10px;
-
-            color: #8fa8b5;
-
-            font-size: 11px;
-
-            line-height: 1.8;
-
-        }
-
-
-        .legal-section ul {
-
-            margin:
-
-                10px 0 10px 20px;
-
-        }
-
-
-        .legal-section li {
-
-            margin-bottom: 8px;
-
-            color: #8fa8b5;
-
-            font-size: 11px;
-
-            line-height: 1.7;
-
-        }
-
-
-        .legal-section strong {
-
-            color: #c7dce5;
-
-        }
-
-
-        .highlight {
-
-            padding: 15px;
-
-            margin-top: 12px;
-
-            border:
-                1px solid #204960;
-
-            border-radius: 12px;
-
-            background: #071b2b;
-
-            color: #9bb8c5;
-
-            font-size: 10px;
-
-            line-height: 1.7;
-
-        }
-
-
-        .contact-box {
-
-            padding: 20px;
-
-            margin-top: 10px;
-
-            border:
-                1px solid #24536d;
-
-            border-radius: 15px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #09263d,
-                    #071a29
-                );
-
-        }
-
-
-        .contact-box strong {
-
-            display: block;
-
-            margin-bottom: 7px;
-
-            color: #d5e9f0;
-
-            font-size: 12px;
-
-        }
-
-
-        .contact-box span {
-
-            color: #82d5ff;
-
-            font-size: 11px;
-
-        }
-
-
-        /* ================= MOBILE ================= */
-
-        @media(max-width:600px) {
-
-            .legal-page {
-
-                padding:
-                    45px 12px 75px;
-
-            }
-
-
-            .legal-document {
-
-                padding: 22px 18px;
-
-            }
-
-
-            .legal-section h2 {
-
-                font-size: 15px;
-
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="INSPECT CALLER Privacy Policy. Learn how we protect user information, reports and privacy.">
+<title>Privacy Policy | INSPECT CALLER</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#061a36,#073b69,#087db8);
+color:#e8f7ff;line-height:1.8;
+}
+header{
+padding:20px 6%;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #ffffff25;
+}
+.logo{font-size:23px;font-weight:800;color:#65d5ff}
+nav a{color:#d8f3ff;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:38px;color:#69d5ff}
+.hero p{color:#c1e5fa;margin-top:10px}
+.container{max-width:1000px;margin:auto;padding:20px}
+.policy{
+background:#0c2c50;border:1px solid #49bfff55;
+border-radius:18px;padding:35px;
+box-shadow:0 15px 40px #0004;
+}
+section{margin-bottom:28px}
+h2{font-size:21px;color:#6bd5ff;margin-bottom:10px}
+p,li{font-size:15px;color:#d5eafa}
+ul{padding-left:25px;margin-top:8px}
+li{margin-bottom:6px}
+.notice{
+padding:17px;background:#06416b;
+border-left:4px solid #52cfff;
+border-radius:8px;margin:20px 0;
+}
+footer{
+text-align:center;padding:35px 15px;
+border-top:1px solid #ffffff25;margin-top:45px;
+}
+footer a{color:#65d5ff;text-decoration:none;margin:0 8px}
+@media(max-width:650px){
+header{flex-direction:column;gap:12px}
+nav a{margin:0 5px}
+.hero h1{font-size:29px}
+.policy{padding:20px}
+}
+</style>
 </head>
-
 
 <body>
 
-
-<!-- ================= NAVBAR ================= -->
-
-<header class="navbar">
-
-    <div class="nav-container">
-
-
-        <a
-            href="index.html"
-            class="brand">
-
-            INSPECT<span>CALLER</span>
-
-        </a>
-
-
-        <nav class="nav-links">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-        </nav>
-
-
-        <a
-            href="login.html"
-            class="nav-login">
-
-            Login
-
-        </a>
-
-    </div>
-
+<header>
+<div class="logo">INSPECT CALLER</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
 </header>
 
-
-
-<!-- ================= PRIVACY PAGE ================= -->
-
-<main class="legal-page">
-
-
-<div class="legal-container">
-
-
-    <!-- HERO -->
-
-    <section class="legal-hero">
-
-
-        <div class="legal-badge">
-
-            🔒 PRIVACY & DATA PROTECTION
-
-        </div>
-
-
-        <h1>
-
-            Privacy
-            <span>Policy</span>
-
-        </h1>
-
-
-        <p>
-
-            Inspect Caller — Global Caller Security
-            & Anti-Fraud Technology
-
-        </p>
-
-
-    </section>
-
-
-
-    <!-- DOCUMENT -->
-
-    <article class="legal-document">
-
-
-        <div class="last-updated">
-
-            <strong>
-                Last Updated:
-            </strong>
-
-            August 10, 2026
-
-            <br>
-
-            Inspect Caller is currently an
-            <strong>idea / pre-launch prototype</strong>.
-            Some features described on this website
-            may not yet be operational.
-
-        </div>
-
-
-
-        <!-- 01 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    01
-                </span>
-
-                Introduction
-
-            </h2>
-
-
-            <p>
-
-                Inspect Caller ("Inspect Caller",
-                "we", "our", or "us") is a proposed
-                digital safety and anti-fraud technology
-                platform designed to help users identify,
-                understand and report potentially
-                suspicious digital activity.
-
-            </p>
-
-
-            <p>
-
-                This Privacy Policy explains how
-                information may be collected, used,
-                stored and protected when users access
-                our website, applications and related
-                services.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 02 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    02
-                </span>
-
-                Information We May Collect
-
-            </h2>
-
-
-            <p>
-
-                Depending on the features used, Inspect
-                Caller may collect information such as:
-
-            </p>
-
-
-            <ul>
-
-                <li>
-                    Account information such as name,
-                    email address and authentication data.
-                </li>
-
-                <li>
-                    Phone numbers submitted for security
-                    or caller-checking purposes.
-                </li>
-
-                <li>
-                    URLs, email addresses or other
-                    information voluntarily submitted
-                    for security analysis.
-                </li>
-
-                <li>
-                    Fraud or scam reports submitted
-                    by users.
-                </li>
-
-                <li>
-                    Device, browser and basic technical
-                    information required to operate and
-                    secure the service.
-                </li>
-
-                <li>
-                    Usage information such as pages
-                    visited and features used.
-                </li>
-
-            </ul>
-
-        </section>
-
-
-
-        <!-- 03 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    03
-                </span>
-
-                How We Use Information
-
-            </h2>
-
-
-            <p>
-
-                Information may be used to:
-
-            </p>
-
-
-            <ul>
-
-                <li>
-                    Provide and improve Inspect Caller
-                    services.
-                </li>
-
-                <li>
-                    Process security checks and
-                    user-submitted reports.
-                </li>
-
-                <li>
-                    Detect potential spam, phishing
-                    and fraud patterns.
-                </li>
-
-                <li>
-                    Maintain account authentication
-                    and security.
-                </li>
-
-                <li>
-                    Prevent abuse, fraud and unauthorized
-                    access to our platform.
-                </li>
-
-                <li>
-                    Develop future security,
-                    analytics and AI-assisted features.
-                </li>
-
-            </ul>
-
-        </section>
-
-
-
-        <!-- 04 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    04
-                </span>
-
-                User Reports
-
-            </h2>
-
-
-            <p>
-
-                Users may voluntarily submit reports
-                concerning suspicious phone numbers,
-                websites, social media accounts,
-                messages or other digital activity.
-
-            </p>
-
-
-            <div class="highlight">
-
-                <strong>
-                    Important:
-                </strong>
-
-                A submitted report does not automatically
-                establish that a person, phone number,
-                account or organization is fraudulent.
-                Reports may require verification before
-                being treated as reliable security
-                intelligence.
-
-            </div>
-
-        </section>
-
-
-
-        <!-- 05 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    05
-                </span>
-
-                AI & Automated Analysis
-
-            </h2>
-
-
-            <p>
-
-                Future versions of Inspect Caller may
-                use AI-assisted systems to analyze
-                security-related information such as
-                text, images, voice signals and URLs.
-
-            </p>
-
-
-            <p>
-
-                Automated analysis may produce risk
-                indicators or recommendations. Such
-                results are intended as security
-                assistance and should not be treated
-                as definitive proof of fraud.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 06 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    06
-                </span>
-
-                Firebase & Cloud Services
-
-            </h2>
-
-
-            <p>
-
-                The planned platform may use services
-                such as Firebase, AWS or other trusted
-                cloud infrastructure for authentication,
-                databases, storage and application
-                functionality.
-
-            </p>
-
-
-            <p>
-
-                Where third-party infrastructure is used,
-                information may be processed according
-                to the applicable provider's terms and
-                privacy practices.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 07 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    07
-                </span>
-
-                Information Sharing
-
-            </h2>
-
-
-            <p>
-
-                Inspect Caller does not intend to sell
-                users' personal information.
-
-            </p>
-
-
-            <p>
-
-                Information may be shared where reasonably
-                necessary to:
-
-            </p>
-
-
-            <ul>
-
-                <li>
-                    Provide requested services.
-                </li>
-
-                <li>
-                    Operate trusted technology and
-                    infrastructure providers.
-                </li>
-
-                <li>
-                    Protect users and the platform
-                    against fraud or abuse.
-                </li>
-
-                <li>
-                    Comply with applicable legal
-                    obligations or valid legal requests.
-                </li>
-
-            </ul>
-
-        </section>
-
-
-
-        <!-- 08 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    08
-                </span>
-
-                Security
-
-            </h2>
-
-
-            <p>
-
-                We intend to use reasonable technical
-                and organizational safeguards to protect
-                information against unauthorized access,
-                loss, misuse or disclosure.
-
-            </p>
-
-
-            <p>
-
-                However, no online service or storage
-                system can guarantee absolute security.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 09 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    09
-                </span>
-
-                Data Retention
-
-            </h2>
-
-
-            <p>
-
-                Information may be retained only for
-                as long as reasonably necessary for the
-                purposes for which it was collected,
-                security operations, legal obligations
-                and legitimate business requirements.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 10 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    10
-                </span>
-
-                Your Choices
-
-            </h2>
-
-
-            <p>
-
-                Depending on the final implementation
-                and applicable law, users may have rights
-                concerning their personal information,
-                including requesting access, correction
-                or deletion.
-
-            </p>
-
-
-            <p>
-
-                Users may also choose not to submit
-                optional information to the platform.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 11 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    11
-                </span>
-
-                Children's Privacy
-
-            </h2>
-
-
-            <p>
-
-                Inspect Caller is not intentionally
-                designed to collect personal information
-                from children without appropriate
-                authorization.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 12 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    12
-                </span>
-
-                Third-Party Links
-
-            </h2>
-
-
-            <p>
-
-                Inspect Caller may contain links to
-                third-party websites, applications or
-                services. We are not responsible for
-                the privacy practices of external
-                services.
-
-            </p>
-
-
-            <p>
-
-                Users should review the privacy policy
-                of any third-party service before
-                providing personal information.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 13 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    13
-                </span>
-
-                Changes to This Policy
-
-            </h2>
-
-
-            <p>
-
-                This Privacy Policy may be updated as
-                Inspect Caller develops new products,
-                features, integrations or legal
-                requirements.
-
-            </p>
-
-
-            <p>
-
-                The latest version will be published
-                on this page with an updated revision
-                date.
-
-            </p>
-
-        </section>
-
-
-
-        <!-- 14 -->
-
-        <section class="legal-section">
-
-            <h2>
-
-                <span class="section-number">
-                    14
-                </span>
-
-                Contact Us
-
-            </h2>
-
-
-            <p>
-
-                For privacy-related questions or
-                requests, please contact the Inspect
-                Caller team.
-
-            </p>
-
-
-            <div class="contact-box">
-
-                <strong>
-                    Inspect Caller
-                </strong>
-
-                <span>
-                    rbiplob1005@gmail.com
-                </span>
-
-            </div>
-
-        </section>
-
-
-
-    </article>
-
-
+<div class="hero">
+<h1>Privacy Policy</h1>
+<p>Your Privacy. Your Security. Our Responsibility.</p>
+<p>Last Updated: December 1, 2026</p>
 </div>
 
-</main>
+<div class="container">
+<div class="policy">
 
+<section>
+<h2>1. Introduction</h2>
+<p>
+Welcome to INSPECT CALLER, a Global Digital Fraud Intelligence
+and Protection platform. We are committed to protecting your
+privacy and handling your personal information responsibly.
+This Privacy Policy explains how information may be collected,
+used, stored, and protected when you access our website and services.
+</p>
+</section>
 
+<section>
+<h2>2. Information We May Collect</h2>
+<p>Depending on the features you use, we may collect:</p>
+<ul>
+<li>Account information such as name and email address.</li>
+<li>Information voluntarily submitted through contact forms.</li>
+<li>Fraud reports, suspicious URLs and phone numbers submitted by users.</li>
+<li>Technical information such as browser type and device information.</li>
+<li>Basic usage information and website interaction data.</li>
+</ul>
+<p>
+Please do not submit passwords, banking credentials,
+financial account details or other highly sensitive information
+in public reports.
+</p>
+</section>
 
-<!-- ================= FOOTER ================= -->
+<section>
+<h2>3. How We Use Information</h2>
+<p>Information may be used to:</p>
+<ul>
+<li>Provide and improve our fraud detection services.</li>
+<li>Analyze suspicious links and reported phone numbers.</li>
+<li>Maintain website security and prevent misuse.</li>
+<li>Respond to customer support requests.</li>
+<li>Improve user experience and platform performance.</li>
+<li>Identify patterns of potential digital fraud.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Phone Number Privacy</h2>
+<p>
+Our Phone Checker may validate international phone number
+formats and country calling codes. Format validation does not
+identify a phone number's owner, location or private subscriber
+information.
+</p>
+</section>
+
+<section>
+<h2>5. URL and Link Scanner</h2>
+<p>
+Users may submit suspicious URLs for security analysis.
+Submitted URLs may be processed to identify potential phishing,
+malicious redirects or other suspicious characteristics.
+A security result is an automated assessment and is not a
+guarantee that a website is safe or unsafe.
+</p>
+</section>
+
+<section>
+<h2>6. User Reports</h2>
+<p>
+Users may voluntarily report suspicious phone numbers,
+websites, social media accounts or other potential fraud.
+Reports may be reviewed and used to improve our fraud
+intelligence services.
+</p>
+<div class="notice">
+<strong>Important:</strong>
+Do not include private personal information about yourself
+or other people in publicly accessible reports.
+</div>
+</section>
+
+<section>
+<h2>7. Cookies and Analytics</h2>
+<p>
+Our website may use cookies or similar technologies to
+maintain functionality, understand website usage and improve
+performance. Third-party analytics or advertising services,
+if enabled, may also use their own technologies.
+</p>
+<p>
+You can manage cookies through your browser settings.
+Disabling certain cookies may affect some website features.
+</p>
+</section>
+
+<section>
+<h2>8. Firebase and Third-Party Services</h2>
+<p>
+Certain platform features may use Google Firebase or other
+third-party service providers for authentication, database
+management and website functionality.
+</p>
+<p>
+Information processed by these providers may also be subject
+to their respective privacy policies and security practices.
+</p>
+</section>
+
+<section>
+<h2>9. Information Sharing</h2>
+<p>
+We do not intend to sell users' personal information.
+Information may be shared only where reasonably necessary,
+including:
+</p>
+<ul>
+<li>With service providers supporting our platform.</li>
+<li>When required by applicable law or legal process.</li>
+<li>To investigate security incidents or platform abuse.</li>
+<li>When users explicitly authorize information sharing.</li>
+</ul>
+</section>
+
+<section>
+<h2>10. Data Security</h2>
+<p>
+We aim to use reasonable technical and organizational
+measures to protect information against unauthorized access,
+loss, misuse or alteration. However, no internet-based
+service can guarantee absolute security.
+</p>
+</section>
+
+<section>
+<h2>11. Data Retention</h2>
+<p>
+Information may be retained for as long as necessary to
+provide services, maintain security, resolve reports,
+comply with legal obligations or fulfill legitimate
+operational purposes.
+</p>
+</section>
+
+<section>
+<h2>12. Your Privacy Rights</h2>
+<p>
+Depending on applicable law, users may have rights to:
+</p>
+<ul>
+<li>Request access to their personal information.</li>
+<li>Request correction of inaccurate information.</li>
+<li>Request deletion of eligible personal information.</li>
+<li>Withdraw consent where applicable.</li>
+<li>Ask questions about how their information is processed.</li>
+</ul>
+</section>
+
+<section>
+<h2>13. Children's Privacy</h2>
+<p>
+Our services are not intended to collect personal information
+from children without appropriate authorization and safeguards.
+We do not knowingly collect personal information from children
+in violation of applicable privacy laws.
+</p>
+</section>
+
+<section>
+<h2>14. External Websites</h2>
+<p>
+Our platform may contain links to external websites.
+INSPECT CALLER does not control the privacy practices,
+content or security of third-party websites.
+Users should review the privacy policies of external services
+before providing information.
+</p>
+</section>
+
+<section>
+<h2>15. Policy Updates</h2>
+<p>
+We may update this Privacy Policy when our services,
+technology or legal requirements change.
+Any updated version will be published on this page with
+a revised update date.
+</p>
+</section>
+
+<section>
+<h2>16. Contact Us</h2>
+<p>
+For privacy-related questions, data requests or concerns,
+please contact INSPECT CALLER through our official contact page.
+</p>
+<p>
+Website:
+<a href="https://inspectcaller.github.io/inspectcaller/"
+style="color:#66d5ff">
+inspectcaller.github.io/inspectcaller/
+</a>
+</p>
+<p>
+Contact:
+<a href="contact.html" style="color:#66d5ff">
+Contact INSPECT CALLER
+</a>
+</p>
+</section>
+
+</div>
+</div>
 
 <footer>
-
-    <div class="footer-brand">
-
-        INSPECT<span>CALLER</span>
-
-    </div>
-
-
-    <p>
-        Global Caller Security & Anti-Fraud Technology
-    </p>
-
-
-    <div class="footer-links">
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <a href="features.html">
-            Features
-        </a>
-
-        <a href="about.html">
-            About
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-        <a href="privacy-policy.html">
-            Privacy
-        </a>
-
-        <a href="terms.html">
-            Terms
-        </a>
-
-        <a href="cookie-policy.html">
-            Cookies
-        </a>
-
-        <a href="disclaimer.html">
-            Disclaimer
-        </a>
-
-    </div>
-
-
-    <p class="copyright">
-
-        © 2026 Inspect Caller.
-        Idea / Pre-Launch Prototype.
-
-    </p>
-
+<p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+<p>Global Digital Fraud Intelligence & Protection</p>
+<br>
+<a href="index.html">Home</a>
+<a href="terms.html">Terms</a>
+<a href="cookie-policy.html">Cookie Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="contact.html">Contact</a>
 </footer>
 
-
 </body>
-
 </html>
