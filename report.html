@@ -1,699 +1,426 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Generate Report | Inspect Caller</title>
+<meta name="description" content="Report suspicious phone numbers, websites, social accounts and digital fraud to INSPECT CALLER.">
+<title>Report Fraud | INSPECT CALLER</title>
 
 <style>
-*{box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 10% 10%,rgba(0,212,255,.10),transparent 30%),
-    radial-gradient(circle at 90% 90%,rgba(40,120,255,.10),transparent 30%),
-    #061322;
-  color:#fff;
-  font-family:Arial,sans-serif;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#061a36,#073b70,#0785c8);
+color:#fff;
+min-height:100vh;
 }
 
-.page{
-  max-width:900px;
-  margin:auto;
-  padding:40px 16px 70px;
-}
-
-.header{
-  text-align:center;
-  margin-bottom:28px;
+header{
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #ffffff25;
 }
 
 .logo{
-  width:60px;
-  height:60px;
-  margin:auto;
-  border-radius:17px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#00d4ff,#2878ff);
-  font-weight:800;
-  font-size:22px;
-  box-shadow:0 12px 35px rgba(0,180,255,.2);
+font-size:23px;
+font-weight:800;
+color:#65d5ff;
 }
 
-.header h1{
-  margin:14px 0 7px;
-  font-size:30px;
+header a{
+color:#fff;
+text-decoration:none;
 }
 
-.header p{
-  margin:0;
-  color:#8198ad;
-  font-size:13px;
+.container{
+max-width:850px;
+margin:45px auto;
+padding:15px;
 }
 
 .card{
-  background:rgba(10,31,51,.95);
-  border:1px solid #203b55;
-  border-radius:18px;
-  padding:24px;
-  margin-bottom:18px;
-  box-shadow:0 20px 55px rgba(0,0,0,.22);
+background:#102f53;
+border:1px solid #50caff66;
+border-radius:20px;
+padding:30px;
+box-shadow:0 15px 45px #0005;
 }
 
-.card h2{
-  margin:0 0 20px;
-  font-size:18px;
-  color:#00d4ff;
+h1{
+text-align:center;
+color:#69d5ff;
+font-size:30px;
 }
 
-.field{
-  margin-bottom:17px;
-}
-
-.field label{
-  display:block;
-  margin-bottom:7px;
-  color:#cbd9e5;
-  font-size:12px;
-  font-weight:600;
-}
-
-.field input,
-.field select,
-.field textarea{
-  width:100%;
-  border:1px solid #29445d;
-  background:#071a2c;
-  color:#fff;
-  border-radius:9px;
-  padding:13px;
-  outline:none;
-  font-size:13px;
-}
-
-.field textarea{
-  min-height:120px;
-  resize:vertical;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus{
-  border-color:#00d4ff;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
-
-.evidence{
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  padding:12px;
-  background:#081a2b;
-  border:1px solid #203b55;
-  border-radius:9px;
-  margin-bottom:9px;
-}
-
-.evidence input{
-  margin-top:3px;
-  accent-color:#00d4ff;
-}
-
-.evidence span{
-  color:#a9bac8;
-  font-size:12px;
-  line-height:1.4;
-}
-
-.submit{
-  width:100%;
-  height:52px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(135deg,#00d4ff,#2878ff);
-  color:#fff;
-  font-weight:700;
-  font-size:14px;
-  cursor:pointer;
-}
-
-.submit:hover{
-  opacity:.9;
-}
-
-.status{
-  display:none;
-  margin-bottom:18px;
-  padding:13px;
-  border-radius:10px;
-  background:rgba(36,224,132,.10);
-  border:1px solid rgba(36,224,132,.3);
-  color:#24e084;
-  font-size:12px;
+.subtitle{
+text-align:center;
+color:#c4e5fa;
+margin:12px 0 25px;
 }
 
 .notice{
-  color:#8098ad;
-  font-size:11px;
-  line-height:1.6;
+background:#073c60;
+border-left:4px solid #57d4ff;
+padding:15px;
+border-radius:8px;
+font-size:13px;
+line-height:1.7;
+margin-bottom:23px;
+color:#d6efff;
 }
 
-@media(max-width:650px){
-  .grid{
-    grid-template-columns:1fr;
-  }
+label{
+display:block;
+font-weight:bold;
+margin:17px 0 8px;
+font-size:14px;
+}
 
-  .card{
-    padding:19px;
-  }
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:9px;
+border:1px solid #4bbfff;
+background:#082746;
+color:#fff;
+font-size:15px;
+outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:#75ddff;
+}
+
+select option{
+background:#082746;
+}
+
+textarea{
+min-height:125px;
+resize:vertical;
+}
+
+input::placeholder,textarea::placeholder{
+color:#a8c8df;
+}
+
+.submit{
+width:100%;
+padding:16px;
+margin-top:25px;
+border:0;
+border-radius:10px;
+background:linear-gradient(90deg,#12a9ed,#56d6ff);
+color:#062545;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.submit:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.message{
+display:none;
+padding:14px;
+border-radius:9px;
+margin-top:20px;
+line-height:1.6;
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.success{
+display:block;
+background:#124e48;
+color:#b8ffe8;
+}
+
+.error{
+display:block;
+background:#672b36;
+color:#ffdce2;
+}
+
+.report-id{
+font-weight:bold;
+color:#71ddff;
+}
+
+footer{
+text-align:center;
+padding:30px 15px;
+color:#b7d9ef;
+font-size:13px;
+}
+
+footer a{
+color:#65d5ff;
+text-decoration:none;
+margin:0 7px;
+}
+
+@media(max-width:600px){
+.container{margin:20px auto;padding:10px}
+.card{padding:20px}
+h1{font-size:25px}
+header{padding:17px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
-
-  <div class="header">
-
-    <div class="logo">IC</div>
-
-    <h1>Generate Fraud Report</h1>
-
-    <p>
-      Report suspicious phone numbers, QR codes and digital activity.
-    </p>
-
-  </div>
-
-
-  <div id="success" class="status">
-    ✓ Report submitted successfully.
-  </div>
-
-
-  <!-- TARGET -->
-
-  <div class="card">
-
-    <h2>🎯 Report Target</h2>
-
-    <div class="grid">
-
-      <div class="field">
-
-        <label>REPORT TYPE</label>
-
-        <select id="reportType">
-
-          <option value="phone">
-            📱 Phone Number
-          </option>
-
-          <option value="qr">
-            🔳 QR Code
-          </option>
-
-          <option value="website">
-            🌐 Website / URL
-          </option>
-
-          <option value="social">
-            🌐 Social Media Account
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div class="field">
-
-        <label>RISK LEVEL</label>
-
-        <select id="riskLevel">
-
-          <option value="low">
-            Low
-          </option>
-
-          <option value="medium" selected>
-            Medium
-          </option>
-
-          <option value="high">
-            High
-          </option>
-
-          <option value="critical">
-            Critical
-          </option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-
-    <div class="field">
-
-      <label>PHONE / URL / IDENTIFIER</label>
-
-      <input
-        id="target"
-        type="text"
-        placeholder="Enter phone number, URL or identifier"
-      >
-
-    </div>
-
-  </div>
-
-
-  <!-- DETAILS -->
-
-  <div class="card">
-
-    <h2>🔎 Incident Details</h2>
-
-    <div class="field">
-
-      <label>REPORT TITLE</label>
-
-      <input
-        id="title"
-        type="text"
-        placeholder="Example: Suspicious caller requesting payment"
-      >
-
-    </div>
-
-
-    <div class="field">
-
-      <label>DESCRIPTION</label>
-
-      <textarea
-        id="description"
-        placeholder="Describe what happened, what the caller/message/QR code requested, and any relevant details..."
-      ></textarea>
-
-    </div>
-
-  </div>
-
-
-  <!-- EVIDENCE -->
-
-  <div class="card">
-
-    <h2>🕵️ Evidence & Indicators</h2>
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Repeated suspicious calls"
-      >
-
-      <span>
-        Repeated suspicious calls or messages
-      </span>
-
-    </label>
-
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Payment request"
-      >
-
-      <span>
-        Requested money, payment or financial information
-      </span>
-
-    </label>
-
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Suspicious URL"
-      >
-
-      <span>
-        Suspicious website or shortened URL
-      </span>
-
-    </label>
-
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Account impersonation"
-      >
-
-      <span>
-        Possible account or identity impersonation
-      </span>
-
-    </label>
-
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Urgent request"
-      >
-
-      <span>
-        Urgent or threatening request
-      </span>
-
-    </label>
-
-
-    <label class="evidence">
-
-      <input
-        type="checkbox"
-        value="Suspicious QR"
-      >
-
-      <span>
-        Suspicious QR code or unexpected redirect
-      </span>
-
-    </label>
-
-  </div>
-
-
-  <!-- REPORTER -->
-
-  <div class="card">
-
-    <h2>👤 Reporter Information</h2>
-
-    <div class="grid">
-
-      <div class="field">
-
-        <label>YOUR NAME</label>
-
-        <input
-          id="reporterName"
-          type="text"
-          placeholder="Your name"
-        >
-
-      </div>
-
-
-      <div class="field">
-
-        <label>EMAIL</label>
-
-        <input
-          id="reporterEmail"
-          type="email"
-          placeholder="you@example.com"
-        >
-
-      </div>
-
-    </div>
-
-
-    <p class="notice">
-      Please provide accurate information. Do not submit private
-      identity documents, passwords, authentication codes or other
-      sensitive credentials through this form.
-    </p>
-
-  </div>
-
-
-  <!-- SUBMIT -->
-
-  <div class="card">
-
-    <button
-      class="submit"
-      onclick="submitReport()"
-    >
-      🚨 Submit Fraud Report
-    </button>
-
-  </div>
-
+<header>
+<div class="logo">INSPECT CALLER</div>
+<a href="index.html">Home</a>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Global Fraud Report Center</h1>
+
+<p class="subtitle">
+Help us identify and report digital fraud worldwide.
+</p>
+
+<div class="notice">
+<strong>⚠ Important:</strong>
+Submit accurate information and evidence.
+Do not submit passwords, OTPs, banking credentials,
+private documents or sensitive personal information.
+A submitted report is an allegation, not proof of fraud.
 </div>
 
+<form id="reportForm">
 
-<script>
+<label for="category">Fraud Category *</label>
 
-function getQueryData(){
+<select id="category" required>
+<option value="">Select Fraud Category</option>
+<option value="Phone Number Scam">Phone Number Scam</option>
+<option value="Phishing Website">Phishing Website</option>
+<option value="Fake Facebook Account">Fake Facebook Account</option>
+<option value="WhatsApp Scam">WhatsApp Scam</option>
+<option value="Telegram Scam">Telegram Scam</option>
+<option value="Email Scam">Email Scam</option>
+<option value="Online Job Scam">Online Job Scam</option>
+<option value="Investment Scam">Investment Scam</option>
+<option value="Online Shopping Scam">Online Shopping Scam</option>
+<option value="Loan Scam">Loan Scam</option>
+<option value="Payment Fraud">Payment Fraud</option>
+<option value="Other Digital Fraud">Other Digital Fraud</option>
+</select>
 
-  const params =
-    new URLSearchParams(
-      window.location.search
-    );
+<label for="target">Suspicious Phone / URL / Account *</label>
 
-  const phone =
-    params.get("phone");
+<input
+type="text"
+id="target"
+placeholder="Enter phone number, URL or account identifier"
+required
+maxlength="500"
+>
 
-  const type =
-    params.get("type");
+<label for="country">Country / Region</label>
 
-  const country =
-    params.get("country");
+<select id="country">
+<option value="">Select Country</option>
+<option>Bangladesh</option>
+<option>India</option>
+<option>Pakistan</option>
+<option>Nepal</option>
+<option>Sri Lanka</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>United Arab Emirates</option>
+<option>Saudi Arabia</option>
+<option>Other</option>
+</select>
 
+<label for="description">Fraud Description *</label>
 
-  if(phone){
+<textarea
+id="description"
+placeholder="Describe what happened, including relevant dates and details..."
+required
+minlength="20"
+maxlength="3000"
+></textarea>
 
-    document.getElementById("target")
-      .value = phone;
+<label for="evidence">Evidence URL (Optional)</label>
 
-  }
+<input
+type="url"
+id="evidence"
+placeholder="https://example.com/evidence"
+maxlength="1000"
+>
 
+<label for="contact">Your Contact Email (Optional)</label>
 
-  if(type){
+<input
+type="email"
+id="contact"
+placeholder="Enter your email address"
+maxlength="254"
+>
 
-    const typeSelect =
-      document.getElementById("reportType");
+<button type="submit" class="submit" id="submitBtn">
+SUBMIT FRAUD REPORT
+</button>
 
-    if(
-      [...typeSelect.options]
-      .some(option => option.value === type)
-    ){
+<div id="message" class="message" role="status"></div>
 
-      typeSelect.value = type;
+</form>
 
-    }
+</div>
+</div>
 
-  }
+<footer>
+<p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+<p>Global Digital Fraud Intelligence & Protection</p>
+<br>
+<a href="index.html">Home</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="contact.html">Contact</a>
+</footer>
 
+<script type="module">
 
-  if(
-    type === "qr"
-  ){
+import {auth,db} from "./firebase.js";
 
-    document.getElementById("title")
-      .value =
-      "Suspicious QR Code";
+import {
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-  }
+import {
+collection,
+addDoc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-  else if(
-    phone
-  ){
+const form=document.getElementById("reportForm");
+const message=document.getElementById("message");
+const button=document.getElementById("submitBtn");
 
-    document.getElementById("title")
-      .value =
-      "Suspicious Phone Number";
+let currentUser=null;
+let authReady=false;
 
-  }
+onAuthStateChanged(auth,user=>{
+currentUser=user;
+authReady=true;
+
+if(!user){
+button.textContent="LOGIN TO SUBMIT REPORT";
+}
+});
+
+function showMessage(text,type){
+message.textContent=text;
+message.className="message "+type;
+}
+
+form.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+if(!authReady){
+showMessage("Checking your account. Please try again.","error");
+return;
+}
+
+if(!currentUser){
+showMessage("Please login before submitting a fraud report.","error");
+setTimeout(()=>{
+window.location.href="login.html";
+},1800);
+return;
+}
+
+const category=document.getElementById("category").value;
+const target=document.getElementById("target").value.trim();
+const country=document.getElementById("country").value;
+const description=document.getElementById("description").value.trim();
+const evidence=document.getElementById("evidence").value.trim();
+const contact=document.getElementById("contact").value.trim();
+
+if(description.length<20){
+showMessage("Please provide at least 20 characters of description.","error");
+return;
+}
+
+if(evidence){
+try{
+const parsed=new URL(evidence);
+if(!["http:","https:"].includes(parsed.protocol)){
+throw new Error("Invalid URL");
+}
+}catch{
+showMessage("Please provide a valid evidence URL.","error");
+return;
+}
+}
+
+button.disabled=true;
+button.textContent="SUBMITTING REPORT...";
+
+try{
+
+const reportData={
+category:category,
+target:target,
+country:country,
+description:description,
+evidence:evidence||null,
+contact:contact||null,
+userId:currentUser.uid,
+userEmail:currentUser.email||null,
+status:"pending",
+createdAt:serverTimestamp()
+};
+
+const reportRef=await addDoc(
+collection(db,"reports"),
+reportData
+);
+
+form.reset();
+
+showMessage(
+"Report submitted successfully! Report ID: "+reportRef.id+
+". Your report is pending review.",
+"success"
+);
+
+}catch(error){
+
+console.error("Report submission error:",error);
+
+showMessage(
+"Unable to submit report. Please try again later.",
+"error"
+);
+
+}finally{
+
+button.disabled=false;
+button.textContent="SUBMIT FRAUD REPORT";
 
 }
 
-
-function submitReport(){
-
-  const target =
-    document.getElementById("target")
-    .value.trim();
-
-  const title =
-    document.getElementById("title")
-    .value.trim();
-
-  const description =
-    document.getElementById("description")
-    .value.trim();
-
-  const name =
-    document.getElementById("reporterName")
-    .value.trim();
-
-  const email =
-    document.getElementById("reporterEmail")
-    .value.trim();
-
-
-  if(!target){
-
-    alert(
-      "Please enter the phone number, URL or identifier."
-    );
-
-    return;
-
-  }
-
-
-  if(!title){
-
-    alert(
-      "Please enter a report title."
-    );
-
-    return;
-
-  }
-
-
-  if(!description){
-
-    alert(
-      "Please describe the incident."
-    );
-
-    return;
-
-  }
-
-
-  if(!name || !email){
-
-    alert(
-      "Please provide your name and email."
-    );
-
-    return;
-
-  }
-
-
-  const evidence =
-    [...document.querySelectorAll(
-      ".evidence input:checked"
-    )]
-    .map(item => item.value);
-
-
-  const report = {
-
-    type:
-      document.getElementById("reportType")
-      .value,
-
-    target:
-      target,
-
-    risk:
-      document.getElementById("riskLevel")
-      .value,
-
-    title:
-      title,
-
-    description:
-      description,
-
-    evidence:
-      evidence,
-
-    reporter:
-      {
-        name: name,
-        email: email
-      },
-
-    createdAt:
-      new Date().toISOString(),
-
-    status:
-      "pending-review"
-
-  };
-
-
-  /*
-    Demo:
-    Store the report locally.
-    Replace this with Firebase/your backend
-    when the reporting system is connected.
-  */
-
-  const reports =
-    JSON.parse(
-      localStorage.getItem(
-        "inspectCallerReports"
-      ) || "[]"
-    );
-
-
-  reports.push(report);
-
-
-  localStorage.setItem(
-    "inspectCallerReports",
-    JSON.stringify(reports)
-  );
-
-
-  document.getElementById("success")
-    .style.display = "block";
-
-
-  window.scrollTo({
-
-    top:0,
-
-    behavior:"smooth"
-
-  });
-
-
-  setTimeout(() => {
-
-    document.getElementById("success")
-      .textContent =
-      "✓ Report saved successfully. Status: Pending Review.";
-
-  },300);
-
-}
-
-
-getQueryData();
+});
 
 </script>
 
