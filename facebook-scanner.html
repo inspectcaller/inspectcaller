@@ -1,1273 +1,300 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inspect suspicious Facebook profiles and links with INSPECT CALLER.">
+  <meta name="theme-color" content="#0879bd">
+  <title>Facebook Scanner | INSPECT CALLER</title>
+  <link rel="stylesheet" href="style.css">
 
-    <title>Facebook Scanner | Inspect Caller</title>
+  <style>
+    body {
+      background: #eaf7ff;
+      color: #102d49;
+      margin: 0;
+    }
 
-    <meta name="description"
-        content="Inspect Caller Facebook profile and page safety scanner.">
+    .scanner-container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+    }
 
-    <link rel="stylesheet" href="style.css">
+    .scanner-card {
+      background: #d9efff;
+      border: 1px solid #a9d9f7;
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    h1, h2 {
+      color: #0879bd;
+    }
+
+    .description {
+      line-height: 1.8;
+    }
+
+    .input-group {
+      margin: 22px 0;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px;
+      border: 1px solid #9bcde9;
+      border-radius: 10px;
+      background: #f5fbff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #0879bd;
+      box-shadow: 0 0 0 3px rgba(8,121,189,.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #0879bd;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #075d96;
+    }
+
+    .result {
+      display: none;
+      background: #c6e7fb;
+      padding: 20px;
+      margin-top: 22px;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .result h2 {
+      margin-top: 0;
+    }
+
+    .warning {
+      color: #a34b13;
+      font-weight: bold;
+    }
+
+    .success {
+      color: #176b42;
+      font-weight: bold;
+    }
+
+    .tips {
+      background: #c6e7fb;
+      padding: 20px;
+      margin-top: 22px;
+      border-radius: 12px;
+    }
+
+    .tips li {
+      line-height: 1.9;
+    }
+
+    .small-note {
+      color: #52738e;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media(max-width:600px) {
+      .scanner-container {
+        padding: 12px;
+      }
+
+      .scanner-card {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
-
-<header class="navbar">
-
-    <div class="container nav-inner">
-
-        <a href="index.html" class="brand">
-
-            <span class="brand-logo">🛡️</span>
-
-            <span class="brand-name">
-                INSPECT<span>CALLER</span>
-            </span>
-
-        </a>
-
-
-        <nav class="nav-links">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="scanner.html">
-                URL Scanner
-            </a>
-
-            <a href="phone-checker.html">
-                Phone Checker
-            </a>
-
-            <a href="facebook-scanner.html" class="active">
-                Facebook Scanner
-            </a>
-
-            <a href="report.html">
-                Report
-            </a>
-
-            <a href="login.html" class="nav-button">
-                Login
-            </a>
-
-        </nav>
-
-    </div>
-
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="features.html">Features</a>
+    <a href="ai-chat.html">AI Chat</a>
+    <a href="report.html">Report Scam</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
 
+<main class="scanner-container">
 
-<!-- =====================================================
-     HERO
-===================================================== -->
+  <section class="scanner-card">
 
-<section class="hero">
+    <h1>Facebook Profile & Link Scanner</h1>
 
-    <div class="container hero-content">
+    <p class="description">
+      Inspect suspicious Facebook profile links and URLs.
+      INSPECT CALLER helps users identify potentially
+      suspicious links and understand common online fraud risks.
+    </p>
 
-        <div class="hero-logo-box">
+    <div class="input-group">
+      <label for="facebookInput">
+        <strong>Enter Facebook Profile or Link</strong>
+      </label>
+      <br><br>
 
-            <div class="hero-logo-placeholder">
-                f
-            </div>
-
-        </div>
-
-
-        <div class="hero-badge">
-            SOCIAL FRAUD INTELLIGENCE
-        </div>
-
-
-        <h1>
-            Facebook<br>
-            <span>Scanner</span>
-        </h1>
-
-
-        <p class="hero-description">
-
-            Analyze a publicly accessible Facebook profile or
-            page URL for available safety indicators and
-            potential scam signals.
-
-        </p>
-
+      <input
+        type="url"
+        id="facebookInput"
+        placeholder="https://www.facebook.com/example"
+        autocomplete="off"
+        maxlength="2048"
+      >
     </div>
 
-</section>
+    <button type="button" id="scanBtn">
+      Inspect Facebook Link
+    </button>
 
-
-<!-- =====================================================
-     SCANNER
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                FACEBOOK ANALYSIS
-            </div>
-
-            <h2>
-                Check a Facebook profile or page
-            </h2>
-
-            <p>
-                Paste a public Facebook URL below to start
-                the prototype analysis.
-            </p>
-
-        </div>
-
-
-        <div
-            class="form-container"
-            style="max-width:700px;"
-        >
-
-            <div class="form-group">
-
-                <label for="facebookUrl">
-                    Facebook Profile / Page URL
-                </label>
-
-                <input
-                    type="url"
-                    id="facebookUrl"
-                    placeholder="https://www.facebook.com/example"
-                    autocomplete="off"
-                >
-
-            </div>
-
-
-            <button
-                class="btn btn-primary form-submit"
-                type="button"
-                onclick="scanFacebook()"
-            >
-                🔎 Analyze Facebook
-            </button>
-
-
-            <div
-                id="scanStatus"
-                style="
-                    display:none;
-                    margin-top:14px;
-                    padding:12px;
-                    border-radius:9px;
-                    font-size:8px;
-                    line-height:1.6;
-                "
-            ></div>
-
-        </div>
-
+    <div class="result" id="result" aria-live="polite">
+      <h2 id="resultTitle">Scan Result</h2>
+      <p id="urlResult"></p>
+      <p id="statusResult"></p>
+      <p id="detailResult"></p>
+      <p id="recommendation"></p>
     </div>
 
-</section>
-
-
-<!-- =====================================================
-     RESULT
-===================================================== -->
-
-<section
-    class="section"
-    id="resultSection"
-    style="display:none;"
->
-
-    <div class="container">
-
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                SCAN RESULT
-            </div>
-
-            <h2>
-                Facebook Risk Assessment
-            </h2>
-
-        </div>
-
-
-        <div class="about-box">
-
-
-            <div
-                id="resultIcon"
-                style="font-size:45px;"
-            >
-                🔎
-            </div>
-
-
-            <h2
-                id="resultTitle"
-                style="
-                    margin-top:10px;
-                    font-size:27px;
-                "
-            >
-                Analysis Complete
-            </h2>
-
-
-            <div
-                id="riskBadge"
-                style="margin-top:12px;"
-            ></div>
-
-
-            <p
-                id="resultText"
-                style="margin-top:14px;"
-            ></p>
-
-
-            <div
-                id="profileInfo"
-                style="margin-top:20px;"
-            ></div>
-
-
-            <div
-                id="signals"
-                style="margin-top:12px;"
-            ></div>
-
-
-            <div class="hero-buttons">
-
-                <button
-                    class="btn btn-secondary"
-                    onclick="resetScanner()"
-                >
-                    Scan Another
-                </button>
-
-                <a
-                    href="report.html"
-                    class="btn btn-primary"
-                >
-                    🚨 Report Scam
-                </a>
-
-            </div>
-
-        </div>
-
+    <div class="tips">
+      <h2>Facebook Safety Tips</h2>
+      <ul>
+        <li>Verify profile information before trusting someone.</li>
+        <li>Do not send money to unknown Facebook accounts.</li>
+        <li>Never share passwords or OTP codes.</li>
+        <li>Avoid suspicious giveaway and investment links.</li>
+        <li>Enable two-factor authentication on your account.</li>
+        <li>Report impersonation and suspicious activities to Facebook.</li>
+      </ul>
     </div>
 
-</section>
-
-
-<!-- =====================================================
-     AVAILABLE CHECKS
-===================================================== -->
-
-<section class="section platform-section">
-
-    <div class="container">
-
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                SAFETY SIGNALS
-            </div>
-
-            <h2>
-                What can be analyzed?
-            </h2>
-
-            <p>
-                Production checks will depend on authorized
-                data and platform API access.
-            </p>
-
-        </div>
-
-
-        <div class="feature-grid">
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🔗
-                </div>
-
-                <h3>
-                    Profile URL
-                </h3>
-
-                <p>
-                    Check whether the submitted URL has a
-                    recognizable Facebook structure.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    📄
-                </div>
-
-                <h3>
-                    Public Page Signals
-                </h3>
-
-                <p>
-                    Future authorized integrations can analyze
-                    permitted public page information.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🚨
-                </div>
-
-                <h3>
-                    Scam Reports
-                </h3>
-
-                <p>
-                    Compare submitted information against
-                    Inspect Caller reports when available.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🧠
-                </div>
-
-                <h3>
-                    AI Analysis
-                </h3>
-
-                <p>
-                    Analyze user-provided public content for
-                    common scam patterns.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    ⭐
-                </div>
-
-                <h3>
-                    Trust Signals
-                </h3>
-
-                <p>
-                    Build a safety score from verified,
-                    authorized signals.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🔐
-                </div>
-
-                <h3>
-                    Privacy Protection
-                </h3>
-
-                <p>
-                    No private Facebook data should be accessed
-                    without proper authorization.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     HOW IT WORKS
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                HOW IT WORKS
-            </div>
-
-            <h2>
-                Three simple steps.
-            </h2>
-
-        </div>
-
-
-        <div class="steps-grid">
-
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    01
-                </div>
-
-                <h3>
-                    Submit URL
-                </h3>
-
-                <p>
-                    Paste a publicly accessible Facebook
-                    profile or page URL.
-                </p>
-
-            </div>
-
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    02
-                </div>
-
-                <h3>
-                    Analyze
-                </h3>
-
-                <p>
-                    Inspect Caller checks available
-                    safety indicators.
-                </p>
-
-            </div>
-
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    03
-                </div>
-
-                <h3>
-                    Review
-                </h3>
-
-                <p>
-                    Review the risk signals before deciding
-                    whether to interact with the account.
-                </p>
-
-            </div>
-
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    04
-                </div>
-
-                <h3>
-                    Report
-                </h3>
-
-                <p>
-                    If you suspect fraud, preserve evidence
-                    and submit a report.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     IMPORTANT NOTICE
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-        <div
-            class="about-box"
-            style="border-color:rgba(255,209,102,.18);"
-        >
-
-            <div
-                class="section-label"
-                style="color:#ffd166;"
-            >
-                IMPORTANT
-            </div>
-
-
-            <h2
-                style="
-                    margin-top:8px;
-                    font-size:24px;
-                "
-            >
-                A Facebook profile cannot be declared fraudulent
-                from a URL alone.
-            </h2>
-
-
-            <p>
-
-                This scanner is designed to identify potential
-                risk signals. It does not provide private
-                Facebook information, passwords, private
-                messages, NID information, phone-owner identity
-                or exact physical location.
-
-                Any production integration must use authorized
-                APIs and applicable privacy and legal requirements.
-
-            </p>
-
-
-            <a
-                href="report.html"
-                class="btn btn-primary"
-            >
-                Report Suspicious Account →
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
+    <p class="small-note">
+      Note: This tool performs basic URL checks only. It does not
+      access private Facebook profiles, verify account ownership,
+      or establish whether a person is fraudulent.
+    </p>
+
+  </section>
+
+</main>
 
 <footer>
-
-    <div class="container footer-inner">
-
-
-        <div>
-
-            <a
-                href="index.html"
-                class="brand"
-            >
-
-                <span class="brand-logo">
-                    🛡️
-                </span>
-
-                <span class="brand-name">
-                    INSPECT<span>CALLER</span>
-                </span>
-
-            </a>
-
-
-            <p class="footer-text">
-                Global Digital Fraud Intelligence & Protection
-            </p>
-
-
-            <p class="footer-text">
-                Founder & CEO:
-                Mohammad Sajedur Rahman Biplob
-            </p>
-
-
-            <p class="footer-text">
-                Co-Founder & Team Leader:
-                Nila Akter
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="report.html">
-                Report
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-            <a href="privacy-policy.html">
-                Privacy
-            </a>
-
-            <a href="terms.html">
-                Terms
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="container footer-bottom">
-
-        © 2026 Inspect Caller. All rights reserved.
-
-    </div>
-
+  <p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+  <a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="disclaimer.html">Disclaimer</a> |
+  <a href="contact.html">Contact</a>
 </footer>
 
-
-<!-- =====================================================
-     CUSTOMER CARE
-===================================================== -->
-
-<button
-    class="support-button"
-    onclick="toggleSupport()"
-    aria-label="Customer Care"
->
-
-    💬
-
-    <span class="support-pulse"></span>
-
-</button>
-
-
-<div
-    class="support-chat"
-    id="supportChat"
->
-
-    <div class="support-header">
-
-        <div class="support-avatar">
-            🛡️
-        </div>
-
-        <div class="support-title">
-
-            <strong>
-                Inspect Caller Support
-            </strong>
-
-            <small>
-                ● Customer Care
-            </small>
-
-        </div>
-
-        <button
-            class="support-close"
-            onclick="toggleSupport()"
-        >
-            ×
-        </button>
-
-    </div>
-
-
-    <div class="support-body">
-
-        <div class="support-welcome">
-
-            Hello! 👋<br><br>
-
-            Need help with a suspicious Facebook
-            account or report?
-
-        </div>
-
-
-        <div class="quick-help">
-
-            <button
-                onclick="window.location.href='report.html'"
-            >
-                🚨 Report Scam
-            </button>
-
-            <button
-                onclick="window.location.href='contact.html'"
-            >
-                💬 Contact Team
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
-
 <script>
+  const facebookInput = document.getElementById("facebookInput");
+  const scanBtn = document.getElementById("scanBtn");
+  const result = document.getElementById("result");
 
+  const resultTitle = document.getElementById("resultTitle");
+  const urlResult = document.getElementById("urlResult");
+  const statusResult = document.getElementById("statusResult");
+  const detailResult = document.getElementById("detailResult");
+  const recommendation = document.getElementById("recommendation");
 
-function scanFacebook() {
+  function scanFacebookLink() {
+    const value = facebookInput.value.trim();
 
-    const input =
-        document.getElementById("facebookUrl");
+    result.style.display = "block";
+    urlResult.textContent = "Submitted URL: " + (value || "None");
 
-    const status =
-        document.getElementById("scanStatus");
-
-    const resultSection =
-        document.getElementById("resultSection");
-
-    const url =
-        input.value.trim();
-
-
-    resultSection.style.display =
-        "none";
-
-    status.style.display =
-        "none";
-
-
-    if (!url) {
-
-        showStatus(
-            "Please enter a Facebook URL.",
-            "error"
-        );
-
-        return;
-
+    if (!value) {
+      resultTitle.textContent = "URL Required";
+      statusResult.textContent = "Please enter a Facebook profile or link.";
+      statusResult.className = "warning";
+      detailResult.textContent = "";
+      recommendation.textContent = "";
+      return;
     }
-
 
     let parsedURL;
 
-
     try {
-
-        parsedURL =
-            new URL(url);
-
-    } catch {
-
-        showStatus(
-            "Please enter a valid URL.",
-            "error"
-        );
-
-        return;
-
+      parsedURL = new URL(value);
+    } catch (error) {
+      resultTitle.textContent = "Invalid URL";
+      statusResult.textContent = "The entered URL is not valid.";
+      statusResult.className = "warning";
+      detailResult.textContent = "Please enter a complete URL beginning with https://";
+      recommendation.textContent = "Check the URL and try again.";
+      return;
     }
 
-
-    const hostname =
-        parsedURL.hostname.toLowerCase();
-
-
-    /*
-       Only recognize official Facebook domains.
-    */
-
-    const validFacebook =
-        hostname === "facebook.com" ||
-        hostname === "www.facebook.com" ||
-        hostname === "m.facebook.com" ||
-        hostname === "fb.com" ||
-        hostname === "www.fb.com";
-
-
-    if (!validFacebook) {
-
-        showStatus(
-            "This does not appear to be an official Facebook URL.",
-            "error"
-        );
-
-        return;
-
+    if (parsedURL.protocol !== "https:") {
+      resultTitle.textContent = "Security Warning";
+      statusResult.textContent = "The URL does not use HTTPS.";
+      statusResult.className = "warning";
+      detailResult.textContent = "Secure connections are recommended.";
+      recommendation.textContent = "Do not enter passwords or personal information.";
+      return;
     }
 
+    const hostname = parsedURL.hostname.toLowerCase();
 
-    showStatus(
-        "Analyzing public URL signals...",
-        "loading"
-    );
+    const allowedDomains = [
+      "facebook.com",
+      "www.facebook.com",
+      "m.facebook.com",
+      "web.facebook.com",
+      "fb.com",
+      "www.fb.com"
+    ];
 
+    const isFacebook = allowedDomains.includes(hostname);
 
-    /*
-       Demo analysis.
-
-       This does NOT access Facebook,
-       private profiles or private data.
-    */
-
-    const path =
-        parsedURL.pathname.toLowerCase();
-
-
-    let type =
-        "Facebook Profile / Page";
-
-    let risk =
-        "NO BASIC RISK SIGNAL";
-
-    let badge =
-        "badge-success";
-
-    let icon =
-        "✅";
-
-    let title =
-        "Basic URL Check Passed";
-
-    let text =
-        "The submitted address uses a recognized Facebook domain. " +
-        "This does not prove that the account or its content is trustworthy.";
-
-
-    if (
-        path.includes("/groups/")
-    ) {
-
-        type =
-            "Facebook Group";
-
+    if (!isFacebook) {
+      resultTitle.textContent = "Potentially Suspicious Link";
+      statusResult.textContent = "This URL is not hosted on an official Facebook domain.";
+      statusResult.className = "warning";
+      detailResult.textContent =
+        "The submitted website may imitate Facebook or redirect users elsewhere.";
+      recommendation.textContent =
+        "Do not enter your Facebook password. Verify the website independently.";
+      return;
     }
 
+    resultTitle.textContent = "Basic URL Check Passed";
+    statusResult.textContent = "The hostname matches an official Facebook domain.";
+    statusResult.className = "success";
+    detailResult.textContent =
+      "This check only verifies the URL hostname. It cannot verify the profile owner, account authenticity, or safety of the linked content.";
+    recommendation.textContent =
+      "Stay alert. Verify suspicious requests independently before taking action.";
+  }
 
-    if (
-        path.includes("/marketplace/")
-    ) {
+  scanBtn.addEventListener("click", scanFacebookLink);
 
-        type =
-            "Facebook Marketplace";
-
+  facebookInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      scanFacebookLink();
     }
-
-
-    if (
-        path.includes("/share/")
-    ) {
-
-        risk =
-            "REVIEW";
-
-        badge =
-            "badge-warning";
-
-        icon =
-            "🔎";
-
-        title =
-            "Review Recommended";
-
-        text =
-            "This is a Facebook sharing URL. Verify the original " +
-            "destination and sender before interacting.";
-
-    }
-
-
-    setTimeout(() => {
-
-        showResult(
-            url,
-            type,
-            risk,
-            badge,
-            icon,
-            title,
-            text
-        );
-
-    }, 650);
-
-}
-
-
-/* =====================================================
-   SHOW STATUS
-===================================================== */
-
-function showStatus(
-    message,
-    type
-) {
-
-    const status =
-        document.getElementById("scanStatus");
-
-
-    status.style.display =
-        "block";
-
-
-    status.textContent =
-        message;
-
-
-    if (
-        type === "error"
-    ) {
-
-        status.style.color =
-            "#ff7b87";
-
-        status.style.background =
-            "rgba(255,93,108,.06)";
-
-        status.style.border =
-            "1px solid rgba(255,93,108,.15)";
-
-    } else {
-
-        status.style.color =
-            "#27df78";
-
-        status.style.background =
-            "rgba(39,223,120,.06)";
-
-        status.style.border =
-            "1px solid rgba(39,223,120,.15)";
-
-    }
-
-}
-
-
-/* =====================================================
-   SHOW RESULT
-===================================================== */
-
-function showResult(
-    url,
-    type,
-    risk,
-    badge,
-    icon,
-    title,
-    text
-) {
-
-    const section =
-        document.getElementById(
-            "resultSection"
-        );
-
-
-    document.getElementById(
-        "resultIcon"
-    ).textContent =
-        icon;
-
-
-    document.getElementById(
-        "resultTitle"
-    ).textContent =
-        title;
-
-
-    document.getElementById(
-        "resultText"
-    ).textContent =
-        text;
-
-
-    document.getElementById(
-        "riskBadge"
-    ).innerHTML = `
-
-        <span class="badge ${badge}">
-            ${risk}
-        </span>
-
-    `;
-
-
-    document.getElementById(
-        "profileInfo"
-    ).innerHTML = `
-
-        <div
-            style="
-                padding:12px;
-                border-radius:9px;
-                background:#172438;
-                text-align:left;
-            "
-        >
-
-            <small
-                style="
-                    display:block;
-                    color:#637784;
-                    font-size:6px;
-                "
-            >
-                SUBMITTED URL
-            </small>
-
-            <strong
-                style="
-                    display:block;
-                    margin-top:4px;
-                    color:#dce7ed;
-                    font-size:8px;
-                    word-break:break-all;
-                "
-            >
-                ${escapeHTML(url)}
-            </strong>
-
-        </div>
-
-
-        <div
-            style="
-                margin-top:8px;
-                padding:12px;
-                border-radius:9px;
-                background:#172438;
-                text-align:left;
-            "
-        >
-
-            <small
-                style="
-                    display:block;
-                    color:#637784;
-                    font-size:6px;
-                "
-            >
-                DETECTED TYPE
-            </small>
-
-            <strong
-                style="
-                    display:block;
-                    margin-top:4px;
-                    color:#27df78;
-                    font-size:9px;
-                "
-            >
-                ${escapeHTML(type)}
-            </strong>
-
-        </div>
-
-    `;
-
-
-    document.getElementById(
-        "signals"
-    ).innerHTML = `
-
-        <div
-            style="
-                padding:12px;
-                border:1px solid rgba(90,125,155,.15);
-                border-radius:9px;
-                background:rgba(90,125,155,.035);
-                text-align:left;
-            "
-        >
-
-            <strong
-                style="
-                    color:#b8c7d0;
-                    font-size:8px;
-                "
-            >
-                Prototype Signal Analysis
-            </strong>
-
-            <ul
-                style="
-                    margin-top:8px;
-                    padding-left:18px;
-                    color:#879aa6;
-                    font-size:8px;
-                    line-height:1.8;
-                "
-            >
-
-                <li>
-                    Official Facebook domain recognized
-                </li>
-
-                <li>
-                    URL structure checked
-                </li>
-
-                <li>
-                    Private account information not accessed
-                </li>
-
-                <li>
-                    No identity or location claim made
-                </li>
-
-            </ul>
-
-        </div>
-
-    `;
-
-
-    section.style.display =
-        "block";
-
-
-    section.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-}
-
-
-/* =====================================================
-   RESET
-===================================================== */
-
-function resetScanner() {
-
-    document.getElementById(
-        "facebookUrl"
-    ).value = "";
-
-
-    document.getElementById(
-        "resultSection"
-    ).style.display =
-        "none";
-
-
-    document.getElementById(
-        "scanStatus"
-    ).style.display =
-        "none";
-
-
-    document.getElementById(
-        "facebookUrl"
-    ).focus();
-
-}
-
-
-/* =====================================================
-   HTML ESCAPE
-===================================================== */
-
-function escapeHTML(value) {
-
-    return value
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-
-}
-
-
-/* =====================================================
-   CUSTOMER CARE
-===================================================== */
-
-function toggleSupport() {
-
-    const chat =
-        document.getElementById(
-            "supportChat"
-        );
-
-    if (!chat) return;
-
-    chat.classList.toggle(
-        "active"
-    );
-
-}
-
+  });
 </script>
 
-
 </body>
-
 </html>
