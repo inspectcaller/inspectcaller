@@ -1,1329 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#79d5ff">
 
-    <title>Admin Dashboard | Inspect Caller</title>
-
-    <meta name="description"
-        content="Inspect Caller Admin Control Center">
+    <title>Admin Control Center | INSPECT CALLER</title>
+    <meta name="description" content="INSPECT CALLER administrative control center.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --sky: #64caff;
+            --sky-light: #a8e5ff;
+            --navy: #071b32;
+            --panel: #102b47;
+            --text: #e8f7ff;
+            --muted: #9db9cc;
+            --border: rgba(100,202,255,.22);
+            --green: #53e6a1;
+            --yellow: #ffd166;
+            --red: #ff7585;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg,#06172b,#0b2947 55%,#103c60);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .admin-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(5,24,44,.96);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+        }
+
+        .nav-inner {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 900;
+            color: #eaf8ff;
+        }
+
+        .brand span {
+            color: var(--sky);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--sky);
+        }
+
+        .admin-layout {
+            max-width: 1250px;
+            margin: 25px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 22px;
+        }
+
+        .sidebar {
+            background: rgba(16,43,71,.92);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 85px;
+        }
+
+        .sidebar h3 {
+            color: var(--sky);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin: 5px 0 18px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(100,202,255,.14);
+            color: var(--sky-light);
+        }
+
+        .admin-content {
+            min-width: 0;
+        }
+
+        .hero {
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid var(--border);
+            background: linear-gradient(120deg,#123e62,#0d2946);
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            color: var(--sky);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 12px 0;
+            font-size: clamp(27px,4vw,38px);
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card,
+        .panel,
+        .service-card {
+            background: rgba(16,43,71,.9);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .stat-card {
+            padding: 19px;
+        }
+
+        .stat-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .stat-card strong {
+            display: block;
+            margin: 12px 0 7px;
+            color: var(--sky-light);
+            font-size: 29px;
+        }
+
+        .demo-label {
+            color: var(--yellow);
+            font-size: 11px;
+        }
+
+        .panel {
+            padding: 22px;
+            margin-bottom: 22px;
+            scroll-margin-top: 90px;
+        }
+
+        .panel h2 {
+            margin: 0 0 18px;
+            font-size: 21px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--sky-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: #d6eaf6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-green {
+            color: var(--green);
+            background: rgba(83,230,161,.12);
+        }
+
+        .status-yellow {
+            color: var(--yellow);
+            background: rgba(255,209,102,.12);
+        }
+
+        .status-red {
+            color: var(--red);
+            background: rgba(255,117,133,.12);
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            background: var(--sky);
+            color: #06213a;
+            font-weight: bold;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn:hover {
+            background: var(--sky-light);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 14px;
+        }
+
+        .service-card {
+            padding: 19px;
+        }
+
+        .service-card .icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,209,102,.07);
+            border: 1px solid rgba(255,209,102,.2);
+            color: #d7c99f;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .leadership {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 14px;
+        }
+
+        .leader {
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(100,202,255,.07);
+            border: 1px solid var(--border);
+        }
+
+        .leader h3 {
+            margin: 8px 0;
+            color: var(--sky-light);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 28px 15px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media(max-width:900px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                gap: 4px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .admin-layout {
+                padding: 0 12px;
+                margin-top: 14px;
+            }
+
+            .hero, .panel {
+                padding: 17px;
+            }
+
+            .stats-grid {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-card strong {
+                font-size: 23px;
+            }
+
+            .service-grid,
+            .leadership {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
-
-<header class="navbar">
-
-    <div class="container nav-inner">
-
+<header class="admin-navbar">
+    <div class="nav-inner">
         <a href="index.html" class="brand">
-            <span class="brand-logo">🛡️</span>
-
-            <span class="brand-name">
-                INSPECT<span>CALLER</span>
-            </span>
+            🛡️ INSPECT<span>CALLER</span>
         </a>
 
         <nav class="nav-links">
-
-            <a href="dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="admin.html" class="active">
-                Admin
-            </a>
-
-            <a href="report.html">
-                Reports
-            </a>
-
-            <a href="index.html">
-                Website
-            </a>
-
-            <a href="login.html" class="nav-button">
-                Logout
-            </a>
-
+            <a href="index.html">Website</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="admin.html" class="active">Admin</a>
+            <a href="report.html">Reports</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
         </nav>
-
     </div>
-
 </header>
 
-
-<!-- =====================================================
-     ADMIN LAYOUT
-===================================================== -->
-
-<div class="dashboard-grid">
-
-
-    <!-- =================================================
-         SIDEBAR
-    ================================================== -->
+<div class="admin-layout">
 
     <aside class="sidebar">
+        <h3>ADMIN CONTROL</h3>
 
-        <div class="section-label">
-            ADMIN CONTROL
-        </div>
-
-
-        <div style="margin-top:8px;">
-
-            <strong style="font-size:15px;">
-                Control Center
-            </strong>
-
-            <p style="
-                color:#7f929f;
-                font-size:8px;
-                margin-top:4px;
-            ">
-                Inspect Caller Platform
-            </p>
-
-        </div>
-
-
-        <div class="sidebar-menu">
-
-            <a href="#overview" class="active">
-                📊 Overview
-            </a>
-
-            <a href="#reports">
-                🚨 Scam Reports
-            </a>
-
-            <a href="#users">
-                👥 Users
-            </a>
-
-            <a href="#scanners">
-                🔎 Scanner Activity
-            </a>
-
-            <a href="#support">
-                💬 Customer Care
-            </a>
-
-            <a href="#api">
-                🔌 API Status
-            </a>
-
-            <a href="#security">
-                🛡️ Security
-            </a>
-
-            <a href="dashboard.html">
-                ← User Dashboard
-            </a>
-
-        </div>
-
-
-        <div style="
-            margin-top:35px;
-            padding:12px;
-            border:1px solid rgba(39,223,120,.15);
-            border-radius:10px;
-            background:rgba(39,223,120,.03);
-        ">
-
-            <div style="
-                color:#27df78;
-                font-size:7px;
-                font-weight:900;
-            ">
-                SYSTEM STATUS
-            </div>
-
-            <div style="
-                margin-top:7px;
-                color:#b5c4ce;
-                font-size:8px;
-            ">
-                ● All demo systems operational
-            </div>
-
-        </div>
-
+        <nav>
+            <a href="#overview" class="active">📊 Overview</a>
+            <a href="#reports">🚨 Scam Reports</a>
+            <a href="#users">👥 Users</a>
+            <a href="#scanners">🔎 Scanner Activity</a>
+            <a href="#support">💬 Customer Care</a>
+            <a href="#api">🔌 API Status</a>
+            <a href="#leadership">🏢 Leadership</a>
+            <a href="dashboard.html">← Dashboard</a>
+        </nav>
     </aside>
 
+    <main class="admin-content">
 
-    <!-- =================================================
-         MAIN CONTENT
-    ================================================== -->
+        <section class="hero" id="overview">
+            <div class="eyebrow">INSPECT CALLER • ADMINISTRATION</div>
+            <h1>Control Center</h1>
+            <p class="muted">
+                Welcome to the INSPECT CALLER administrative interface.
+                Monitor platform information, reports, scanning services
+                and development status.
+            </p>
+            <span class="status status-yellow">PROTOTYPE INTERFACE</span>
+        </section>
 
-    <main class="dashboard-content">
-
-
-        <!-- =================================================
-             HEADER
-        ================================================== -->
-
-        <section id="overview">
-
-            <div class="section-label">
-                ADMINISTRATOR
+        <section class="stats-grid">
+            <div class="stat-card">
+                <small>TOTAL USERS</small>
+                <strong>—</strong>
+                <span class="demo-label">Live data not connected</span>
             </div>
 
-            <h1 style="
-                margin-top:7px;
-                font-size:32px;
-                line-height:1.1;
-            ">
-                Control Center
-            </h1>
+            <div class="stat-card">
+                <small>SCAM REPORTS</small>
+                <strong>—</strong>
+                <span class="demo-label">Live data not connected</span>
+            </div>
 
-            <p style="
-                margin-top:8px;
-                color:#8497a5;
-                font-size:9px;
-            ">
-                Monitor platform activity, reports, users,
-                scanners and system integrations.
+            <div class="stat-card">
+                <small>SCANS TODAY</small>
+                <strong>—</strong>
+                <span class="demo-label">Live data not connected</span>
+            </div>
+
+            <div class="stat-card">
+                <small>HIGH RISK ALERTS</small>
+                <strong>—</strong>
+                <span class="demo-label">Live data not connected</span>
+            </div>
+        </section>
+
+        <section class="panel" id="reports">
+            <h2>🚨 Scam Report Management</h2>
+
+            <p class="muted">
+                Report records will appear here after the reporting
+                system is connected to the database.
             </p>
 
-        </section>
-
-
-        <!-- =================================================
-             STAT CARDS
-        ================================================== -->
-
-        <div class="dashboard-cards">
-
-            <div class="dashboard-card">
-
-                <small>
-                    TOTAL USERS
-                </small>
-
-                <strong>
-                    1,248
-                </strong>
-
-                <span style="
-                    color:#27df78;
-                    font-size:7px;
-                ">
-                    ↑ 12.4%
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    SCAM REPORTS
-                </small>
-
-                <strong>
-                    386
-                </strong>
-
-                <span style="
-                    color:#ffd166;
-                    font-size:7px;
-                ">
-                    24 pending
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    SCANS TODAY
-                </small>
-
-                <strong>
-                    7,842
-                </strong>
-
-                <span style="
-                    color:#27df78;
-                    font-size:7px;
-                ">
-                    Live demo
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    HIGH RISK
-                </small>
-
-                <strong style="color:#ff5d6c;">
-                    91
-                </strong>
-
-                <span style="
-                    color:#8d9ca8;
-                    font-size:7px;
-                ">
-                    Requires review
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- =================================================
-             PLATFORM OVERVIEW
-        ================================================== -->
-
-        <section class="section" style="padding-bottom:35px;">
-
-            <div class="section-label">
-                PLATFORM OVERVIEW
-            </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Security Operations
-            </h2>
-
-
-            <div class="platform-grid">
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🔎
-                    </div>
-
-                    <h3>
-                        Scanner Engine
-                    </h3>
-
-                    <p>
-                        URL, phone, email and QR scanning
-                        services.
-                    </p>
-
-                    <div style="
-                        margin-top:12px;
-                        color:#27df78;
-                        font-size:7px;
-                        font-weight:900;
-                    ">
-                        ● ONLINE
-                    </div>
-
-                </div>
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🤖
-                    </div>
-
-                    <h3>
-                        AI Analysis
-                    </h3>
-
-                    <p>
-                        AI-assisted suspicious-content
-                        analysis.
-                    </p>
-
-                    <div style="
-                        margin-top:12px;
-                        color:#27df78;
-                        font-size:7px;
-                        font-weight:900;
-                    ">
-                        ● READY
-                    </div>
-
-                </div>
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🔥
-                    </div>
-
-                    <h3>
-                        Firebase
-                    </h3>
-
-                    <p>
-                        Authentication and database
-                        infrastructure.
-                    </p>
-
-                    <div style="
-                        margin-top:12px;
-                        color:#ffd166;
-                        font-size:7px;
-                        font-weight:900;
-                    ">
-                        ● DEMO
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             REPORT MANAGEMENT
-        ================================================== -->
-
-        <section id="reports">
-
-            <div class="section-label">
-                REPORT MANAGEMENT
-            </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Recent Scam Reports
-            </h2>
-
-
-            <div class="table-wrapper">
-
+            <div class="table-wrap">
                 <table>
-
                     <thead>
-
                         <tr>
-
-                            <th>
-                                ID
-                            </th>
-
-                            <th>
-                                TYPE
-                            </th>
-
-                            <th>
-                                TARGET
-                            </th>
-
-                            <th>
-                                RISK
-                            </th>
-
-                            <th>
-                                STATUS
-                            </th>
-
-                            <th>
-                                ACTION
-                            </th>
-
+                            <th>REPORT ID</th>
+                            <th>REPORT TYPE</th>
+                            <th>SUBMITTED ITEM</th>
+                            <th>RISK</th>
+                            <th>STATUS</th>
                         </tr>
-
                     </thead>
-
-
                     <tbody>
-
-
                         <tr>
-
-                            <td>
-                                #FG-1001
+                            <td colspan="5">
+                                No live report records connected.
                             </td>
-
-                            <td>
-                                Phishing
-                            </td>
-
-                            <td>
-                                suspicious-site.com
-                            </td>
-
-                            <td>
-                                <span class="badge badge-danger">
-                                    HIGH
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    REVIEW
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="viewReport('FG-1001')"
-                                >
-                                    View
-                                </button>
-                            </td>
-
                         </tr>
-
-
-                        <tr>
-
-                            <td>
-                                #FG-1002
-                            </td>
-
-                            <td>
-                                Phone
-                            </td>
-
-                            <td>
-                                +880 1XXXXXXXXX
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    MEDIUM
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-success">
-                                    VERIFIED
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="viewReport('FG-1002')"
-                                >
-                                    View
-                                </button>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                #FG-1003
-                            </td>
-
-                            <td>
-                                Investment
-                            </td>
-
-                            <td>
-                                Example Platform
-                            </td>
-
-                            <td>
-                                <span class="badge badge-danger">
-                                    HIGH
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    REVIEW
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="viewReport('FG-1003')"
-                                >
-                                    View
-                                </button>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                #FG-1004
-                            </td>
-
-                            <td>
-                                Social
-                            </td>
-
-                            <td>
-                                Example Profile
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    MEDIUM
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-success">
-                                    VERIFIED
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="viewReport('FG-1004')"
-                                >
-                                    View
-                                </button>
-                            </td>
-
-                        </tr>
-
-
                     </tbody>
-
                 </table>
-
             </div>
 
+            <p style="margin-top:16px;">
+                <a href="report.html" class="btn">Open Report Page</a>
+            </p>
         </section>
 
+        <section class="panel" id="users">
+            <h2>👥 User Management</h2>
+            <p class="muted">
+                User registration records and account management
+                will be available after secure Firebase integration.
+            </p>
 
-        <!-- =================================================
-             USERS
-        ================================================== -->
-
-        <section
-            id="users"
-            class="section"
-            style="padding-bottom:35px;"
-        >
-
-            <div class="section-label">
-                USER MANAGEMENT
+            <div class="notice">
+                User information is not displayed here because the
+                live user database has not been connected.
             </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Platform Users
-            </h2>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                USER
-                            </th>
-
-                            <th>
-                                EMAIL
-                            </th>
-
-                            <th>
-                                JOINED
-                            </th>
-
-                            <th>
-                                REPORTS
-                            </th>
-
-                            <th>
-                                STATUS
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        <tr>
-
-                            <td>
-                                User #001
-                            </td>
-
-                            <td>
-                                user@example.com
-                            </td>
-
-                            <td>
-                                11 Aug 2026
-                            </td>
-
-                            <td>
-                                4
-                            </td>
-
-                            <td>
-                                <span class="badge badge-success">
-                                    ACTIVE
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                User #002
-                            </td>
-
-                            <td>
-                                user2@example.com
-                            </td>
-
-                            <td>
-                                10 Aug 2026
-                            </td>
-
-                            <td>
-                                1
-                            </td>
-
-                            <td>
-                                <span class="badge badge-success">
-                                    ACTIVE
-                                </span>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                User #003
-                            </td>
-
-                            <td>
-                                user3@example.com
-                            </td>
-
-                            <td>
-                                09 Aug 2026
-                            </td>
-
-                            <td>
-                                0
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    REVIEW
-                                </span>
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
         </section>
 
+        <section class="panel" id="scanners">
+            <h2>🔎 Scanner Activity</h2>
 
-        <!-- =================================================
-             SCANNER ACTIVITY
-        ================================================== -->
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="icon">🌐</div>
+                    <h3>URL Scanner</h3>
+                    <p>Suspicious website and link checking.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p><a href="scanner.html">Open Scanner →</a></p>
+                </div>
 
-        <section id="scanners">
+                <div class="service-card">
+                    <div class="icon">📞</div>
+                    <h3>Phone Checker</h3>
+                    <p>Phone number report lookup.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p><a href="phone-checker.html">Open Checker →</a></p>
+                </div>
 
-            <div class="section-label">
-                SCANNER ACTIVITY
+                <div class="service-card">
+                    <div class="icon">📧</div>
+                    <h3>Email Checker</h3>
+                    <p>Email address risk analysis.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p><a href="email-checker.html">Open Checker →</a></p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📱</div>
+                    <h3>QR Scanner</h3>
+                    <p>QR code and embedded link checking.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p><a href="qr-scanner.html">Open Scanner →</a></p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📘</div>
+                    <h3>Facebook Scanner</h3>
+                    <p>Suspicious profile and content checking.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p><a href="facebook-scanner.html">Open Scanner →</a></p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">💬</div>
+                    <h3>Social Scanners</h3>
+                    <p>WhatsApp and Telegram scam checking.</p>
+                    <span class="status status-yellow">INTEGRATION STATUS UNVERIFIED</span>
+                    <p>
+                        <a href="whatsapp-scanner.html">WhatsApp</a> |
+                        <a href="telegram-scanner.html">Telegram</a>
+                    </p>
+                </div>
             </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Today's Activity
-            </h2>
-
-
-            <div class="feature-grid">
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🌐
-                    </div>
-
-                    <h3>
-                        URL Scans
-                    </h3>
-
-                    <p>
-                        Suspicious URLs submitted today.
-                    </p>
-
-                    <strong style="
-                        display:block;
-                        margin-top:10px;
-                        color:#27df78;
-                        font-size:24px;
-                    ">
-                        3,421
-                    </strong>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📞
-                    </div>
-
-                    <h3>
-                        Phone Checks
-                    </h3>
-
-                    <p>
-                        Phone numbers checked today.
-                    </p>
-
-                    <strong style="
-                        display:block;
-                        margin-top:10px;
-                        color:#27df78;
-                        font-size:24px;
-                    ">
-                        2,107
-                    </strong>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📧
-                    </div>
-
-                    <h3>
-                        Email Checks
-                    </h3>
-
-                    <p>
-                        Email addresses analyzed today.
-                    </p>
-
-                    <strong style="
-                        display:block;
-                        margin-top:10px;
-                        color:#27df78;
-                        font-size:24px;
-                    ">
-                        1,876
-                    </strong>
-
-                </div>
-
-
-            </div>
-
         </section>
 
+        <section class="panel" id="support">
+            <h2>💬 Customer Care</h2>
+            <p class="muted">
+                Customer support messages and requests will be managed
+                here after a secure support database is implemented.
+            </p>
 
-        <!-- =================================================
-             CUSTOMER CARE
-        ================================================== -->
-
-        <section
-            id="support"
-            class="section"
-            style="padding-bottom:35px;"
-        >
-
-            <div class="section-label">
-                CUSTOMER CARE
-            </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Support Queue
-            </h2>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                TICKET
-                            </th>
-
-                            <th>
-                                SUBJECT
-                            </th>
-
-                            <th>
-                                PRIORITY
-                            </th>
-
-                            <th>
-                                STATUS
-                            </th>
-
-                            <th>
-                                ACTION
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        <tr>
-
-                            <td>
-                                #SUP-101
-                            </td>
-
-                            <td>
-                                Scam report assistance
-                            </td>
-
-                            <td>
-                                <span class="badge badge-danger">
-                                    HIGH
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    OPEN
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="openSupport('SUP-101')"
-                                >
-                                    Open
-                                </button>
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                #SUP-102
-                            </td>
-
-                            <td>
-                                Account help
-                            </td>
-
-                            <td>
-                                <span class="badge badge-success">
-                                    NORMAL
-                                </span>
-                            </td>
-
-                            <td>
-                                <span class="badge badge-warning">
-                                    OPEN
-                                </span>
-                            </td>
-
-                            <td>
-                                <button
-                                    class="card-button"
-                                    onclick="openSupport('SUP-102')"
-                                >
-                                    Open
-                                </button>
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
+            <a href="contact.html" class="btn">Open Contact Page</a>
         </section>
 
+        <section class="panel" id="api">
+            <h2>🔌 API & Service Status</h2>
 
-        <!-- =================================================
-             API STATUS
-        ================================================== -->
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="icon">🔥</div>
+                    <h3>Firebase</h3>
+                    <p>Authentication and database infrastructure.</p>
+                    <span class="status status-yellow">CHECK CONNECTION</span>
+                </div>
 
-        <section id="api">
+                <div class="service-card">
+                    <div class="icon">🤖</div>
+                    <h3>AI Analysis</h3>
+                    <p>AI-assisted suspicious content analysis.</p>
+                    <span class="status status-yellow">NOT VERIFIED</span>
+                </div>
 
-            <div class="section-label">
-                INTEGRATIONS
+                <div class="service-card">
+                    <div class="icon">🌍</div>
+                    <h3>External APIs</h3>
+                    <p>Third-party security intelligence integrations.</p>
+                    <span class="status status-yellow">PLANNED</span>
+                </div>
             </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                API & Service Status
-            </h2>
-
-
-            <div class="platform-grid">
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🔥
-                    </div>
-
-                    <h3>
-                        Firebase
-                    </h3>
-
-                    <p>
-                        Authentication / database layer.
-                    </p>
-
-                    <div class="badge badge-warning">
-                        DEMO
-                    </div>
-
-                </div>
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🤖
-                    </div>
-
-                    <h3>
-                        AI Service
-                    </h3>
-
-                    <p>
-                        AI-assisted analysis service.
-                    </p>
-
-                    <div class="badge badge-warning">
-                        DEMO
-                    </div>
-
-                </div>
-
-
-                <div class="platform-card">
-
-                    <div class="platform-icon">
-                        🔌
-                    </div>
-
-                    <h3>
-                        External APIs
-                    </h3>
-
-                    <p>
-                        Authorized third-party integrations.
-                    </p>
-
-                    <div class="badge badge-warning">
-                        PLANNED
-                    </div>
-
-                </div>
-
-
-            </div>
-
         </section>
 
+        <section class="panel" id="leadership">
+            <h2>🏢 Organization Leadership</h2>
 
-        <!-- =================================================
-             SECURITY
-        ================================================== -->
+            <div class="leadership">
+                <div class="leader">
+                    <span class="eyebrow">CHAIRMAN</span>
+                    <h3>Sornika Sayoni Trisha</h3>
+                    <p class="muted">Chairman, INSPECT CALLER</p>
+                </div>
 
-        <section
-            id="security"
-            class="section"
-        >
-
-            <div class="section-label">
-                SECURITY
+                <div class="leader">
+                    <span class="eyebrow">FOUNDER & CEO</span>
+                    <h3>Mohammad Sajedur Rahman Biplob</h3>
+                    <p class="muted">Founder & Chief Executive Officer</p>
+                </div>
             </div>
-
-            <h2 style="
-                margin-top:7px;
-                font-size:22px;
-            ">
-                Security Controls
-            </h2>
-
-
-            <div class="feature-grid">
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🔐
-                    </div>
-
-                    <h3>
-                        Authentication
-                    </h3>
-
-                    <p>
-                        Admin access should be protected
-                        using Firebase Authentication and
-                        role-based authorization.
-                    </p>
-
-                    <span class="badge badge-warning">
-                        DEMO
-                    </span>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🛡️
-                    </div>
-
-                    <h3>
-                        Access Control
-                    </h3>
-
-                    <p>
-                        Administrative actions should be
-                        restricted to authorized accounts.
-                    </p>
-
-                    <span class="badge badge-warning">
-                        DEMO
-                    </span>
-
-                </div>
-
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📋
-                    </div>
-
-                    <h3>
-                        Audit Logs
-                    </h3>
-
-                    <p>
-                        Future implementation for tracking
-                        important administrative actions.
-                    </p>
-
-                    <span class="badge badge-warning">
-                        PLANNED
-                    </span>
-
-                </div>
-
-
-            </div>
-
         </section>
 
+        <section class="panel">
+            <h2>🛡️ Security & Access</h2>
 
-        <!-- =================================================
-             DISCLAIMER
-        ================================================== -->
+            <p class="muted">
+                The admin page is a static website interface. It does
+                not independently verify administrator identity or
+                protect private database records.
+            </p>
 
-        <div style="
-            margin-top:10px;
-            padding:14px;
-            border:1px solid rgba(255,209,102,.15);
-            border-radius:10px;
-            background:rgba(255,209,102,.03);
-            color:#8d9ca8;
-            font-size:7px;
-            line-height:1.7;
-        ">
-
-            <strong style="color:#ffd166;">
-                Prototype Notice:
-            </strong>
-
-            The figures and records displayed on this admin
-            page are demonstration data. They are not live
-            user, government, law-enforcement, banking or
-            private database records. Production access will
-            require proper authentication, authorization,
-            API agreements and applicable legal compliance.
-
-        </div>
-
+            <div class="notice">
+                Before using this page for real administration, implement
+                Firebase Authentication, server-side role verification,
+                Firestore Security Rules and protected administrative
+                operations. Never rely on frontend-only access checks.
+            </div>
+        </section>
 
     </main>
-
 </div>
 
+<footer class="site-footer">
+    <strong>INSPECT CALLER</strong>
+    <p>Global Digital Fraud Intelligence & Protection</p>
+    <p>© 2026 INSPECT CALLER. All rights reserved.</p>
 
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    <div class="container footer-inner">
-
-        <div>
-
-            <a href="index.html" class="brand">
-
-                <span class="brand-logo">
-                    🛡️
-                </span>
-
-                <span class="brand-name">
-                    INSPECT<span>CALLER</span>
-                </span>
-
-            </a>
-
-            <p class="footer-text">
-                Admin Control Center • Project 533
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="index.html">
-                Website
-            </a>
-
-            <a href="dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="report.html">
-                Reports
-            </a>
-
-            <a href="contact.html">
-                Support
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="container footer-bottom">
-
-        © 2026 Inspect Caller. Administrative Interface.
-
-    </div>
-
+    <p>
+        <a href="privacy-policy.html">Privacy Policy</a> |
+        <a href="terms.html">Terms</a> |
+        <a href="contact.html">Contact</a>
+    </p>
 </footer>
-
-
-<!-- =====================================================
-     ADMIN JAVASCRIPT
-===================================================== -->
 
 <script src="script.js"></script>
 
-<script>
-
-function viewReport(id) {
-
-    alert(
-        "Demo Report: " +
-        id +
-        "\n\nReal report details will be loaded from Firebase after the backend is connected."
-    );
-
-}
-
-
-function openSupport(id) {
-
-    alert(
-        "Demo Support Ticket: " +
-        id +
-        "\n\nCustomer Care management will be connected to Firebase."
-    );
-
-}
-
-
-/*
-    Production note:
-
-    Admin authorization should NOT rely on hiding this page
-    or checking a normal frontend variable.
-
-    The production version should use:
-
-    Firebase Authentication
-            +
-    Firestore Security Rules
-            +
-    Admin role / custom claims
-
-    so unauthorized users cannot access admin data.
-*/
-
-</script>
-
 </body>
-
 </html>
