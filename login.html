@@ -1,538 +1,561 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0788ce">
 
-  <title>Login | Inspect Caller</title>
+  <title>Login | INSPECT CALLER</title>
+
+  <meta name="description" content="Login to your INSPECT CALLER account and access digital fraud intelligence and protection tools.">
 
   <link rel="stylesheet" href="style.css">
 
   <style>
-    body {
+    :root {
+      --sky: #8ed8ff;
+      --light: #c9edff;
+      --soft: #b9e6ff;
+      --blue: #0788ce;
+      --dark-blue: #0568a5;
+      --navy: #082c4c;
+      --text: #103b5b;
+      --muted: #326584;
+      --border: #75c6f2;
+    }
+
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
       min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #65c7fb, #b9e6ff, #8ed8ff);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header {
+      background: #8ed8ff;
+      border-bottom: 2px solid var(--border);
+      padding: 14px 5%;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: var(--light);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      border: 2px solid var(--navy);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--dark-blue);
+    }
+
+    .home-link {
+      background: var(--blue);
+      color: var(--light);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .main {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #071526;
-      font-family: Arial, sans-serif;
+      padding: 45px 15px;
     }
 
     .login-wrapper {
       width: 100%;
-      max-width: 430px;
-      padding: 20px;
+      max-width: 460px;
+      background: #aee2ff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 35px;
+      box-shadow: 0 15px 45px rgba(5, 76, 120, .16);
     }
 
-    .login-box {
-      background: #0d2035;
-      border: 1px solid rgba(255,255,255,0.08);
+    .login-logo {
+      width: 75px;
+      height: 75px;
       border-radius: 20px;
-      padding: 35px 30px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      background: var(--blue);
+      color: var(--light);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 auto 18px;
+      border: 2px solid var(--navy);
     }
 
-    .logo {
+    .login-heading {
       text-align: center;
-      margin-bottom: 25px;
+      margin-bottom: 27px;
     }
 
-    .logo-icon {
-      width: 65px;
-      height: 65px;
-      margin: auto;
-      border-radius: 18px;
-      background: linear-gradient(135deg,#00d4ff,#2878ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    .logo h1 {
-      margin: 14px 0 4px;
-      color: white;
-      font-size: 27px;
-    }
-
-    .logo p {
-      margin: 0;
-      color: #8da2b7;
-      font-size: 13px;
-    }
-
-    .login-title {
-      color: white;
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
-
-    .login-subtitle {
-      color: #8da2b7;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    .input-group {
-      margin-bottom: 17px;
-    }
-
-    .input-group label {
-      display: block;
-      color: #dce8f2;
-      font-size: 13px;
+    .login-heading h1 {
+      font-size: 29px;
+      color: var(--navy);
       margin-bottom: 7px;
     }
 
-    .input-group input {
+    .login-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
       width: 100%;
-      box-sizing: border-box;
-      padding: 14px 15px;
-      border-radius: 10px;
-      border: 1px solid #28435c;
-      background: #081a2c;
-      color: white;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
       outline: none;
+      background: #8ed8ff;
+      color: var(--navy);
       font-size: 14px;
     }
 
-    .input-group input:focus {
-      border-color: #00d4ff;
-      box-shadow: 0 0 0 2px rgba(0,212,255,0.08);
+    .form-group input::placeholder {
+      color: #326584;
     }
 
-    .password-row {
+    .form-group input:focus {
+      border-color: var(--dark-blue);
+      box-shadow: 0 0 0 3px rgba(7, 136, 206, .12);
+    }
+
+    .password-box {
       position: relative;
+    }
+
+    .password-box input {
+      padding-right: 75px;
     }
 
     .show-password {
       position: absolute;
-      right: 13px;
-      top: 13px;
-      background: none;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
       border: none;
-      color: #00d4ff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: bold;
       cursor: pointer;
-      font-size: 12px;
     }
 
-    .forgot {
-      display: block;
-      text-align: right;
-      color: #00d4ff;
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       font-size: 12px;
-      text-decoration: none;
-      margin-top: -7px;
-      margin-bottom: 20px;
+      margin: 5px 0 22px;
     }
 
-    .login-btn {
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .remember input {
+      accent-color: var(--blue);
+    }
+
+    .forgot-link {
+      color: var(--dark-blue);
+      font-weight: bold;
+    }
+
+    .login-button {
       width: 100%;
-      padding: 14px;
+      background: var(--blue);
+      color: var(--light);
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg,#00d4ff,#2878ff);
-      color: white;
+      border-radius: 9px;
+      padding: 15px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      transition: .2s;
     }
 
-    .login-btn:hover {
-      opacity: 0.9;
+    .login-button:hover {
+      background: var(--navy);
     }
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #667f96;
-      font-size: 12px;
-      margin: 23px 0;
+    .login-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
     }
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #28435c;
-    }
-
-    .google-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 10px;
-      border: 1px solid #28435c;
-      background: #102940;
-      color: white;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .google-btn:hover {
-      background: #15344e;
-    }
-
-    .register {
-      text-align: center;
-      margin-top: 23px;
-      color: #8da2b7;
-      font-size: 13px;
-    }
-
-    .register a {
-      color: #00d4ff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    #message {
+    .status-message {
       display: none;
       padding: 11px;
       border-radius: 8px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       font-size: 13px;
       text-align: center;
+      background: #83d2ff;
+      color: var(--navy);
     }
 
-    .back-home {
-      display: block;
+    .register-area {
       text-align: center;
-      margin-top: 20px;
-      color: #7890a6;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .register-area a {
+      color: var(--dark-blue);
+      font-weight: 900;
+    }
+
+    .security-note {
+      margin-top: 24px;
+      background: #8ed8ff;
+      padding: 13px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #9edcff;
+      text-align: center;
+      padding: 19px 10px;
       font-size: 12px;
-      text-decoration: none;
+    }
+
+    .footer a {
+      color: #b9e6ff;
+    }
+
+    @media(max-width:480px) {
+      .login-wrapper {
+        padding: 27px 20px;
+      }
+
+      .login-heading h1 {
+        font-size: 25px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .main {
+        padding: 30px 13px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<div class="login-wrapper">
+<header class="header">
+  <nav class="navbar">
 
-  <div class="login-box">
+    <a href="index.html" class="brand">
+      <div class="logo">IC</div>
+      <div>
+        INSPECT CALLER
+        <small>DIGITAL FRAUD INTELLIGENCE</small>
+      </div>
+    </a>
 
-    <div class="logo">
-      <div class="logo-icon">IC</div>
+    <a href="index.html" class="home-link">
+      ← Home
+    </a>
 
-      <h1>Inspect Caller</h1>
+  </nav>
+</header>
 
-      <p>Digital Fraud Intelligence & Protection</p>
+
+<main class="main">
+
+  <section class="login-wrapper">
+
+    <div class="login-logo">IC</div>
+
+    <div class="login-heading">
+      <h1>Welcome Back</h1>
+      <p>Login to your INSPECT CALLER account</p>
     </div>
 
-    <h2 class="login-title">Welcome Back</h2>
-
-    <p class="login-subtitle">
-      Sign in to access your fraud protection dashboard.
-    </p>
-
-    <div id="message"></div>
+    <div class="status-message" id="statusMessage"
+      role="status" aria-live="polite"></div>
 
     <form id="loginForm">
 
-      <div class="input-group">
+      <div class="form-group">
         <label for="email">Email Address</label>
 
         <input
           type="email"
           id="email"
-          placeholder="Enter your email"
+          name="email"
+          placeholder="Enter your email address"
+          autocomplete="email"
           required
         >
       </div>
 
-      <div class="input-group">
+      <div class="form-group">
 
         <label for="password">Password</label>
 
-        <div class="password-row">
+        <div class="password-box">
 
           <input
             type="password"
             id="password"
+            name="password"
             placeholder="Enter your password"
+            autocomplete="current-password"
+            minlength="6"
             required
           >
 
           <button
             type="button"
             class="show-password"
-            onclick="togglePassword()"
+            id="togglePassword"
           >
             Show
           </button>
 
         </div>
+      </div>
+
+      <div class="form-options">
+
+        <label class="remember">
+          <input type="checkbox" id="rememberMe">
+          Remember Me
+        </label>
+
+        <a href="#" class="forgot-link" id="forgotPassword">
+          Forgot Password?
+        </a>
 
       </div>
 
-      <a href="#" class="forgot" onclick="forgotPassword()">
-        Forgot Password?
-      </a>
-
-      <button type="submit" class="login-btn" id="loginBtn">
-        Sign In
+      <button type="submit" class="login-button" id="loginButton">
+        Login to Your Account →
       </button>
 
     </form>
 
-    <div class="divider">
-      OR
-    </div>
-
-    <button class="google-btn" id="googleLogin">
-      Continue with Google
-    </button>
-
-    <div class="register">
+    <div class="register-area">
       Don't have an account?
       <a href="register.html">Create Account</a>
     </div>
 
-    <a href="index.html" class="back-home">
-      ← Back to Inspect Caller
-    </a>
+    <div class="security-note">
+      🛡 Your account security matters.
+      Always keep your password private.
+    </div>
 
-  </div>
+  </section>
 
-</div>
+</main>
 
-<!-- Firebase -->
+
+<footer class="footer">
+  <p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+
+  <p style="margin-top:7px;">
+    <a href="privacy-policy.html">Privacy Policy</a> |
+    <a href="terms.html">Terms</a> |
+    <a href="disclaimer.html">Disclaimer</a>
+  </p>
+</footer>
+
+
 <script type="module">
 
-  import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { auth } from "./firebase.js";
 
   import {
-    getAuth,
     signInWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithPopup,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence,
     sendPasswordResetEmail
-  } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 
-  const firebaseConfig = {
+  const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const loginButton = document.getElementById("loginButton");
+  const statusMessage = document.getElementById("statusMessage");
+  const rememberMe = document.getElementById("rememberMe");
 
-    apiKey: "AIzaSyByZP0D_jKYOitPhOunqn44Z1FMNFF40tc",
-
-    authDomain: "fraudguard-eafd2.firebaseapp.com",
-
-    databaseURL:
-      "https://fraudguard-eafd2-default-rtdb.firebaseio.com",
-
-    projectId: "fraudguard-eafd2",
-
-    storageBucket:
-      "fraudguard-eafd2.firebasestorage.app",
-
-    messagingSenderId: "721145048132",
-
-    appId:
-      "1:721145048132:web:5b40a07526b47230806011",
-
-    measurementId: "G-M32E57QXD1"
-  };
-
-
-  const app = initializeApp(firebaseConfig);
-
-  const auth = getAuth(app);
-
-  const provider = new GoogleAuthProvider();
-
-
-  const message = document.getElementById("message");
-
-
-  function showMessage(text, success = false) {
-
-    message.style.display = "block";
-
-    message.textContent = text;
-
-    message.style.background =
-      success
-      ? "rgba(36,224,132,0.12)"
-      : "rgba(235,79,92,0.12)";
-
-    message.style.color =
-      success
-      ? "#24e084"
-      : "#ff6b78";
+  function showMessage(message) {
+    statusMessage.textContent = message;
+    statusMessage.style.display = "block";
   }
 
 
-  document
-    .getElementById("loginForm")
-    .addEventListener("submit", async (e) => {
+  // Show / Hide Password
 
-      e.preventDefault();
+  document.getElementById("togglePassword")
+    .addEventListener("click", function() {
 
-      const email =
-        document.getElementById("email").value.trim();
+      const hidden = passwordInput.type === "password";
 
-      const password =
-        document.getElementById("password").value;
+      passwordInput.type = hidden ? "text" : "password";
 
-      const btn =
-        document.getElementById("loginBtn");
-
-      btn.disabled = true;
-
-      btn.textContent = "Signing in...";
-
-      try {
-
-        await signInWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-
-        showMessage(
-          "Login successful. Redirecting...",
-          true
-        );
-
-        setTimeout(() => {
-
-          window.location.href =
-            "dashboard.html";
-
-        }, 800);
-
-      }
-
-      catch (error) {
-
-        let msg = "Login failed. Please try again.";
-
-        if (error.code === "auth/invalid-credential") {
-          msg = "Invalid email or password.";
-        }
-
-        else if (error.code === "auth/user-not-found") {
-          msg = "No account found with this email.";
-        }
-
-        else if (error.code === "auth/wrong-password") {
-          msg = "Incorrect password.";
-        }
-
-        else if (error.code === "auth/too-many-requests") {
-          msg = "Too many attempts. Please try again later.";
-        }
-
-        showMessage(msg);
-
-      }
-
-      finally {
-
-        btn.disabled = false;
-
-        btn.textContent = "Sign In";
-
-      }
+      this.textContent = hidden ? "Hide" : "Show";
 
     });
 
 
-  document
-    .getElementById("googleLogin")
-    .addEventListener("click", async () => {
+  // Login
 
-      try {
+  loginForm.addEventListener("submit", async function(event) {
 
-        await signInWithPopup(auth, provider);
+    event.preventDefault();
 
-        window.location.href =
-          "dashboard.html";
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
-      }
-
-      catch (error) {
-
-        showMessage(
-          "Google sign-in failed. Please try again."
-        );
-
-      }
-
-    });
-
-
-  window.forgotPassword = async function() {
-
-    const email =
-      document.getElementById("email").value.trim();
-
-    if (!email) {
-
-      showMessage(
-        "Enter your email address first."
-      );
-
+    if (!email || !password) {
+      showMessage("Please enter your email and password.");
       return;
-
     }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Signing In...";
 
     try {
 
-      await sendPasswordResetEmail(
-        auth,
-        email
-      );
+      const persistence = rememberMe.checked
+        ? browserLocalPersistence
+        : browserSessionPersistence;
+
+      await setPersistence(auth, persistence);
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+      showMessage("Login successful. Redirecting...");
+
+      window.location.href = "dashboard.html";
+
+    } catch (error) {
+
+      const messages = {
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/user-not-found": "No account found with this email.",
+        "auth/wrong-password": "Incorrect password.",
+        "auth/user-disabled": "This account has been disabled.",
+        "auth/too-many-requests": "Too many attempts. Please try again later.",
+        "auth/network-request-failed": "Network error. Check your internet connection."
+      };
 
       showMessage(
-        "Password reset email sent. Check your inbox.",
-        true
+        messages[error.code] ||
+        "Login failed. Please try again."
       );
 
-    }
-
-    catch (error) {
-
-      showMessage(
-        "Could not send reset email. Check the email address."
-      );
+      loginButton.disabled = false;
+      loginButton.textContent = "Login to Your Account →";
 
     }
 
-  };
+  });
 
 
-  window.togglePassword = function() {
+  // Forgot Password
 
-    const password =
-      document.getElementById("password");
+  document.getElementById("forgotPassword")
+    .addEventListener("click", async function(event) {
 
-    const button =
-      document.querySelector(".show-password");
+      event.preventDefault();
 
-    if (password.type === "password") {
+      const email = emailInput.value.trim();
 
-      password.type = "text";
+      if (!email) {
+        showMessage("Please enter your email address first.");
+        emailInput.focus();
+        return;
+      }
 
-      button.textContent = "Hide";
+      try {
 
-    }
+        await sendPasswordResetEmail(auth, email);
 
-    else {
+        showMessage("If the account is registered, a password reset email will be sent.");
 
-      password.type = "password";
+      } catch (error) {
 
-      button.textContent = "Show";
+        showMessage("Unable to process the reset request. Please check your email and try again.");
 
-    }
+      }
 
-  };
+    });
 
 </script>
 
