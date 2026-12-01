@@ -1,1046 +1,285 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="INSPECT CALLER QR Scanner - Scan and analyze suspicious QR codes.">
+<title>QR Scanner | INSPECT CALLER</title>
 
-  <title>Create Account | Inspect Caller</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(0,212,255,.12), transparent 30%),
-        radial-gradient(circle at 85% 85%, rgba(40,120,255,.12), transparent 30%),
-        #061322;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 25px 15px;
-    }
-
-    .register-container {
-      width: 100%;
-      max-width: 470px;
-    }
-
-    .brand {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .brand-icon {
-      width: 64px;
-      height: 64px;
-      margin: auto;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #00d4ff, #2878ff);
-      box-shadow: 0 12px 35px rgba(0,180,255,.22);
-      font-size: 25px;
-      font-weight: 800;
-    }
-
-    .brand h1 {
-      margin: 13px 0 5px;
-      font-size: 27px;
-    }
-
-    .brand p {
-      margin: 0;
-      color: #8098ad;
-      font-size: 12px;
-    }
-
-    .register-card {
-      background: rgba(10,31,51,.94);
-      border: 1px solid rgba(117,164,199,.18);
-      border-radius: 22px;
-      padding: 30px;
-      box-shadow:
-        0 30px 80px rgba(0,0,0,.38),
-        inset 0 1px 0 rgba(255,255,255,.03);
-      backdrop-filter: blur(14px);
-    }
-
-    .heading h2 {
-      margin: 0 0 7px;
-      font-size: 23px;
-    }
-
-    .heading p {
-      margin: 0 0 24px;
-      color: #8098ad;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .input-group {
-      margin-bottom: 16px;
-    }
-
-    .input-group label {
-      display: block;
-      margin-bottom: 7px;
-      color: #dce8f2;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .input-wrap {
-      position: relative;
-    }
-
-    .input-wrap input {
-      width: 100%;
-      height: 50px;
-      padding: 0 15px;
-      border-radius: 10px;
-      border: 1px solid #29445d;
-      background: #071a2c;
-      color: #fff;
-      outline: none;
-      font-size: 14px;
-      transition: .2s;
-    }
-
-    .input-wrap input:focus {
-      border-color: #00d4ff;
-      box-shadow: 0 0 0 3px rgba(0,212,255,.07);
-    }
-
-    .input-wrap input::placeholder {
-      color: #526b81;
-    }
-
-    .password-toggle {
-      position: absolute;
-      right: 12px;
-      top: 15px;
-      border: 0;
-      background: transparent;
-      color: #00d4ff;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .strength {
-      margin-top: 8px;
-      display: flex;
-      gap: 4px;
-    }
-
-    .strength span {
-      height: 3px;
-      flex: 1;
-      border-radius: 5px;
-      background: #263d52;
-    }
-
-    .strength-text {
-      margin-top: 6px;
-      color: #647d92;
-      font-size: 10px;
-    }
-
-    .terms {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin: 18px 0;
-      color: #8299ad;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .terms input {
-      margin-top: 2px;
-      accent-color: #00cfff;
-    }
-
-    .terms a {
-      color: #00d4ff;
-      text-decoration: none;
-    }
-
-    .create-btn {
-      width: 100%;
-      height: 51px;
-      border: 0;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #00d4ff, #2878ff);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(40,120,255,.18);
-      transition: .2s;
-    }
-
-    .create-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(40,120,255,.25);
-    }
-
-    .create-btn:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 22px 0;
-      color: #536c82;
-      font-size: 10px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: #233c53;
-    }
-
-    .google-btn {
-      width: 100%;
-      height: 48px;
-      border-radius: 10px;
-      border: 1px solid #29445d;
-      background: #102940;
-      color: #fff;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .google-btn:hover {
-      background: #15344e;
-    }
-
-    #message {
-      display: none;
-      padding: 11px;
-      margin-bottom: 16px;
-      border-radius: 9px;
-      font-size: 12px;
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    .login-link {
-      text-align: center;
-      margin-top: 21px;
-      color: #8299ad;
-      font-size: 12px;
-    }
-
-    .login-link a {
-      color: #00d4ff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .back-home {
-      display: block;
-      text-align: center;
-      margin-top: 18px;
-      color: #5e778d;
-      font-size: 11px;
-      text-decoration: none;
-    }
-
-    .security-note {
-      text-align: center;
-      color: #50697f;
-      font-size: 9px;
-      margin-top: 18px;
-    }
-
-    @media(max-width:500px) {
-      .register-card {
-        padding: 23px 19px;
-      }
-
-      .brand h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#061a36,#073c70,#087fc4);
+color:#fff;min-height:100vh;
+}
+header{
+padding:20px 6%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #ffffff25;
+}
+.logo{font-size:23px;font-weight:800;color:#65d5ff}
+header a{color:#fff;text-decoration:none}
+.container{max-width:850px;margin:45px auto;padding:15px}
+.card{
+background:#102f53;border:1px solid #48c9ff66;
+border-radius:20px;padding:30px;
+box-shadow:0 15px 40px #0005;
+}
+h1{text-align:center;color:#69d5ff;font-size:30px}
+.subtitle{text-align:center;color:#c1e5fa;margin:12px 0 25px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+.tabs button{
+flex:1;padding:13px;border-radius:10px;
+border:1px solid #49c9ff;background:#08294a;
+color:#fff;cursor:pointer;font-weight:bold;
+}
+.tabs button.active{background:#32baf3;color:#062545}
+#reader{
+width:100%;max-width:500px;margin:15px auto;
+border:2px solid #55d3ff;border-radius:15px;
+overflow:hidden;
+}
+.panel{display:none}
+.panel.active{display:block}
+.primary{
+width:100%;padding:15px;margin-top:15px;
+border:0;border-radius:10px;
+background:linear-gradient(90deg,#12a9ed,#56d6ff);
+color:#062545;font-size:16px;font-weight:bold;
+cursor:pointer;
+}
+.upload{
+display:block;padding:25px;text-align:center;
+border:2px dashed #56cfff;border-radius:12px;
+cursor:pointer;background:#08294a;
+}
+.upload input{display:none}
+#result{
+display:none;margin-top:25px;padding:20px;
+border:1px solid #4acbff;border-radius:13px;
+background:#082746;
+}
+#result h3{color:#6cdaff;margin-bottom:15px}
+.output{
+padding:12px;background:#0e385d;
+border-radius:9px;overflow-wrap:anywhere;
+margin:10px 0;
+}
+.status{color:#6fffb0;font-weight:bold}
+.warning{color:#ffcb6a;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:12px;color:#b6d5e9;margin-top:15px;line-height:1.7}
+footer{text-align:center;padding:30px;color:#b7d9ef}
+footer a{color:#65d5ff;text-decoration:none}
+@media(max-width:600px){
+.container{margin:20px auto;padding:10px}
+.card{padding:18px}
+h1{font-size:24px}
+.tabs{flex-direction:column}
+}
+</style>
 </head>
 
 <body>
 
-<div class="register-container">
-
-  <!-- BRAND -->
-
-  <div class="brand">
-
-    <div class="brand-icon">
-      IC
-    </div>
-
-    <h1>Inspect Caller</h1>
-
-    <p>
-      Digital Fraud Intelligence & Protection
-    </p>
-
-  </div>
-
-
-  <!-- REGISTER CARD -->
-
-  <div class="register-card">
-
-    <div class="heading">
-
-      <h2>Create your account</h2>
-
-      <p>
-        Join Inspect Caller and access your personal
-        fraud intelligence dashboard.
-      </p>
-
-    </div>
-
-
-    <div id="message"></div>
-
-
-    <form id="registerForm">
-
-      <!-- NAME -->
-
-      <div class="input-group">
-
-        <label for="name">
-          FULL NAME
-        </label>
-
-        <div class="input-wrap">
-
-          <input
-            type="text"
-            id="name"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-          >
-
-        </div>
-
-      </div>
-
-
-      <!-- EMAIL -->
-
-      <div class="input-group">
-
-        <label for="email">
-          EMAIL ADDRESS
-        </label>
-
-        <div class="input-wrap">
-
-          <input
-            type="email"
-            id="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required
-          >
-
-        </div>
-
-      </div>
-
-
-      <!-- PASSWORD -->
-
-      <div class="input-group">
-
-        <label for="password">
-          PASSWORD
-        </label>
-
-        <div class="input-wrap">
-
-          <input
-            type="password"
-            id="password"
-            placeholder="Create a strong password"
-            autocomplete="new-password"
-            required
-            minlength="8"
-          >
-
-          <button
-            type="button"
-            class="password-toggle"
-            onclick="togglePassword('password', this)"
-          >
-            SHOW
-          </button>
-
-        </div>
-
-
-        <div class="strength">
-
-          <span id="s1"></span>
-          <span id="s2"></span>
-          <span id="s3"></span>
-          <span id="s4"></span>
-
-        </div>
-
-        <div
-          class="strength-text"
-          id="strengthText"
-        >
-          Use 8+ characters with numbers and symbols.
-        </div>
-
-      </div>
-
-
-      <!-- CONFIRM PASSWORD -->
-
-      <div class="input-group">
-
-        <label for="confirmPassword">
-          CONFIRM PASSWORD
-        </label>
-
-        <div class="input-wrap">
-
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-            autocomplete="new-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="password-toggle"
-            onclick="togglePassword('confirmPassword', this)"
-          >
-            SHOW
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <!-- TERMS -->
-
-      <label class="terms">
-
-        <input
-          type="checkbox"
-          id="terms"
-          required
-        >
-
-        <span>
-          I agree to the
-          <a href="terms.html">
-            Terms & Conditions
-          </a>
-          and
-          <a href="privacy-policy.html">
-            Privacy Policy
-          </a>.
-        </span>
-
-      </label>
-
-
-      <!-- CREATE -->
-
-      <button
-        type="submit"
-        class="create-btn"
-        id="createBtn"
-      >
-        Create Secure Account
-      </button>
-
-    </form>
-
-
-    <div class="divider">
-      OR
-    </div>
-
-
-    <!-- GOOGLE -->
-
-    <button
-      class="google-btn"
-      id="googleBtn"
-    >
-      Continue with Google
-    </button>
-
-
-    <div class="login-link">
-
-      Already have an account?
-
-      <a href="login.html">
-        Sign in
-      </a>
-
-    </div>
-
-  </div>
-
-
-  <a
-    href="index.html"
-    class="back-home"
-  >
-    ← Back to Inspect Caller
-  </a>
-
-
-  <div class="security-note">
-    🔐 Your account is protected by Firebase Authentication.
-  </div>
-
+<header>
+<div class="logo">INSPECT CALLER</div>
+<a href="index.html">Home</a>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h1>Global QR Scanner</h1>
+<p class="subtitle">
+Scan QR Codes & Identify Suspicious Links
+</p>
+
+<div class="tabs">
+<button class="active" onclick="showPanel('camera',this)">
+Camera Scanner
+</button>
+<button onclick="showPanel('upload',this)">
+Upload QR Image
+</button>
 </div>
 
-
-<script type="module">
-
-  import {
-    initializeApp
-  } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    updateProfile,
-    GoogleAuthProvider,
-    signInWithPopup
-  } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-
-  import {
-    getDatabase,
-    ref,
-    set
-  } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-
-  const firebaseConfig = {
-
-    apiKey:
-      "AIzaSyByZP0D_jKYOitPhOunqn44Z1FMNFF40tc",
-
-    authDomain:
-      "fraudguard-eafd2.firebaseapp.com",
-
-    databaseURL:
-      "https://fraudguard-eafd2-default-rtdb.firebaseio.com",
-
-    projectId:
-      "fraudguard-eafd2",
-
-    storageBucket:
-      "fraudguard-eafd2.firebasestorage.app",
-
-    messagingSenderId:
-      "721145048132",
-
-    appId:
-      "1:721145048132:web:5b40a07526b47230806011",
-
-    measurementId:
-      "G-M32E57QXD1"
-
-  };
-
-
-  const app =
-    initializeApp(firebaseConfig);
-
-
-  const auth =
-    getAuth(app);
-
-
-  const database =
-    getDatabase(app);
-
-
-  const provider =
-    new GoogleAuthProvider();
-
-
-  const message =
-    document.getElementById("message");
-
-
-  function showMessage(
-    msg,
-    success = false
-  ) {
-
-    message.style.display = "block";
-
-    message.textContent = msg;
-
-    message.style.background =
-      success
-      ? "rgba(36,224,132,.10)"
-      : "rgba(235,79,92,.10)";
-
-    message.style.color =
-      success
-      ? "#24e084"
-      : "#ff737e";
-
-  }
-
-
-  /* PASSWORD STRENGTH */
-
-  document
-    .getElementById("password")
-    .addEventListener(
-      "input",
-      updateStrength
-    );
-
-
-  function updateStrength() {
-
-    const password =
-      document.getElementById("password")
-      .value;
-
-    const bars = [
-
-      document.getElementById("s1"),
-      document.getElementById("s2"),
-      document.getElementById("s3"),
-      document.getElementById("s4")
-
-    ];
-
-
-    let score = 0;
-
-
-    if (password.length >= 8)
-      score++;
-
-    if (/[A-Z]/.test(password))
-      score++;
-
-    if (/[0-9]/.test(password))
-      score++;
-
-    if (/[^A-Za-z0-9]/.test(password))
-      score++;
-
-
-    bars.forEach(
-      bar => {
-        bar.style.background =
-          "#263d52";
-      }
-    );
-
-
-    const colors = [
-      "#ff5964",
-      "#f0b336",
-      "#43c8ff",
-      "#24e084"
-    ];
-
-
-    for (
-      let i = 0;
-      i < score;
-      i++
-    ) {
-
-      bars[i].style.background =
-        colors[score - 1];
-
-    }
-
-
-    const text =
-      document.getElementById(
-        "strengthText"
-      );
-
-
-    if (!password) {
-
-      text.textContent =
-        "Use 8+ characters with numbers and symbols.";
-
-    }
-
-    else if (score <= 1) {
-
-      text.textContent =
-        "Weak password";
-
-    }
-
-    else if (score === 2) {
-
-      text.textContent =
-        "Fair password";
-
-    }
-
-    else if (score === 3) {
-
-      text.textContent =
-        "Good password";
-
-    }
-
-    else {
-
-      text.textContent =
-        "Strong password ✓";
-
-    }
-
-  }
-
-
-  /* PASSWORD SHOW/HIDE */
-
-  window.togglePassword =
-    function(id, button) {
-
-      const input =
-        document.getElementById(id);
-
-
-      if (
-        input.type === "password"
-      ) {
-
-        input.type = "text";
-
-        button.textContent =
-          "HIDE";
-
-      }
-
-      else {
-
-        input.type = "password";
-
-        button.textContent =
-          "SHOW";
-
-      }
-
-    };
-
-
-  /* EMAIL REGISTRATION */
-
-  document
-    .getElementById("registerForm")
-    .addEventListener(
-      "submit",
-      async function(e) {
-
-        e.preventDefault();
-
-
-        const name =
-          document.getElementById("name")
-          .value.trim();
-
-        const email =
-          document.getElementById("email")
-          .value.trim();
-
-        const password =
-          document.getElementById("password")
-          .value;
-
-        const confirmPassword =
-          document.getElementById(
-            "confirmPassword"
-          ).value;
-
-        const terms =
-          document.getElementById("terms")
-          .checked;
-
-
-        if (!terms) {
-
-          showMessage(
-            "Please accept the Terms & Conditions."
-          );
-
-          return;
-
-        }
-
-
-        if (password !== confirmPassword) {
-
-          showMessage(
-            "Passwords do not match."
-          );
-
-          return;
-
-        }
-
-
-        if (password.length < 8) {
-
-          showMessage(
-            "Password must contain at least 8 characters."
-          );
-
-          return;
-
-        }
-
-
-        const button =
-          document.getElementById(
-            "createBtn"
-          );
-
-
-        button.disabled = true;
-
-        button.textContent =
-          "Creating account...";
-
-
-        try {
-
-          const credential =
-            await createUserWithEmailAndPassword(
-              auth,
-              email,
-              password
-            );
-
-
-          const user =
-            credential.user;
-
-
-          await updateProfile(
-            user,
-            {
-              displayName: name
-            }
-          );
-
-
-          /*
-            Store non-sensitive profile information.
-            Never store the user's password here.
-          */
-
-          await set(
-            ref(
-              database,
-              "users/" + user.uid
-            ),
-            {
-
-              uid: user.uid,
-
-              name: name,
-
-              email: email,
-
-              createdAt:
-                new Date().toISOString(),
-
-              role: "user",
-
-              accountStatus:
-                "active"
-
-            }
-          );
-
-
-          showMessage(
-            "Account created successfully. Redirecting...",
-            true
-          );
-
-
-          setTimeout(
-            () => {
-
-              window.location.href =
-                "dashboard.html";
-
-            },
-            900
-          );
-
-
-        }
-
-        catch(error) {
-
-          let msg =
-            "Registration failed. Please try again.";
-
-
-          if (
-            error.code ===
-            "auth/email-already-in-use"
-          ) {
-
-            msg =
-              "An account already exists with this email.";
-
-          }
-
-          else if (
-            error.code ===
-            "auth/invalid-email"
-          ) {
-
-            msg =
-              "Please enter a valid email address.";
-
-          }
-
-          else if (
-            error.code ===
-            "auth/weak-password"
-          ) {
-
-            msg =
-              "Please choose a stronger password.";
-
-          }
-
-
-          showMessage(msg);
-
-
-          button.disabled = false;
-
-          button.textContent =
-            "Create Secure Account";
-
-        }
-
-      }
-    );
-
-
-  /* GOOGLE SIGNUP */
-
-  document
-    .getElementById("googleBtn")
-    .addEventListener(
-      "click",
-      async function() {
-
-        try {
-
-          const result =
-            await signInWithPopup(
-              auth,
-              provider
-            );
-
-
-          const user =
-            result.user;
-
-
-          await set(
-            ref(
-              database,
-              "users/" + user.uid
-            ),
-            {
-
-              uid: user.uid,
-
-              name:
-                user.displayName || "",
-
-              email:
-                user.email || "",
-
-              photoURL:
-                user.photoURL || "",
-
-              updatedAt:
-                new Date().toISOString(),
-
-              role: "user",
-
-              accountStatus:
-                "active"
-
-            }
-          );
-
-
-          window.location.href =
-            "dashboard.html";
-
-
-        }
-
-        catch(error) {
-
-          showMessage(
-            "Google sign-up failed. Please try again."
-          );
-
-        }
-
-      }
-    );
-
+<div class="panel active" id="camera">
+<div id="reader"></div>
+<button class="primary" id="startBtn" onclick="startScanner()">
+START CAMERA SCANNER
+</button>
+<button class="primary" onclick="stopScanner()">
+STOP CAMERA
+</button>
+</div>
+
+<div class="panel" id="upload">
+<label class="upload">
+<big>📷 Upload QR Code Image</big>
+<p class="small">Choose a JPG, PNG or other supported image</p>
+<input type="file" id="qrFile" accept="image/*"
+onchange="scanImage(event)">
+</label>
+</div>
+
+<div id="result">
+<h3>QR Scan Result</h3>
+<div id="qrStatus"></div>
+<div class="output" id="qrText"></div>
+<div id="qrLink"></div>
+<button class="primary" onclick="copyResult()">
+COPY SCANNED RESULT
+</button>
+</div>
+
+<div class="small">
+<strong>Security Notice:</strong>
+Scanning a QR code does not guarantee that its destination
+is safe. Never enter passwords, banking details or OTPs
+on an unknown website. INSPECT CALLER does not automatically
+open scanned links.
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+<p>Global Digital Fraud Intelligence & Protection</p>
+<br>
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="disclaimer.html">Disclaimer</a> |
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+let scanner=null;
+let scanning=false;
+let scannedValue="";
+
+function showPanel(name,button){
+document.querySelectorAll(".panel").forEach(p=>{
+p.classList.remove("active");
+});
+document.querySelectorAll(".tabs button").forEach(b=>{
+b.classList.remove("active");
+});
+document.getElementById(name).classList.add("active");
+button.classList.add("active");
+if(name==="upload")stopScanner();
+}
+
+function displayResult(value){
+scannedValue=value;
+const result=document.getElementById("result");
+const status=document.getElementById("qrStatus");
+const text=document.getElementById("qrText");
+const link=document.getElementById("qrLink");
+
+result.style.display="block";
+text.textContent=value;
+link.innerHTML="";
+
+try{
+const url=new URL(value);
+if(url.protocol==="http:"||url.protocol==="https:"){
+const host=url.hostname;
+const suspicious=
+url.protocol!=="https:" ||
+/@|xn--/i.test(value) ||
+/bit\.ly|tinyurl\.com|t\.co|shorturl\.at/i.test(host);
+
+status.innerHTML=suspicious
+?'<p class="warning">⚠️ CAUTION: Review this URL carefully.</p>'
+:'<p class="status">URL detected. No immediate format warning.</p>';
+
+link.innerHTML=
+'<p class="small">Domain: '+escapeHTML(host)+'</p>';
+}else{
+status.innerHTML='<p class="warning">Non-web QR content. Verify before using.</p>';
+}
+}catch(e){
+status.innerHTML='<p class="warning">Text or other QR data detected. Verify its source.</p>';
+}
+}
+
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,char=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[char]));
+}
+
+async function startScanner(){
+if(!window.Html5Qrcode){
+alert("QR scanner library failed to load.");
+return;
+}
+if(scanning)return;
+
+try{
+if(!scanner)scanner=new Html5Qrcode("reader");
+
+await scanner.start(
+{facingMode:"environment"},
+{fps:10,qrbox:{width:250,height:250}},
+decodedText=>{
+displayResult(decodedText);
+stopScanner();
+},
+()=>{}
+);
+scanning=true;
+}catch(error){
+alert("Camera access failed. Allow camera permission and use HTTPS.");
+}
+}
+
+async function stopScanner(){
+if(scanner&&scanning){
+try{
+await scanner.stop();
+scanning=false;
+}catch(e){
+console.log("Camera stop error",e);
+}
+}
+}
+
+async function scanImage(event){
+const file=event.target.files[0];
+if(!file)return;
+
+if(!window.Html5Qrcode){
+alert("QR scanner library failed to load.");
+return;
+}
+
+try{
+if(!scanner)scanner=new Html5Qrcode("reader");
+const decoded=await scanner.scanFile(file,true);
+displayResult(decoded);
+}catch(error){
+alert("No readable QR code found in this image.");
+}
+event.target.value="";
+}
+
+function copyResult(){
+if(!scannedValue)return;
+navigator.clipboard.writeText(scannedValue)
+.then(()=>alert("QR result copied!"))
+.catch(()=>alert("Unable to copy. Please copy manually."));
+}
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden)stopScanner();
+});
 </script>
 
 </body>
