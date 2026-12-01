@@ -4,82 +4,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="INSPECT CALLER QR Scanner - Scan and analyze suspicious QR codes.">
-<title>QR Scanner | INSPECT CALLER</title>
-
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<meta name="description" content="Create your INSPECT CALLER account and access global digital fraud protection services.">
+<title>Create Account | INSPECT CALLER</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
 font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#061a36,#073c70,#087fc4);
-color:#fff;min-height:100vh;
+background:linear-gradient(135deg,#061a36,#073b70,#0785c8);
+color:#fff;
+min-height:100vh;
 }
+
 header{
-padding:20px 6%;display:flex;
-justify-content:space-between;align-items:center;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
 border-bottom:1px solid #ffffff25;
 }
-.logo{font-size:23px;font-weight:800;color:#65d5ff}
-header a{color:#fff;text-decoration:none}
-.container{max-width:850px;margin:45px auto;padding:15px}
+
+.logo{
+font-size:23px;
+font-weight:800;
+color:#65d5ff;
+}
+
+header a{
+color:#fff;
+text-decoration:none;
+}
+
+.container{
+max-width:500px;
+margin:45px auto;
+padding:15px;
+}
+
 .card{
-background:#102f53;border:1px solid #48c9ff66;
-border-radius:20px;padding:30px;
-box-shadow:0 15px 40px #0005;
+background:#102f53;
+border:1px solid #50caff66;
+border-radius:20px;
+padding:32px;
+box-shadow:0 15px 45px #0005;
 }
-h1{text-align:center;color:#69d5ff;font-size:30px}
-.subtitle{text-align:center;color:#c1e5fa;margin:12px 0 25px}
-.tabs{display:flex;gap:10px;margin-bottom:20px}
-.tabs button{
-flex:1;padding:13px;border-radius:10px;
-border:1px solid #49c9ff;background:#08294a;
-color:#fff;cursor:pointer;font-weight:bold;
+
+.logo-text{
+text-align:center;
+font-size:25px;
+font-weight:800;
+color:#69d5ff;
 }
-.tabs button.active{background:#32baf3;color:#062545}
-#reader{
-width:100%;max-width:500px;margin:15px auto;
-border:2px solid #55d3ff;border-radius:15px;
-overflow:hidden;
+
+h1{
+text-align:center;
+font-size:29px;
+margin-top:12px;
 }
-.panel{display:none}
-.panel.active{display:block}
-.primary{
-width:100%;padding:15px;margin-top:15px;
-border:0;border-radius:10px;
+
+.subtitle{
+text-align:center;
+color:#badff6;
+margin:10px 0 25px;
+font-size:14px;
+}
+
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin:17px 0 8px;
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #4bbfff;
+border-radius:9px;
+background:#082746;
+color:#fff;
+font-size:15px;
+outline:none;
+}
+
+input:focus{
+border-color:#76e0ff;
+box-shadow:0 0 0 3px #36bfff25;
+}
+
+input::placeholder{
+color:#a8c8df;
+}
+
+.password-box{
+position:relative;
+}
+
+.password-box input{
+padding-right:65px;
+}
+
+.toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+background:none;
+border:0;
+color:#64d6ff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.terms{
+display:flex;
+align-items:flex-start;
+gap:10px;
+margin-top:20px;
+font-size:13px;
+color:#c9e7f8;
+line-height:1.6;
+}
+
+.terms input{
+width:17px;
+height:17px;
+margin-top:3px;
+flex-shrink:0;
+}
+
+.terms a{
+color:#69d5ff;
+text-decoration:none;
+}
+
+.submit-btn{
+width:100%;
+padding:15px;
+margin-top:23px;
+border:0;
+border-radius:10px;
 background:linear-gradient(90deg,#12a9ed,#56d6ff);
-color:#062545;font-size:16px;font-weight:bold;
+color:#062545;
+font-size:16px;
+font-weight:bold;
 cursor:pointer;
 }
-.upload{
-display:block;padding:25px;text-align:center;
-border:2px dashed #56cfff;border-radius:12px;
-cursor:pointer;background:#08294a;
+
+.submit-btn:hover{
+opacity:.9;
 }
-.upload input{display:none}
-#result{
-display:none;margin-top:25px;padding:20px;
-border:1px solid #4acbff;border-radius:13px;
+
+.submit-btn:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.message{
+display:none;
+padding:12px;
+border-radius:8px;
+margin-top:17px;
+font-size:13px;
+line-height:1.5;
+}
+
+.error{
+display:block;
+background:#672b36;
+color:#ffdce2;
+}
+
+.success{
+display:block;
+background:#124e48;
+color:#b8ffe8;
+}
+
+.login-link{
+text-align:center;
+margin-top:23px;
+color:#c9e7f8;
+font-size:14px;
+}
+
+.login-link a{
+color:#69d5ff;
+font-weight:bold;
+text-decoration:none;
+}
+
+.security{
+margin-top:22px;
+padding:14px;
+border-radius:10px;
 background:#082746;
+color:#b9d9ed;
+font-size:12px;
+line-height:1.7;
 }
-#result h3{color:#6cdaff;margin-bottom:15px}
-.output{
-padding:12px;background:#0e385d;
-border-radius:9px;overflow-wrap:anywhere;
-margin:10px 0;
+
+footer{
+text-align:center;
+padding:30px 15px;
+color:#b7d9ef;
+font-size:13px;
 }
-.status{color:#6fffb0;font-weight:bold}
-.warning{color:#ffcb6a;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-.small{font-size:12px;color:#b6d5e9;margin-top:15px;line-height:1.7}
-footer{text-align:center;padding:30px;color:#b7d9ef}
-footer a{color:#65d5ff;text-decoration:none}
-@media(max-width:600px){
-.container{margin:20px auto;padding:10px}
-.card{padding:18px}
-h1{font-size:24px}
-.tabs{flex-direction:column}
+
+footer a{
+color:#65d5ff;
+text-decoration:none;
+margin:0 6px;
+}
+
+@media(max-width:550px){
+.container{margin:22px auto}
+.card{padding:22px}
+h1{font-size:25px}
+header{padding:17px}
 }
 </style>
 </head>
@@ -92,57 +235,106 @@ h1{font-size:24px}
 </header>
 
 <div class="container">
+
 <div class="card">
 
-<h1>Global QR Scanner</h1>
+<div class="logo-text">INSPECT CALLER</div>
+
+<h1>Create Account</h1>
+
 <p class="subtitle">
-Scan QR Codes & Identify Suspicious Links
+Join our Global Digital Fraud Intelligence & Protection Platform.
 </p>
 
-<div class="tabs">
-<button class="active" onclick="showPanel('camera',this)">
-Camera Scanner
-</button>
-<button onclick="showPanel('upload',this)">
-Upload QR Image
+<form id="registerForm">
+
+<label for="fullname">Full Name</label>
+<input
+type="text"
+id="fullname"
+placeholder="Enter your full name"
+autocomplete="name"
+required
+>
+
+<label for="email">Email Address</label>
+<input
+type="email"
+id="email"
+placeholder="Enter your email address"
+autocomplete="email"
+required
+>
+
+<label for="phone">Phone Number</label>
+<input
+type="tel"
+id="phone"
+placeholder="+8801XXXXXXXXX"
+autocomplete="tel"
+required
+>
+
+<label for="password">Password</label>
+
+<div class="password-box">
+<input
+type="password"
+id="password"
+placeholder="Create a strong password"
+autocomplete="new-password"
+minlength="8"
+required
+>
+<button type="button" class="toggle"
+onclick="togglePassword('password',this)">
+Show
 </button>
 </div>
 
-<div class="panel active" id="camera">
-<div id="reader"></div>
-<button class="primary" id="startBtn" onclick="startScanner()">
-START CAMERA SCANNER
-</button>
-<button class="primary" onclick="stopScanner()">
-STOP CAMERA
-</button>
-</div>
+<label for="confirmPassword">Confirm Password</label>
 
-<div class="panel" id="upload">
-<label class="upload">
-<big>📷 Upload QR Code Image</big>
-<p class="small">Choose a JPG, PNG or other supported image</p>
-<input type="file" id="qrFile" accept="image/*"
-onchange="scanImage(event)">
-</label>
-</div>
-
-<div id="result">
-<h3>QR Scan Result</h3>
-<div id="qrStatus"></div>
-<div class="output" id="qrText"></div>
-<div id="qrLink"></div>
-<button class="primary" onclick="copyResult()">
-COPY SCANNED RESULT
+<div class="password-box">
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm your password"
+autocomplete="new-password"
+required
+>
+<button type="button" class="toggle"
+onclick="togglePassword('confirmPassword',this)">
+Show
 </button>
 </div>
 
-<div class="small">
-<strong>Security Notice:</strong>
-Scanning a QR code does not guarantee that its destination
-is safe. Never enter passwords, banking details or OTPs
-on an unknown website. INSPECT CALLER does not automatically
-open scanned links.
+<div class="terms">
+<input type="checkbox" id="agree" required>
+<span>
+I agree to the
+<a href="terms.html">Terms & Conditions</a>
+and
+<a href="privacy-policy.html">Privacy Policy</a>.
+</span>
+</div>
+
+<button type="submit" class="submit-btn" id="registerBtn">
+CREATE ACCOUNT
+</button>
+
+<div id="message" class="message" role="status"></div>
+
+</form>
+
+<div class="security">
+🔒 Your account information is processed through the
+configured authentication service. Never share your password
+or verification codes with anyone.
+</div>
+
+<div class="login-link">
+Already have an account?
+<a href="login.html">Login Now</a>
 </div>
 
 </div>
@@ -152,133 +344,121 @@ open scanned links.
 <p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
 <p>Global Digital Fraud Intelligence & Protection</p>
 <br>
-<a href="privacy-policy.html">Privacy Policy</a> |
-<a href="disclaimer.html">Disclaimer</a> |
+<a href="index.html">Home</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="terms.html">Terms</a>
 <a href="contact.html">Contact</a>
 </footer>
 
-<script>
-let scanner=null;
-let scanning=false;
-let scannedValue="";
+<script type="module">
+import { auth, db } from "./firebase.js";
 
-function showPanel(name,button){
-document.querySelectorAll(".panel").forEach(p=>{
-p.classList.remove("active");
-});
-document.querySelectorAll(".tabs button").forEach(b=>{
-b.classList.remove("active");
-});
-document.getElementById(name).classList.add("active");
-button.classList.add("active");
-if(name==="upload")stopScanner();
+import {
+createUserWithEmailAndPassword,
+updateProfile
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+doc,setDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const form=document.getElementById("registerForm");
+const message=document.getElementById("message");
+const button=document.getElementById("registerBtn");
+
+function showMessage(text,type){
+message.textContent=text;
+message.className="message "+type;
 }
 
-function displayResult(value){
-scannedValue=value;
-const result=document.getElementById("result");
-const status=document.getElementById("qrStatus");
-const text=document.getElementById("qrText");
-const link=document.getElementById("qrLink");
-
-result.style.display="block";
-text.textContent=value;
-link.innerHTML="";
-
-try{
-const url=new URL(value);
-if(url.protocol==="http:"||url.protocol==="https:"){
-const host=url.hostname;
-const suspicious=
-url.protocol!=="https:" ||
-/@|xn--/i.test(value) ||
-/bit\.ly|tinyurl\.com|t\.co|shorturl\.at/i.test(host);
-
-status.innerHTML=suspicious
-?'<p class="warning">⚠️ CAUTION: Review this URL carefully.</p>'
-:'<p class="status">URL detected. No immediate format warning.</p>';
-
-link.innerHTML=
-'<p class="small">Domain: '+escapeHTML(host)+'</p>';
+window.togglePassword=function(id,btn){
+const field=document.getElementById(id);
+if(field.type==="password"){
+field.type="text";
+btn.textContent="Hide";
 }else{
-status.innerHTML='<p class="warning">Non-web QR content. Verify before using.</p>';
+field.type="password";
+btn.textContent="Show";
 }
-}catch(e){
-status.innerHTML='<p class="warning">Text or other QR data detected. Verify its source.</p>';
-}
-}
+};
 
-function escapeHTML(str){
-return str.replace(/[&<>"']/g,char=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
-}[char]));
-}
+form.addEventListener("submit",async(e)=>{
+e.preventDefault();
 
-async function startScanner(){
-if(!window.Html5Qrcode){
-alert("QR scanner library failed to load.");
+const name=document.getElementById("fullname").value.trim();
+const email=document.getElementById("email").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirmPassword").value;
+
+if(!name||!email||!phone||!password||!confirm){
+showMessage("Please complete all required fields.","error");
 return;
 }
-if(scanning)return;
+
+if(password.length<8){
+showMessage("Password must contain at least 8 characters.","error");
+return;
+}
+
+if(password!==confirm){
+showMessage("Passwords do not match.","error");
+return;
+}
+
+if(!document.getElementById("agree").checked){
+showMessage("Please accept the Terms and Privacy Policy.","error");
+return;
+}
+
+button.disabled=true;
+button.textContent="CREATING ACCOUNT...";
 
 try{
-if(!scanner)scanner=new Html5Qrcode("reader");
-
-await scanner.start(
-{facingMode:"environment"},
-{fps:10,qrbox:{width:250,height:250}},
-decodedText=>{
-displayResult(decodedText);
-stopScanner();
-},
-()=>{}
+const credential=await createUserWithEmailAndPassword(
+auth,email,password
 );
-scanning=true;
+
+const user=credential.user;
+
+await updateProfile(user,{displayName:name});
+
+await setDoc(doc(db,"users",user.uid),{
+uid:user.uid,
+name:name,
+email:email,
+phone:phone,
+role:"user",
+createdAt:serverTimestamp()
+});
+
+showMessage(
+"Account created successfully! Redirecting...",
+"success"
+);
+
+setTimeout(()=>{
+window.location.href="dashboard.html";
+},1500);
+
 }catch(error){
-alert("Camera access failed. Allow camera permission and use HTTPS.");
-}
-}
+console.error(error);
 
-async function stopScanner(){
-if(scanner&&scanning){
-try{
-await scanner.stop();
-scanning=false;
-}catch(e){
-console.log("Camera stop error",e);
-}
-}
-}
+const errors={
+"auth/email-already-in-use":"This email is already registered.",
+"auth/invalid-email":"Please enter a valid email address.",
+"auth/weak-password":"Please choose a stronger password.",
+"auth/network-request-failed":"Network error. Please try again."
+};
 
-async function scanImage(event){
-const file=event.target.files[0];
-if(!file)return;
+showMessage(
+errors[error.code]||"Registration failed. Please check Firebase configuration and try again.",
+"error"
+);
 
-if(!window.Html5Qrcode){
-alert("QR scanner library failed to load.");
-return;
+button.disabled=false;
+button.textContent="CREATE ACCOUNT";
 }
-
-try{
-if(!scanner)scanner=new Html5Qrcode("reader");
-const decoded=await scanner.scanFile(file,true);
-displayResult(decoded);
-}catch(error){
-alert("No readable QR code found in this image.");
-}
-event.target.value="";
-}
-
-function copyResult(){
-if(!scannedValue)return;
-navigator.clipboard.writeText(scannedValue)
-.then(()=>alert("QR result copied!"))
-.catch(()=>alert("Unable to copy. Please copy manually."));
-}
-
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden)stopScanner();
 });
 </script>
 
