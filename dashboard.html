@@ -1,1124 +1,262 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INSPECT CALLER User Dashboard - Digital Fraud Intelligence and Protection.">
+  <title>Dashboard | INSPECT CALLER</title>
+  <link rel="stylesheet" href="style.css">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+  <style>
+    body {
+      background: #eaf7ff;
+      color: #102d49;
+      margin: 0;
+    }
 
-    <title>Dashboard | Inspect Caller</title>
+    .dashboard {
+      max-width: 1150px;
+      margin: auto;
+      padding: 22px;
+    }
 
-    <meta
-        name="description"
-        content="Inspect Caller user dashboard"
-    >
+    .welcome {
+      background: #c8eaff;
+      border: 1px solid #a6d8f5;
+      border-radius: 18px;
+      padding: 25px;
+      margin: 20px 0;
+    }
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
+    .welcome h1 {
+      color: #0879bd;
+      margin: 0 0 10px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .dash-card {
+      background: #d9efff;
+      border: 1px solid #b5dcf5;
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .dash-card h3 {
+      color: #0879bd;
+      margin-top: 0;
+    }
+
+    .dash-card p {
+      line-height: 1.6;
+    }
+
+    .dash-button {
+      display: inline-block;
+      background: #0879bd;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .dash-button:hover {
+      background: #075d96;
+    }
+
+    .section-box {
+      background: #d9efff;
+      border: 1px solid #b5dcf5;
+      padding: 22px;
+      border-radius: 16px;
+      margin: 20px 0;
+    }
+
+    .section-box h2 {
+      color: #0879bd;
+    }
+
+    .activity {
+      background: #c6e7fb;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .dashboard-footer {
+      text-align: center;
+      padding: 25px;
+      color: #52738e;
+    }
+
+    @media(max-width:600px) {
+      .dashboard {
+        padding: 13px;
+      }
+
+      .welcome {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
-
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
-
-<header class="navbar">
-
-    <div class="container nav-inner">
-
-        <a
-            href="index.html"
-            class="brand"
-        >
-
-            <span class="brand-logo">
-                🛡️
-            </span>
-
-            <span class="brand-name">
-                INSPECT<span>CALLER</span>
-            </span>
-
-        </a>
-
-
-        <nav class="nav-links">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a
-                href="dashboard.html"
-                class="active"
-            >
-                Dashboard
-            </a>
-
-            <a href="scanner.html">
-                Scanner
-            </a>
-
-            <a href="report.html">
-                Report
-            </a>
-
-            <a href="contact.html">
-                Support
-            </a>
-
-            <button
-                class="nav-button"
-                onclick="logout()"
-                style="border:0;cursor:pointer;"
-            >
-                Logout
-            </button>
-
-        </nav>
-
-    </div>
-
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="ai-chat.html">AI Chat</a>
+    <a href="report.html">Report Scam</a>
+    <a href="contact.html">Contact</a>
+    <a href="#" id="logoutBtn">Logout</a>
+  </nav>
 </header>
 
-
-<!-- =====================================================
-     DASHBOARD LAYOUT
-===================================================== -->
-
-<div class="dashboard-grid">
-
-
-    <!-- =================================================
-         SIDEBAR
-    ================================================== -->
-
-    <aside class="sidebar">
-
-        <div class="section-label">
-            MY ACCOUNT
-        </div>
-
-
-        <div
-            style="
-                margin-top:12px;
-                padding:14px;
-                border:1px solid rgba(90,125,155,.2);
-                border-radius:10px;
-                background:#1a283c;
-            "
-        >
-
-            <div
-                style="
-                    width:42px;
-                    height:42px;
-                    display:grid;
-                    place-items:center;
-                    border-radius:10px;
-                    background:#243852;
-                    font-size:20px;
-                "
-            >
-                👤
-            </div>
-
-
-            <strong
-                id="sideUserName"
-                style="
-                    display:block;
-                    margin-top:10px;
-                    color:#e5edf2;
-                    font-size:10px;
-                "
-            >
-                User
-            </strong>
-
-
-            <small
-                id="sideUserEmail"
-                style="
-                    display:block;
-                    margin-top:3px;
-                    color:#708491;
-                    font-size:7px;
-                    word-break:break-word;
-                "
-            >
-                Loading...
-            </small>
-
-        </div>
-
-
-        <div class="sidebar-menu">
-
-            <a
-                href="#overview"
-                class="active"
-            >
-                📊 Overview
-            </a>
-
-            <a href="scanner.html">
-                🔎 Scan Something
-            </a>
-
-            <a href="phone-checker.html">
-                📞 Phone Checker
-            </a>
-
-            <a href="email-checker.html">
-                📧 Email Checker
-            </a>
-
-            <a href="qr-scanner.html">
-                📷 QR Scanner
-            </a>
-
-            <a href="ai-chat.html">
-                🤖 AI Assistant
-            </a>
-
-            <a href="report.html">
-                🚨 Report Scam
-            </a>
-
-            <a href="contact.html">
-                💬 Customer Care
-            </a>
-
-        </div>
-
-
-        <!-- SECURITY STATUS -->
-
-        <div
-            style="
-                margin-top:30px;
-                padding:12px;
-                border:1px solid rgba(39,223,120,.15);
-                border-radius:10px;
-                background:rgba(39,223,120,.025);
-            "
-        >
-
-            <div
-                style="
-                    color:#27df78;
-                    font-size:7px;
-                    font-weight:900;
-                "
-            >
-                ACCOUNT STATUS
-            </div>
-
-
-            <div
-                style="
-                    margin-top:7px;
-                    color:#a7b6c0;
-                    font-size:8px;
-                "
-            >
-                ● Protected
-            </div>
-
-        </div>
-
-    </aside>
-
-
-    <!-- =================================================
-         MAIN CONTENT
-    ================================================== -->
-
-    <main class="dashboard-content">
-
-
-        <!-- =================================================
-             WELCOME
-        ================================================== -->
-
-        <section id="overview">
-
-            <div class="section-label">
-                USER DASHBOARD
-            </div>
-
-
-            <h1
-                style="
-                    margin-top:7px;
-                    font-size:31px;
-                    line-height:1.1;
-                "
-            >
-
-                Welcome,
-                <span
-                    id="welcomeName"
-                    style="color:#27df78;"
-                >
-                    User
-                </span>
-
-            </h1>
-
-
-            <p
-                style="
-                    margin-top:8px;
-                    color:#8497a5;
-                    font-size:9px;
-                "
-            >
-
-                Monitor your security activity and
-                access Inspect Caller protection tools.
-
-            </p>
-
-        </section>
-
-
-        <!-- =================================================
-             STAT CARDS
-        ================================================== -->
-
-        <div class="dashboard-cards">
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    TOTAL SCANS
-                </small>
-
-                <strong id="totalScans">
-                    24
-                </strong>
-
-                <span
-                    style="
-                        color:#8d9ca8;
-                        font-size:7px;
-                    "
-                >
-                    This account
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    REPORTS
-                </small>
-
-                <strong id="totalReports">
-                    3
-                </strong>
-
-                <span
-                    style="
-                        color:#8d9ca8;
-                        font-size:7px;
-                    "
-                >
-                    Submitted
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    HIGH RISK
-                </small>
-
-                <strong
-                    id="highRisk"
-                    style="color:#ff5d6c;"
-                >
-                    2
-                </strong>
-
-                <span
-                    style="
-                        color:#8d9ca8;
-                        font-size:7px;
-                    "
-                >
-                    Detected
-                </span>
-
-            </div>
-
-
-            <div class="dashboard-card">
-
-                <small>
-                    TRUST STATUS
-                </small>
-
-                <strong
-                    style="
-                        color:#27df78;
-                        font-size:17px;
-                    "
-                >
-                    SAFE
-                </strong>
-
-                <span
-                    style="
-                        color:#8d9ca8;
-                        font-size:7px;
-                    "
-                >
-                    Account protected
-                </span>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- =================================================
-             QUICK ACTIONS
-        ================================================== -->
-
-        <section
-            class="section"
-            style="padding-bottom:35px;"
-        >
-
-            <div class="section-label">
-                QUICK ACTIONS
-            </div>
-
-
-            <h2
-                style="
-                    margin-top:7px;
-                    font-size:22px;
-                "
-            >
-                Security Tools
-            </h2>
-
-
-            <div class="feature-grid">
-
-
-                <!-- URL -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🌐
-                    </div>
-
-                    <h3>
-                        Scan Website
-                    </h3>
-
-                    <p>
-                        Check a suspicious website or
-                        URL for potential risk indicators.
-                    </p>
-
-                    <a
-                        href="scanner.html"
-                        class="card-button"
-                    >
-                        Scan Now →
-                    </a>
-
-                </div>
-
-
-                <!-- PHONE -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📞
-                    </div>
-
-                    <h3>
-                        Check Phone
-                    </h3>
-
-                    <p>
-                        Analyze a suspicious phone number
-                        using available intelligence.
-                    </p>
-
-                    <a
-                        href="phone-checker.html"
-                        class="card-button"
-                    >
-                        Check Now →
-                    </a>
-
-                </div>
-
-
-                <!-- EMAIL -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📧
-                    </div>
-
-                    <h3>
-                        Check Email
-                    </h3>
-
-                    <p>
-                        Review suspicious email information
-                        and potential warning signals.
-                    </p>
-
-                    <a
-                        href="email-checker.html"
-                        class="card-button"
-                    >
-                        Check Now →
-                    </a>
-
-                </div>
-
-
-                <!-- AI -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🤖
-                    </div>
-
-                    <h3>
-                        AI Assistant
-                    </h3>
-
-                    <p>
-                        Ask the AI assistant about a suspicious
-                        message or online interaction.
-                    </p>
-
-                    <a
-                        href="ai-chat.html"
-                        class="card-button"
-                    >
-                        Ask AI →
-                    </a>
-
-                </div>
-
-
-                <!-- QR -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        📷
-                    </div>
-
-                    <h3>
-                        QR Scanner
-                    </h3>
-
-                    <p>
-                        Inspect QR destinations before
-                        opening potentially risky links.
-                    </p>
-
-                    <a
-                        href="qr-scanner.html"
-                        class="card-button"
-                    >
-                        Scan QR →
-                    </a>
-
-                </div>
-
-
-                <!-- REPORT -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        🚨
-                    </div>
-
-                    <h3>
-                        Report Scam
-                    </h3>
-
-                    <p>
-                        Submit a suspected scam with
-                        supporting information.
-                    </p>
-
-                    <a
-                        href="report.html"
-                        class="card-button"
-                    >
-                        Report →
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             RECENT ACTIVITY
-        ================================================== -->
-
-        <section>
-
-            <div class="section-label">
-                ACTIVITY
-            </div>
-
-
-            <h2
-                style="
-                    margin-top:7px;
-                    font-size:22px;
-                "
-            >
-                Recent Activity
-            </h2>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                TYPE
-                            </th>
-
-                            <th>
-                                TARGET
-                            </th>
-
-                            <th>
-                                RESULT
-                            </th>
-
-                            <th>
-                                DATE
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="activityTable">
-
-
-                        <tr>
-
-                            <td>
-                                🌐 URL Scan
-                            </td>
-
-                            <td>
-                                example-site.com
-                            </td>
-
-                            <td>
-
-                                <span
-                                    class="badge badge-success"
-                                >
-                                    LOW RISK
-                                </span>
-
-                            </td>
-
-                            <td>
-                                Today
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                📞 Phone Check
-                            </td>
-
-                            <td>
-                                +880 1XXXXXXXXX
-                            </td>
-
-                            <td>
-
-                                <span
-                                    class="badge badge-warning"
-                                >
-                                    REVIEW
-                                </span>
-
-                            </td>
-
-                            <td>
-                                Yesterday
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td>
-                                📧 Email Check
-                            </td>
-
-                            <td>
-                                example@email.com
-                            </td>
-
-                            <td>
-
-                                <span
-                                    class="badge badge-danger"
-                                >
-                                    HIGH RISK
-                                </span>
-
-                            </td>
-
-                            <td>
-                                10 Aug 2026
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             SECURITY TIPS
-        ================================================== -->
-
-        <section
-            class="section"
-            style="padding-bottom:35px;"
-        >
-
-            <div class="section-label">
-                SECURITY TIPS
-            </div>
-
-
-            <h2
-                style="
-                    margin-top:7px;
-                    font-size:22px;
-                "
-            >
-                Stay Safer Online
-            </h2>
-
-
-            <div class="steps-grid">
-
-
-                <div class="step-card">
-
-                    <div class="step-number">
-                        01
-                    </div>
-
-                    <h3>
-                        Verify Links
-                    </h3>
-
-                    <p>
-                        Check suspicious links before
-                        entering passwords or payment details.
-                    </p>
-
-                </div>
-
-
-                <div class="step-card">
-
-                    <div class="step-number">
-                        02
-                    </div>
-
-                    <h3>
-                        Protect OTPs
-                    </h3>
-
-                    <p>
-                        Never share passwords, OTP codes
-                        or recovery credentials with others.
-                    </p>
-
-                </div>
-
-
-                <div class="step-card">
-
-                    <div class="step-number">
-                        03
-                    </div>
-
-                    <h3>
-                        Verify Offers
-                    </h3>
-
-                    <p>
-                        Independently verify investment,
-                        job and shopping offers.
-                    </p>
-
-                </div>
-
-
-                <div class="step-card">
-
-                    <div class="step-number">
-                        04
-                    </div>
-
-                    <h3>
-                        Report Quickly
-                    </h3>
-
-                    <p>
-                        Save evidence and report suspected
-                        fraud through appropriate channels.
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             SUPPORT
-        ================================================== -->
-
-        <section>
-
-            <div class="support-home-box">
-
-                <div>
-
-                    <div class="section-label">
-                        CUSTOMER CARE
-                    </div>
-
-                    <h2>
-                        Need help?
-                    </h2>
-
-                    <p>
-                        Contact Inspect Caller support for
-                        account, scanner or report assistance.
-                    </p>
-
-                </div>
-
-
-                <div class="hero-buttons">
-
-                    <a
-                        href="contact.html"
-                        class="btn btn-primary"
-                    >
-                        Contact Support →
-                    </a>
-
-
-                    <a
-                        href="report.html"
-                        class="btn btn-secondary"
-                    >
-                        Report Scam
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             PROTOTYPE NOTICE
-        ================================================== -->
-
-        <div
-            style="
-                margin-top:30px;
-                padding:13px;
-                border:1px solid rgba(255,209,102,.14);
-                border-radius:10px;
-                background:rgba(255,209,102,.025);
-                color:#7e909d;
-                font-size:7px;
-                line-height:1.7;
-            "
-        >
-
-            <strong style="color:#ffd166;">
-                Prototype Notice:
-            </strong>
-
-            Dashboard statistics and activity shown in this
-            prototype may use demonstration data. Production
-            data will be loaded from authorized Firebase
-            services after backend integration.
-
-        </div>
-
-
-    </main>
-
-</div>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    <div class="container footer-inner">
-
-
-        <div>
-
-            <a
-                href="index.html"
-                class="brand"
-            >
-
-                <span class="brand-logo">
-                    🛡️
-                </span>
-
-                <span class="brand-name">
-                    INSPECT<span>CALLER</span>
-                </span>
-
-            </a>
-
-
-            <p class="footer-text">
-                Global Digital Fraud Intelligence & Protection
-            </p>
-
-
-            <p class="footer-text">
-                🇧🇩 Bangladesh • Global Vision
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="index.html">
-                Website
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="report.html">
-                Report
-            </a>
-
-            <a href="contact.html">
-                Support
-            </a>
-
-            <a href="privacy-policy.html">
-                Privacy
-            </a>
-
-        </div>
-
+<main class="dashboard">
+
+  <section class="welcome">
+    <h1>Welcome to INSPECT CALLER</h1>
+    <p id="userWelcome">Your Digital Safety Dashboard</p>
+    <p>
+      Stay informed, identify suspicious activities and help
+      build a safer digital world.
+    </p>
+  </section>
+
+  <section class="dashboard-grid">
+
+    <div class="dash-card">
+      <h3>AI Scam Scanner</h3>
+      <p>Check suspicious links and identify potential online threats.</p>
+      <a href="scanner.html" class="dash-button">Scan Now</a>
     </div>
 
-
-    <div class="container footer-bottom">
-
-        © 2026 Inspect Caller. All rights reserved.
-
+    <div class="dash-card">
+      <h3>Phone Number Checker</h3>
+      <p>Check phone numbers against available fraud reports.</p>
+      <a href="phone-checker.html" class="dash-button">Check Number</a>
     </div>
 
+    <div class="dash-card">
+      <h3>Report Fraud</h3>
+      <p>Submit information about suspicious digital activities.</p>
+      <a href="report.html" class="dash-button">Submit Report</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>AI Assistant</h3>
+      <p>Get guidance about digital fraud and online safety.</p>
+      <a href="ai-chat.html" class="dash-button">Chat Now</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>QR Code Scanner</h3>
+      <p>Inspect QR code destinations before opening them.</p>
+      <a href="qr-scanner.html" class="dash-button">Open Scanner</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>Facebook Scanner</h3>
+      <p>Review suspicious Facebook profiles and links.</p>
+      <a href="facebook-scanner.html" class="dash-button">Check Now</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>Email Checker</h3>
+      <p>Review suspicious email addresses and possible phishing signs.</p>
+      <a href="email-checker.html" class="dash-button">Check Email</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>Telegram Scanner</h3>
+      <p>Review suspicious Telegram links and account information.</p>
+      <a href="telegram-scanner.html" class="dash-button">Check Now</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>WhatsApp Scanner</h3>
+      <p>Review suspicious WhatsApp links and messages.</p>
+      <a href="whatsapp-scanner.html" class="dash-button">Check Now</a>
+    </div>
+
+  </section>
+
+  <section class="section-box">
+    <h2>Account Information</h2>
+    <p><strong>Email:</strong> <span id="userEmail">Loading...</span></p>
+    <p><strong>Account Status:</strong> Registered User</p>
+    <p><strong>Platform:</strong> INSPECT CALLER</p>
+  </section>
+
+  <section class="section-box">
+    <h2>Recent Activity</h2>
+    <div id="activityList">
+      <div class="activity">Welcome to your INSPECT CALLER dashboard.</div>
+      <div class="activity">Explore available fraud protection tools.</div>
+    </div>
+  </section>
+
+  <section class="section-box">
+    <h2>Digital Safety Tips</h2>
+    <div class="activity">Never share your passwords or OTP with anyone.</div>
+    <div class="activity">Verify website URLs before entering personal information.</div>
+    <div class="activity">Avoid suspicious links and unexpected payment requests.</div>
+    <div class="activity">Report suspicious online activities.</div>
+  </section>
+
+</main>
+
+<footer class="dashboard-footer">
+  <p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+  <a href="privacy-policy.html">Privacy</a> |
+  <a href="terms.html">Terms</a> |
+  <a href="contact.html">Contact</a>
 </footer>
 
-
-<!-- =====================================================
-     AUTH + DASHBOARD SCRIPT
-===================================================== -->
-
 <script type="module">
+  import { auth } from "./firebase.js";
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-import {
-    auth,
-    logoutUser,
-    watchAuthState
-} from "./auth.js";
+  const userEmail = document.getElementById("userEmail");
+  const userWelcome = document.getElementById("userWelcome");
+  const logoutBtn = document.getElementById("logoutBtn");
 
-
-/*
-    Check authentication.
-
-    If the user is not logged in,
-    send them back to login page.
-*/
-
-watchAuthState(
-    function(user) {
-
-        if (!user) {
-
-            window.location.href =
-                "login.html";
-
-            return;
-
-        }
-
-
-        /* USER NAME */
-
-        const name =
-            user.displayName ||
-            "User";
-
-
-        const email =
-            user.email ||
-            "No email";
-
-
-        const welcomeName =
-            document.getElementById(
-                "welcomeName"
-            );
-
-
-        const sideUserName =
-            document.getElementById(
-                "sideUserName"
-            );
-
-
-        const sideUserEmail =
-            document.getElementById(
-                "sideUserEmail"
-            );
-
-
-        if (welcomeName) {
-
-            welcomeName.textContent =
-                name;
-
-        }
-
-
-        if (sideUserName) {
-
-            sideUserName.textContent =
-                name;
-
-        }
-
-
-        if (sideUserEmail) {
-
-            sideUserEmail.textContent =
-                email;
-
-        }
-
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      userEmail.textContent = user.email || "Not available";
+      userWelcome.textContent =
+        "Welcome, " + (user.displayName || "User") +
+        "! Your Digital Safety Dashboard";
+    } else {
+      window.location.href = "login.html";
     }
-);
+  });
 
+  logoutBtn.addEventListener("click", async (event) => {
+    event.preventDefault();
 
-/* =====================================================
-   LOGOUT
-===================================================== */
-
-window.logout =
-    async function() {
-
-        try {
-
-            await logoutUser();
-
-        } catch (error) {
-
-            console.error(
-                "Logout failed:",
-                error
-            );
-
-        }
-
-    };
-
-
+    try {
+      await signOut(auth);
+      window.location.href = "login.html";
+    } catch (error) {
+      alert("Logout failed. Please try again.");
+      console.error(error);
+    }
+  });
 </script>
 
-
 </body>
-
 </html>
