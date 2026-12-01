@@ -1,1169 +1,656 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>Payment Scanner | Inspect Caller</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="INSPECT CALLER Global AI Fraud Scanner. Check suspicious URLs and identify potential phishing threats.">
+<title>AI Fraud Scanner | INSPECT CALLER</title>
 
 <style>
-*{box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-  margin:0;
-  background:
-    radial-gradient(circle at 10% 10%,rgba(0,212,255,.12),transparent 30%),
-    radial-gradient(circle at 90% 90%,rgba(40,120,255,.12),transparent 30%),
-    #061322;
-  color:#fff;
-  font-family:Arial,sans-serif;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#061a36,#073b70,#0785c8);
+color:#fff;
+min-height:100vh;
 }
 
-.page{
-  max-width:1100px;
-  margin:auto;
-  padding:40px 16px 70px;
-}
-
-.hero{
-  text-align:center;
-  margin-bottom:30px;
+header{
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #ffffff25;
 }
 
 .logo{
-  width:66px;
-  height:66px;
-  margin:auto;
-  border-radius:19px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#00d4ff,#2878ff);
-  font-size:28px;
-  box-shadow:0 15px 40px rgba(0,180,255,.22);
+font-size:23px;
+font-weight:800;
+color:#65d5ff;
 }
 
+header a{
+color:#fff;
+text-decoration:none;
+}
+
+.container{
+max-width:950px;
+margin:45px auto;
+padding:15px;
+}
+
+.hero{text-align:center;margin-bottom:30px}
+
 .hero h1{
-  margin:14px 0 7px;
-  font-size:31px;
+font-size:34px;
+color:#70d8ff;
 }
 
 .hero p{
-  margin:0 auto;
-  max-width:650px;
-  color:#8198ad;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.scanner-card{
-  max-width:650px;
-  margin:auto;
-  padding:23px;
-  background:rgba(10,31,51,.95);
-  border:1px solid #203b55;
-  border-radius:20px;
-}
-
-.scanner-card h2{
-  text-align:center;
-  margin:0 0 20px;
-  font-size:19px;
-}
-
-#reader{
-  width:100%;
-  overflow:hidden;
-  border-radius:14px;
-  background:#071a2c;
-}
-
-.actions{
-  display:flex;
-  gap:10px;
-  margin-top:15px;
-}
-
-.btn{
-  flex:1;
-  height:48px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(135deg,#00d4ff,#2878ff);
-  color:#fff;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.btn.secondary{
-  background:#102940;
-  border:1px solid #29445d;
-}
-
-#file{
-  display:none;
-}
-
-.status{
-  text-align:center;
-  color:#8198ad;
-  font-size:12px;
-  margin-top:13px;
-}
-
-#result{
-  display:none;
-  margin-top:28px;
-}
-
-.demo{
-  padding:13px 15px;
-  margin-bottom:16px;
-  border-radius:10px;
-  background:rgba(240,179,54,.09);
-  border:1px solid rgba(240,179,54,.3);
-  color:#f0b336;
-  font-size:12px;
-  line-height:1.5;
-}
-
-.overview{
-  background:linear-gradient(135deg,#0d2943,#102d4d);
-  border:1px solid #244a69;
-  border-radius:17px;
-  padding:22px;
-  margin-bottom:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.overview h2{
-  margin:0 0 7px;
-  font-size:22px;
-}
-
-.overview p{
-  margin:0;
-  color:#8198ad;
-  font-size:12px;
-}
-
-.risk{
-  min-width:145px;
-  text-align:center;
-  padding:13px;
-  border-radius:12px;
-  background:rgba(36,224,132,.08);
-  border:1px solid rgba(36,224,132,.25);
-}
-
-.risk-number{
-  color:#24e084;
-  font-size:26px;
-  font-weight:800;
-}
-
-.risk-label{
-  color:#24e084;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+color:#c5e8fa;
+margin-top:12px;
+line-height:1.7;
 }
 
 .card{
-  background:#0d2035;
-  border:1px solid #203b55;
-  border-radius:15px;
-  padding:19px;
+background:#102f53;
+border:1px solid #50caff66;
+border-radius:20px;
+padding:30px;
+box-shadow:0 15px 45px #0005;
+margin-bottom:22px;
 }
 
-.card h3{
-  margin:0 0 15px;
-  color:#00d4ff;
-  font-size:14px;
+h2{
+color:#69d5ff;
+font-size:21px;
+margin-bottom:17px;
 }
 
-.row{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:9px 0;
-  border-bottom:1px solid #1d354b;
-  font-size:11px;
+.input-box{
+display:flex;
+gap:10px;
 }
 
-.row:last-child{
-  border-bottom:0;
+input{
+flex:1;
+min-width:0;
+padding:16px;
+border:1px solid #4bbfff;
+border-radius:10px;
+background:#082746;
+color:#fff;
+font-size:15px;
+outline:none;
 }
 
-.label{
-  color:#8198ad;
+input::placeholder{color:#a8c8df}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:10px;
+font-weight:bold;
 }
 
-.value{
-  text-align:right;
-  font-weight:600;
+.scan-btn{
+padding:15px 25px;
+background:linear-gradient(90deg,#12a9ed,#56d6ff);
+color:#062545;
+font-size:15px;
 }
 
-.demo-value{
-  color:#f0b336;
+.scan-btn:disabled{
+opacity:.5;
+cursor:not-allowed;
 }
 
-.required{
-  color:#f0b336;
-  font-size:10px;
+.info{
+color:#b8d9ed;
+font-size:12px;
+margin-top:13px;
+line-height:1.7;
 }
 
-.safe{
-  color:#24e084;
+#result{
+display:none;
+margin-top:25px;
 }
 
-.warning{
-  color:#ff737e;
+.result-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
 }
 
-.payload{
-  grid-column:1/-1;
+.score-circle{
+width:115px;
+height:115px;
+border:7px solid #46c9ff;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin:15px auto;
+background:#082746;
 }
 
-.payload-box{
-  padding:13px;
-  border-radius:9px;
-  background:#071a2c;
-  border:1px solid #203b55;
-  color:#b9cad7;
-  word-break:break-all;
-  font-size:11px;
-  line-height:1.6;
+.score-circle strong{font-size:32px;color:#6ed9ff}
+
+.score-circle span{font-size:11px;color:#c3e4f5}
+
+.risk{
+padding:13px;
+border-radius:9px;
+text-align:center;
+margin:15px 0;
+font-weight:bold;
 }
 
-.timeline{
-  grid-column:1/-1;
+.low{background:#12513f;color:#a5ffd9}
+.medium{background:#66501a;color:#ffe29b}
+.high{background:#662c38;color:#ffc1c9}
+
+.check-item{
+padding:13px;
+margin:9px 0;
+background:#082746;
+border-radius:9px;
+border:1px solid #ffffff18;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+font-size:14px;
 }
 
-.timeline-item{
-  display:flex;
-  gap:12px;
-  padding:12px 0;
-  border-bottom:1px solid #1d354b;
+.safe{color:#7affc3}
+.warning{color:#ffd078}
+.danger{color:#ff9fae}
+
+.action{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
 }
 
-.timeline-item:last-child{
-  border-bottom:0;
+.action button,.action a{
+flex:1;
+min-width:130px;
+padding:13px;
+text-align:center;
+text-decoration:none;
+border-radius:9px;
+background:#087fc4;
+color:#fff;
+font-size:13px;
 }
 
-.dot{
-  width:10px;
-  height:10px;
-  margin-top:3px;
-  flex:none;
-  border-radius:50%;
-  background:#24e084;
-  box-shadow:0 0 0 4px rgba(36,224,132,.08);
+.action .report{background:#704052}
+
+.history-item{
+padding:13px;
+margin-top:10px;
+background:#082746;
+border-radius:9px;
+overflow-wrap:anywhere;
+font-size:13px;
 }
 
-.dot.pending{
-  background:#f0b336;
+.history-item small{
+display:block;
+color:#9ecce8;
+margin-top:5px;
 }
 
-.timeline-title{
-  font-size:12px;
-  font-weight:bold;
+#message{
+margin-top:15px;
+color:#ffd078;
+font-size:13px;
 }
 
-.timeline-text{
-  margin-top:4px;
-  color:#8198ad;
-  font-size:10px;
-  line-height:1.5;
+footer{
+text-align:center;
+padding:30px 15px;
+color:#b7d9ef;
+font-size:13px;
 }
 
-.report{
-  grid-column:1/-1;
-  text-align:center;
-  padding:22px;
-  background:linear-gradient(135deg,#0d2035,#102c47);
-  border:1px solid #244a69;
-  border-radius:16px;
+footer a{
+color:#65d5ff;
+text-decoration:none;
+margin:0 7px;
 }
 
-.report h3{
-  margin:0 0 8px;
-}
-
-.report p{
-  color:#8198ad;
-  font-size:12px;
-  line-height:1.6;
-}
-
-.report button{
-  border:0;
-  border-radius:9px;
-  padding:13px 24px;
-  background:linear-gradient(135deg,#2878ff,#00aeea);
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-@media(max-width:800px){
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-}
-
-@media(max-width:600px){
-  .page{
-    padding:28px 12px 50px;
-  }
-
-  .overview{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .risk{
-    width:100%;
-  }
-
-  .grid{
-    grid-template-columns:1fr;
-  }
-
-  .payload,
-  .timeline,
-  .report{
-    grid-column:auto;
-  }
-
-  .actions{
-    flex-direction:column;
-  }
+@media(max-width:650px){
+.container{margin:20px auto;padding:10px}
+.card{padding:20px}
+.hero h1{font-size:27px}
+.input-box{flex-direction:column}
+.scan-btn{width:100%}
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
-
-  <div class="hero">
-
-    <div class="logo">⌗</div>
-
-    <h1>Payment QR Scanner</h1>
-
-    <p>
-      Scan payment QR codes and analyze the information
-      encoded inside the QR payload.
-    </p>
-
-  </div>
-
-
-  <!-- SCANNER -->
-
-  <div class="scanner-card">
-
-    <h2>Scan Payment QR</h2>
-
-    <div id="reader"></div>
-
-    <div class="actions">
-
-      <button class="btn" onclick="startScanner()">
-        📷 Start Camera
-      </button>
-
-      <label
-        for="file"
-        class="btn secondary"
-        style="
-          display:flex;
-          align-items:center;
-          justify-content:center;
-        "
-      >
-        🖼️ Upload QR
-      </label>
-
-      <input
-        id="file"
-        type="file"
-        accept="image/*"
-      >
-
-    </div>
-
-    <div id="status" class="status">
-      Scanner ready.
-    </div>
-
-  </div>
-
-
-  <!-- RESULT -->
-
-  <div id="result">
-
-    <div class="demo">
-
-      ⚠️ <strong>DEMO / PAYLOAD MODE:</strong>
-      The scanner only displays information actually encoded
-      in the QR payload. Private bank-owner, NID or account
-      information cannot be inferred from a QR code unless
-      legitimately supplied by an authorized payment provider.
-
-    </div>
-
-
-    <div class="overview">
-
-      <div>
-
-        <h2 id="scanTitle">
-          Payment QR Analysis
-        </h2>
-
-        <p id="scanSubtitle">
-          QR payload successfully decoded.
-        </p>
-
-      </div>
-
-      <div class="risk">
-
-        <div id="riskScore" class="risk-number">
-          10/100
-        </div>
-
-        <div id="riskLabel" class="risk-label">
-          LOW RISK
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div class="grid">
-
-
-      <!-- BANK -->
-
-      <div class="card">
-
-        <h3>🏦 Payment Provider</h3>
-
-        <div class="row">
-          <span class="label">Provider</span>
-          <span id="provider" class="value demo-value">
-            Not encoded
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Bank</span>
-          <span id="bank" class="value demo-value">
-            Not encoded
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Country</span>
-          <span id="country" class="value">
-            Not encoded
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- MERCHANT -->
-
-      <div class="card">
-
-        <h3>👤 Merchant / Payee</h3>
-
-        <div class="row">
-          <span class="label">Name</span>
-          <span id="merchant" class="value demo-value">
-            Not encoded
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Verified Identity</span>
-          <span class="value required">
-            Authorized API Required
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Owner Details</span>
-          <span class="value required">
-            Not Exposed
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- PAYMENT -->
-
-      <div class="card">
-
-        <h3>💳 Payment Details</h3>
-
-        <div class="row">
-          <span class="label">Amount</span>
-          <span id="amount" class="value">
-            Not encoded
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Currency</span>
-          <span id="currency" class="value">
-            Not encoded
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Reference</span>
-          <span id="reference" class="value">
-            Not encoded
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- SECURITY -->
-
-      <div class="card">
-
-        <h3>🛡️ Security Analysis</h3>
-
-        <div class="row">
-          <span class="label">QR Type</span>
-          <span id="qrType" class="value">
-            Unknown
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">HTTPS</span>
-          <span id="httpsStatus" class="value">
-            N/A
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Risk</span>
-          <span id="riskStatus" class="value safe">
-            Low
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- VERIFICATION -->
-
-      <div class="card">
-
-        <h3>🔐 Verification</h3>
-
-        <div class="row">
-          <span class="label">Signature</span>
-          <span class="value required">
-            Provider API Required
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Bank Verification</span>
-          <span class="value required">
-            Provider API Required
-          </span>
-        </div>
-
-        <div class="row">
-          <span class="label">Owner Verification</span>
-          <span class="value required">
-            Not Available
-          </span>
-        </div>
-
-      </div>
-
-
-      <!-- PAYLOAD -->
-
-      <div class="card payload">
-
-        <h3>🔗 Raw QR Payload</h3>
-
-        <div
-          id="rawPayload"
-          class="payload-box"
-        >
-          Waiting for scan...
-        </div>
-
-      </div>
-
-
-      <!-- TIMELINE -->
-
-      <div class="card timeline">
-
-        <h3>🕵️ Evidence Timeline</h3>
-
-        <div class="timeline-item">
-
-          <div class="dot"></div>
-
-          <div>
-            <div class="timeline-title">
-              QR code decoded
-            </div>
-
-            <div class="timeline-text">
-              QR payload was successfully read.
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-          <div class="dot"></div>
-
-          <div>
-            <div class="timeline-title">
-              Payload structure analyzed
-            </div>
-
-            <div class="timeline-text">
-              Payment, URL and text patterns were checked.
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-          <div class="dot"></div>
-
-          <div>
-            <div class="timeline-title">
-              Risk heuristics evaluated
-            </div>
-
-            <div class="timeline-text">
-              Demonstration risk indicators were evaluated locally.
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-          <div class="dot pending"></div>
-
-          <div>
-            <div class="timeline-title">
-              Provider verification
-            </div>
-
-            <div class="timeline-text">
-              Requires an authorized bank/payment-provider API.
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- REPORT -->
-
-      <div class="report">
-
-        <h3>🚨 Suspicious Payment?</h3>
-
-        <p>
-          Generate a structured report for review.
-          Do not submit passwords, PINs, OTPs or other
-          authentication credentials.
-        </p>
-
-        <button onclick="generateReport()">
-          📋 Generate Fraud Report
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
+<header>
+<div class="logo">INSPECT CALLER</div>
+<a href="index.html">Home</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<h1>AI Global Fraud Scanner</h1>
+<p>
+Scan suspicious URLs, analyze website security indicators
+and identify potential phishing threats.
+</p>
+</div>
+
+<div class="card">
+
+<h2>🔍 Website Security Scanner</h2>
+
+<div class="input-box">
+<input
+type="text"
+id="urlInput"
+placeholder="https://example.com"
+autocomplete="url"
+>
+<button class="scan-btn" id="scanBtn" onclick="scanURL()">
+SCAN NOW
+</button>
+</div>
+
+<p class="info">
+Enter a complete website URL. This scanner performs
+basic client-side checks, not a complete malware or
+phishing investigation.
+</p>
+
+<div id="message"></div>
 
 </div>
 
+<div class="card" id="result">
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+<div class="result-header">
+<h2>Scan Analysis Result</h2>
+<span id="scanTime" class="info"></span>
+</div>
+
+<div class="score-circle">
+<strong id="score">0</strong>
+<span>Risk Score / 100</span>
+</div>
+
+<div id="riskStatus" class="risk"></div>
+
+<h2>Security Analysis</h2>
+
+<div id="checks"></div>
+
+<h2 style="margin-top:25px">Scanned URL</h2>
+<div class="check-item" id="scannedURL"></div>
+
+<div class="action">
+<button onclick="copyScannedURL()">COPY URL</button>
+<a href="report.html" class="report">REPORT FRAUD</a>
+</div>
+
+<p class="info">
+Risk scores are heuristic indicators, not verified threat
+intelligence. A low score does not guarantee safety.
+</p>
+
+</div>
+
+<div class="card">
+<h2>Recent Scan History</h2>
+<div id="history">
+<p class="info">No scans yet.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>About Our Scanner</h2>
+<p class="info">
+INSPECT CALLER helps users identify suspicious digital
+activities by checking common URL risk indicators.
+Advanced AI analysis, live threat databases and reputation
+checks require a separately configured trusted backend.
+</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 INSPECT CALLER. All Rights Reserved.</p>
+<p>Global Digital Fraud Intelligence & Protection</p>
+<br>
+<a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="contact.html">Contact</a>
+</footer>
 
 <script>
+let lastURL="";
 
-let scanner = null;
-let lastScan = "";
+function analyzeURL(value){
 
+let score=0;
+let checks=[];
 
-/* CAMERA */
+let parsed;
 
-function startScanner(){
-
-  if(scanner){
-
-    scanner.clear().catch(()=>{});
-
-  }
-
-
-  scanner =
-    new Html5Qrcode("reader");
-
-
-  document.getElementById("status")
-    .textContent =
-    "📷 Starting camera...";
-
-
-  scanner.start(
-
-    {facingMode:"environment"},
-
-    {
-      fps:10,
-      qrbox:{
-        width:250,
-        height:250
-      }
-    },
-
-    function(decodedText){
-
-      if(decodedText === lastScan){
-        return;
-      }
-
-      lastScan = decodedText;
-
-      stopScanner();
-
-      analyzeQR(decodedText);
-
-    },
-
-    function(){
-      // Scanner frame errors ignored.
-    }
-
-  ).then(()=>{
-
-    document.getElementById("status")
-      .textContent =
-      "Point the camera at a QR code.";
-
-  }).catch(()=>{
-
-    document.getElementById("status")
-      .textContent =
-      "Camera permission is required.";
-
-  });
-
+try{
+parsed=new URL(value);
+}catch{
+return {error:"Please enter a valid URL."};
 }
 
-
-/* STOP */
-
-function stopScanner(){
-
-  if(!scanner){
-    return;
-  }
-
-  scanner.stop().catch(()=>{});
-
+if(!["http:","https:"].includes(parsed.protocol)){
+return {error:"Only HTTP and HTTPS URLs are supported."};
 }
 
+const host=parsed.hostname.toLowerCase();
+const full=value.toLowerCase();
 
-/* IMAGE UPLOAD */
+const add=(name,passed,weight,description)=>{
+if(!passed)score+=weight;
 
-document
-.getElementById("file")
-.addEventListener(
-  "change",
-  async function(event){
+checks.push({
+name,
+passed,
+description
+});
+};
 
-    const file =
-      event.target.files[0];
-
-    if(!file){
-      return;
-    }
-
-
-    try{
-
-      const imageScanner =
-        new Html5Qrcode("reader");
-
-
-      const decoded =
-        await imageScanner
-        .scanFile(file,true);
-
-
-      analyzeQR(decoded);
-
-      imageScanner.clear();
-
-    }
-
-    catch(error){
-
-      document.getElementById("status")
-        .textContent =
-        "❌ No readable QR code found.";
-
-    }
-
-  }
+add(
+"HTTPS Security",
+parsed.protocol==="https:",
+15,
+parsed.protocol==="https:"?
+"HTTPS protocol detected.":
+"HTTP connection does not provide HTTPS transport protection."
 );
 
+const ipPattern=/^(\d{1,3}\.){3}\d{1,3}$/;
+
+add(
+"IP Address Domain",
+!ipPattern.test(host),
+20,
+ipPattern.test(host)?
+"Direct IP address detected instead of a normal domain.":
+"No direct IPv4 address detected."
+);
+
+const shorteners=[
+"bit.ly","tinyurl.com","t.co","goo.gl",
+"cutt.ly","is.gd","ow.ly","shorturl.at"
+];
+
+const isShort=shorteners.includes(host);
+
+add(
+"URL Shortener",
+!isShort,
+15,
+isShort?
+"Known URL shortening domain detected. Destination is not verified.":
+"No listed URL shortener detected."
+);
+
+const suspiciousWords=[
+"login","verify","account","password",
+"wallet","bank","secure","update",
+"confirm","free","claim","gift"
+];
+
+const foundWords=suspiciousWords.filter(
+word=>host.split(".").join("-").split("-").includes(word)
+);
+
+add(
+"Suspicious Domain Keywords",
+foundWords.length===0,
+foundWords.length?15:0,
+foundWords.length?
+"Potentially sensitive keywords detected in domain: "+foundWords.join(", "):
+"No listed suspicious keywords detected in the domain."
+);
+
+const riskyTLD=[
+".xyz",".top",".click",".work",
+".loan",".zip",".mov"
+];
+
+const hasRiskyTLD=riskyTLD.some(tld=>host.endsWith(tld));
+
+add(
+"Domain Extension",
+!hasRiskyTLD,
+10,
+hasRiskyTLD?
+"Domain extension is on a locally configured review list.":
+"No locally flagged domain extension detected."
+);
+
+const hasAt=parsed.username!==""||parsed.password!=="";
+
+add(
+"URL User Information",
+!hasAt,
+15,
+hasAt?
+"URL contains user information before the hostname.":
+"No embedded username or password detected."
+);
+
+const punycode=host.includes("xn--");
+
+add(
+"Internationalized Domain",
+!punycode,
+10,
+punycode?
+"Punycode domain detected. Check for look-alike characters.":
+"No Punycode prefix detected."
+);
+
+const excessive=full.length>200;
+
+add(
+"URL Length",
+!excessive,
+5,
+excessive?
+"Unusually long URL. Review the destination carefully.":
+"URL length is not unusually long."
+);
+
+score=Math.min(100,score);
+
+return {
+score,
+checks,
+host,
+url:parsed.href
+};
+}
 
-/* ANALYZE */
+function scanURL(){
 
-function analyzeQR(payload){
+const input=document.getElementById("urlInput").value.trim();
+const btn=document.getElementById("scanBtn");
+const message=document.getElementById("message");
 
-  document.getElementById("result")
-    .style.display =
-    "block";
+message.textContent="";
 
+if(!input){
+message.textContent="Please enter a website URL.";
+return;
+}
 
-  document.getElementById("rawPayload")
-    .textContent =
-    payload;
+let normalized=input;
 
+if(!/^https?:\/\//i.test(normalized)){
+normalized="https://"+normalized;
+}
 
-  let type =
-    "Text";
+btn.disabled=true;
+btn.textContent="ANALYZING...";
 
-  let provider =
-    "Not encoded";
+setTimeout(()=>{
 
-  let bank =
-    "Not encoded";
+const result=analyzeURL(normalized);
 
-  let merchant =
-    "Not encoded";
+btn.disabled=false;
+btn.textContent="SCAN NOW";
 
-  let amount =
-    "Not encoded";
+if(result.error){
+message.textContent=result.error;
+document.getElementById("result").style.display="none";
+return;
+}
 
-  let currency =
-    "Not encoded";
+lastURL=result.url;
 
-  let reference =
-    "Not encoded";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent=result.score;
 
-  let country =
-    "Not encoded";
+const status=document.getElementById("riskStatus");
 
-  let risk =
-    10;
+if(result.score>=50){
+status.className="risk high";
+status.textContent="HIGH RISK INDICATORS DETECTED";
+}else if(result.score>=25){
+status.className="risk medium";
+status.textContent="CAUTION - REVIEW THIS WEBSITE";
+}else{
+status.className="risk low";
+status.textContent="LOWER RISK INDICATORS DETECTED";
+}
 
+document.getElementById("scannedURL").textContent=result.url;
 
-  /*
-   Generic payment payload parsing.
-   Only values actually present in the QR
-   are displayed.
-  */
+document.getElementById("scanTime").textContent=
+"Scanned: "+new Date().toLocaleString();
 
+document.getElementById("checks").innerHTML=
+result.checks.map(item=>`
+<div class="check-item">
+<span>${escapeHTML(item.name)}</span>
+<span class="${item.passed?'safe':'warning'}">
+${item.passed?'✓ No indicator':'⚠ Review'}
+</span>
+<small style="width:100%;color:#b7d9ef">
+${escapeHTML(item.description)}
+</small>
+</div>
+`).join("");
 
-  if(/^https?:\/\//i.test(payload)){
+saveHistory(result);
 
-    type =
-      "Website / Payment URL";
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
 
-    if(payload.startsWith("https://")){
-
-      document.getElementById("httpsStatus")
-        .textContent =
-        "HTTPS ✓";
-
-      document.getElementById("httpsStatus")
-        .className =
-        "value safe";
-
-    }
-    else{
-
-      document.getElementById("httpsStatus")
-        .textContent =
-        "HTTP — Review";
-
-      document.getElementById("httpsStatus")
-        .className =
-        "value warning";
-
-      risk += 25;
-
-    }
-
-  }
-
-
-  /*
-   Example structured payment payload:
-
-   provider=ExamplePay
-   bank=Example Bank
-   merchant=Demo Store
-   amount=100
-   currency=BDT
-   ref=ABC123
-   country=BD
-  */
-
-  try{
-
-    const params =
-      new URLSearchParams(
-        payload.includes("?")
-        ? payload.split("?")[1]
-        : payload
-      );
-
-
-    if(params.has("provider"))
-      provider =
-        params.get("provider");
-
-
-    if(params.has("bank"))
-      bank =
-        params.get("bank");
-
-
-    if(params.has("merchant"))
-      merchant =
-        params.get("merchant");
-
-
-    if(params.has("amount"))
-      amount =
-        params.get("amount");
-
-
-    if(params.has("currency"))
-      currency =
-        params.get("currency");
-
-
-    if(params.has("ref"))
-      reference =
-        params.get("ref");
-
-
-    if(params.has("country"))
-      country =
-        params.get("country");
-
-
-    if(
-      payload.toLowerCase()
-      .includes("payment")
-    ){
-
-      type =
-        "Payment QR";
-
-    }
-
-  }
-  catch(e){}
-
-
-  /*
-   Suspicious keyword heuristic.
-   This is NOT a real threat-intelligence verdict.
-  */
-
-  const suspicious =
-    /urgent|verify|password|login|claim|free|gift|wallet|otp/i
-    .test(payload);
-
-
-  if(suspicious){
-
-    risk += 45;
-
-    document.getElementById("riskStatus")
-      .textContent =
-      "Review Required";
-
-    document.getElementById("riskStatus")
-      .className =
-      "value warning";
-
-  }
-  else{
-
-    document.getElementById("riskStatus")
-      .textContent =
-      "Low";
-
-    document.getElementById("riskStatus")
-      .className =
-      "value safe";
-
-  }
-
-
-  if(risk > 100)
-    risk = 100;
-
-
-  document.getElementById("riskScore")
-    .textContent =
-    risk + "/100";
-
-
-  document.getElementById("riskLabel")
-    .textContent =
-    risk >= 70
-    ? "HIGH RISK"
-    : risk >= 40
-    ? "REVIEW"
-    : "LOW RISK";
-
-
-  if(risk >= 70){
-
-    document.getElementById("riskScore")
-      .style.color =
-      "#ff737e";
-
-    document.getElementById("riskLabel")
-      .style.color =
-      "#ff737e";
-
-  }
-  else if(risk >= 40){
-
-    document.getElementById("riskScore")
-      .style.color =
-      "#f0b336";
-
-    document.getElementById("riskLabel")
-      .style.color =
-      "#f0b336";
-
-  }
-
-
-  document.getElementById("qrType")
-    .textContent =
-    type;
-
-
-  document.getElementById("provider")
-    .textContent =
-    provider;
-
-
-  document.getElementById("bank")
-    .textContent =
-    bank;
-
-
-  document.getElementById("merchant")
-    .textContent =
-    merchant;
-
-
-  document.getElementById("amount")
-    .textContent =
-    amount;
-
-
-  document.getElementById("currency")
-    .textContent =
-    currency;
-
-
-  document.getElementById("reference")
-    .textContent =
-    reference;
-
-
-  document.getElementById("country")
-    .textContent =
-    country;
-
-
-  document.getElementById("result")
-    .scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
+},350);
 
 }
 
-
-/* REPORT */
-
-function generateReport(){
-
-  const payload =
-    document.getElementById("rawPayload")
-    .textContent;
-
-
-  if(
-    !payload ||
-    payload === "Waiting for scan..."
-  ){
-
-    alert("Scan a QR code first.");
-
-    return;
-
-  }
-
-
-  window.location.href =
-    "report.html?type=qr&data=" +
-    encodeURIComponent(payload);
-
+function escapeHTML(text){
+return String(text).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char]));
 }
 
+function saveHistory(result){
+
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem("inspectCallerHistory")||"[]");
+}catch(e){}
+
+history.unshift({
+url:result.url,
+score:result.score,
+date:new Date().toLocaleString()
+});
+
+history=history.slice(0,10);
+
+try{
+localStorage.setItem(
+"inspectCallerHistory",
+JSON.stringify(history)
+);
+}catch(e){}
+
+renderHistory();
+}
+
+function renderHistory(){
+
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem("inspectCallerHistory")||"[]");
+}catch(e){}
+
+const box=document.getElementById("history");
+
+if(!history.length){
+box.innerHTML='<p class="info">No scans yet.</p>';
+return;
+}
+
+box.innerHTML=history.map(item=>`
+<div class="history-item">
+<strong>${escapeHTML(item.url)}</strong>
+<small>Risk indicators: ${item.score}/100</small>
+<small>${escapeHTML(item.date)}</small>
+</div>
+`).join("");
+}
+
+function copyScannedURL(){
+
+if(!lastURL)return;
+
+navigator.clipboard.writeText(lastURL)
+.then(()=>alert("URL copied successfully!"))
+.catch(()=>alert("Unable to copy URL."));
+}
+
+document.getElementById("urlInput").addEventListener(
+"keydown",event=>{
+if(event.key==="Enter")scanURL();
+}
+);
+
+renderHistory();
 </script>
 
 </body>
