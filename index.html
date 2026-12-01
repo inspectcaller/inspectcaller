@@ -1,1274 +1,1457 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0788ce">
 
-    <title>Inspect Caller | Global Digital Fraud Intelligence</title>
+  <title>INSPECT CALLER | Global Digital Fraud Intelligence & Protection</title>
 
-    <meta name="description"
-          content="Inspect Caller is a global digital fraud intelligence and protection platform designed to help detect, analyze, report and respond to online scams.">
+  <meta name="description" content="INSPECT CALLER is a global digital fraud intelligence and protection platform helping individuals and organizations identify suspicious digital activities.">
 
-    <link rel="stylesheet" href="style.css">
+  <meta name="keywords" content="INSPECT CALLER, Digital Fraud Protection, AI Scam Detection, Cyber Security, Scam Link Scanner, Fraud Intelligence">
+
+  <meta name="author" content="INSPECT CALLER">
+
+  <link rel="canonical" href="https://inspectcaller.github.io/inspectcaller/">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --sky: #8ed8ff;
+      --sky-light: #c9edff;
+      --sky-soft: #aee2ff;
+      --sky-card: #b9e6ff;
+      --blue: #0788ce;
+      --blue-dark: #0568a5;
+      --navy: #082c4c;
+      --navy-light: #10476d;
+      --text: #103b5b;
+      --muted: #326584;
+      --border: #75c6f2;
+      --shadow: 0 10px 30px rgba(5, 76, 120, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--sky-light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading span {
+      color: var(--blue-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 9px;
+      font-weight: bold;
+      transition: .25s;
+      border: 2px solid var(--blue);
+    }
+
+    .primary-btn {
+      background: var(--blue);
+      color: #c9edff;
+    }
+
+    .primary-btn:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: var(--sky);
+      color: var(--navy);
+    }
+
+    .secondary-btn:hover {
+      background: var(--sky-soft);
+      transform: translateY(-2px);
+    }
+
+    /* HEADER */
+
+    .main-header {
+      background: #8ed8ff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0, 75, 120, .08);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: 46px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: var(--sky-light);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      border: 2px solid var(--navy);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      color: var(--blue-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: #00558d;
+    }
+
+    .nav-login {
+      background: var(--blue);
+      color: var(--sky-light) !important;
+      padding: 10px 17px;
+      border-radius: 8px;
+    }
+
+    .nav-register {
+      background: var(--navy);
+      color: var(--sky-light) !important;
+      padding: 10px 17px;
+      border-radius: 8px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--blue);
+      color: var(--sky-light);
+      border: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(135deg, #65c7fb, #a9e4ff, #83d2ff);
+      padding: 95px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      text-align: center;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #4bb7f0;
+      border: 1px solid #0788ce;
+      color: var(--navy);
+      padding: 8px 17px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #0569a7;
+    }
+
+    .hero-description {
+      max-width: 760px;
+      margin: auto;
+      font-size: 17px;
+      color: #174c70;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 32px;
+    }
+
+    .hero-trust {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 35px;
+      color: var(--navy);
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* INTRO */
+
+    .intro-section {
+      background: #aee2ff;
+    }
+
+    .intro-box {
+      background: #91d8ff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .intro-box p {
+      max-width: 850px;
+      margin: auto;
+      color: var(--text);
+    }
+
+    /* FEATURES */
+
+    .features-section {
+      background: #b9e6ff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: #8ed8ff;
+      border: 1px solid var(--border);
+      padding: 26px;
+      border-radius: 17px;
+      transition: .3s;
+      box-shadow: 0 5px 15px rgba(5, 76, 120, .06);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue);
+    }
+
+    .feature-icon {
+      height: 55px;
+      width: 55px;
+      background: var(--blue);
+      color: var(--sky-light);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      border-radius: 14px;
+      margin-bottom: 17px;
+    }
+
+    .feature-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .card-link {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 3px;
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-section {
+      background: #8ed8ff;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .leader-card {
+      background: #b9e6ff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .leader-avatar {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 4px solid #55b9ef;
+      color: var(--sky-light);
+      display: grid;
+      place-items: center;
+      font-size: 37px;
+      font-weight: bold;
+      margin: 0 auto 20px;
+    }
+
+    .leader-card h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    .leader-role {
+      display: inline-block;
+      color: var(--navy);
+      background: #83d2ff;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 900;
+      margin: 10px 0;
+    }
+
+    .leader-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* MISSION AND VISION */
+
+    .mission-section {
+      background: #b9e6ff;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .mission-card {
+      background: #8ed8ff;
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 18px;
+    }
+
+    .mission-card h3 {
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .mission-card p {
+      color: var(--muted);
+    }
+
+    /* WHY US */
+
+    .why-section {
+      background: #8ed8ff;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .why-card {
+      background: #b9e6ff;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .why-card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+      background: #65c7fb;
+      padding: 75px 20px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      color: var(--navy);
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      color: var(--text);
+      max-width: 700px;
+      margin: 0 auto 25px;
+    }
+
+    /* FAQ */
+
+    .faq-section {
+      background: #b9e6ff;
+    }
+
+    .faq-container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: #8ed8ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 13px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 19px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: bold;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 19px 19px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: .2s;
+    }
+
+    /* FOOTER */
+
+    .main-footer {
+      background: #082c4c;
+      color: #9edcff;
+      padding: 65px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      color: #65c7fb;
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .footer-about p {
+      color: #a5dafa;
+      font-size: 14px;
+      max-width: 330px;
+    }
+
+    .footer-column h3 {
+      color: #65c7fb;
+      margin-bottom: 17px;
+      font-size: 17px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #a5dafa;
+      margin-bottom: 10px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .footer-column a:hover {
+      color: #c9edff;
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #245575;
+      padding-top: 20px;
+      text-align: center;
+      color: #86c9ed;
+      font-size: 12px;
+    }
+
+    .footer-bottom a {
+      color: #a5dafa;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px) {
+      .nav-links {
+        gap: 11px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:760px) {
+      .navbar {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #83d2ff;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        border-bottom: 2px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 55px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .feature-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .leadership-grid {
+        gap: 15px;
+      }
+
+      .leader-card {
+        padding: 25px 15px;
+      }
+    }
+
+    @media(max-width:520px) {
+      .brand {
+        font-size: 17px;
+      }
+
+      .brand-logo {
+        height: 40px;
+        width: 40px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons a {
+        width: 100%;
+      }
+
+      .hero-trust {
+        gap: 12px;
+      }
+
+      .intro-box {
+        padding: 25px 18px;
+      }
+
+      .intro-box h2 {
+        font-size: 25px;
+      }
+
+      .feature-grid,
+      .leadership-grid,
+      .mission-grid,
+      .why-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        padding: 23px;
+      }
+
+      .leader-avatar {
+        width: 90px;
+        height: 90px;
+      }
+
+      .cta-section h2 {
+        font-size: 27px;
+      }
+
+      .footer-grid {
+        gap: 25px;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
 
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
+<!-- HEADER -->
 
-<header class="navbar">
+<header class="main-header">
+  <div class="container navbar">
 
-    <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-logo">IC</div>
+      <div>
+        INSPECT CALLER
+        <small>DIGITAL FRAUD INTELLIGENCE</small>
+      </div>
+    </a>
 
-        <a href="index.html" class="brand">
-            <span class="brand-logo">🛡️</span>
-            <span class="brand-name">
-                INSPECT<span>CALLER</span>
-            </span>
-        </a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
 
-        <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
+      <a href="login.html" class="nav-login">Login</a>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="about.html">About</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#mission">Mission</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html" class="nav-register">Register</a>
+    </nav>
 
-            <a href="index.html" class="active">
-                Home
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="scanner.html">
-                URL Scanner
-            </a>
-
-            <a href="phone-checker.html">
-                Phone Checker
-            </a>
-
-            <a href="report.html">
-                Report Scam
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-            <a href="login.html" class="nav-button">
-                Login
-            </a>
-
-        </nav>
-
-    </div>
-
+  </div>
 </header>
 
 
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<main>
+<!-- HERO SECTION -->
 
 <section class="hero">
+  <div class="container">
 
-    <div class="container hero-content">
+    <div class="hero-content">
 
-        <!-- Logo -->
+      <div class="hero-label">
+        GLOBAL DIGITAL FRAUD INTELLIGENCE & PROTECTION
+      </div>
 
-        <div class="hero-logo-box">
+      <h1>
+        Protect Your Digital World.
+        <span>Inspect Before You Trust.</span>
+      </h1>
 
-            <!--
-                Replace logo.png with your actual logo file
-                when you add it to the project.
-            -->
+      <p class="hero-description">
+        INSPECT CALLER is an emerging digital fraud intelligence
+        and protection platform focused on helping individuals,
+        families and organizations identify suspicious digital
+        activities, understand online threats and make safer
+        decisions in an increasingly connected world.
+      </p>
 
-            <div class="hero-logo-placeholder">
-                🛡️
-            </div>
+      <div class="hero-buttons">
+        <a href="register.html" class="primary-btn">
+          Get Started →
+        </a>
 
+        <a href="features.html" class="secondary-btn">
+          Explore Features
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <span>🛡 Digital Safety</span>
+        <span>🤖 AI-Assisted Analysis</span>
+        <span>🌐 Global Vision</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section intro-section">
+  <div class="container">
+
+    <div class="intro-box">
+
+      <h2>Welcome to INSPECT CALLER</h2>
+
+      <p>
+        Digital fraud is a growing challenge for internet users
+        around the world. From phishing links and fake investment
+        offers to impersonation and online marketplace scams,
+        identifying suspicious activities is increasingly important.
+
+        INSPECT CALLER aims to bring digital fraud awareness,
+        reporting and intelligent assessment tools together
+        through one accessible platform.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section features-section" id="features">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>OUR TECHNOLOGY</span>
+      <h2>Digital Protection Features</h2>
+      <p>
+        Explore our collection of digital fraud awareness,
+        inspection and reporting tools.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Fraud Assistant</h3>
+        <p>
+          Get AI-assisted information and guidance about
+          suspicious digital activities and online safety.
+        </p>
+        <a href="ai-chat.html" class="card-link">Explore AI Chat →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Scam Link Scanner</h3>
+        <p>
+          Inspect suspicious website URLs and identify
+          basic warning signs before visiting unfamiliar links.
+        </p>
+        <a href="scanner.html" class="card-link">Scan Links →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Phone Number Checker</h3>
+        <p>
+          Review phone numbers against available information
+          and community-submitted fraud reports.
+        </p>
+        <a href="phone-checker.html" class="card-link">Check Number →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📧</div>
+        <h3>Email Security Checker</h3>
+        <p>
+          Inspect email addresses for basic formatting
+          problems and suspicious patterns.
+        </p>
+        <a href="email-checker.html" class="card-link">Check Email →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📘</div>
+        <h3>Facebook Scanner</h3>
+        <p>
+          Inspect Facebook links and identify suspicious
+          domains that may imitate Facebook.
+        </p>
+        <a href="facebook-scanner.html" class="card-link">Inspect Facebook →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📷</div>
+        <h3>QR Code Scanner</h3>
+        <p>
+          Review QR code destinations and understand
+          potential risks before opening unfamiliar URLs.
+        </p>
+        <a href="qr-scanner.html" class="card-link">Scan QR →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Telegram Scanner</h3>
+        <p>
+          Inspect Telegram links and identify common
+          warning signs associated with suspicious links.
+        </p>
+        <a href="telegram-scanner.html" class="card-link">Inspect Telegram →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>WhatsApp Scanner</h3>
+        <p>
+          Review WhatsApp links and learn how to recognize
+          suspicious messaging activities.
+        </p>
+        <a href="whatsapp-scanner.html" class="card-link">Inspect WhatsApp →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🚨</div>
+        <h3>Fraud Reporting</h3>
+        <p>
+          Submit information about suspected online scams
+          to support fraud awareness and investigation.
+        </p>
+        <a href="report.html" class="card-link">Report Fraud →</a>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+      <a href="features.html" class="primary-btn">
+        View All Features →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LEADERSHIP -->
+
+<section class="section leadership-section" id="leadership">
+  <div class="container">
+
+    <div class="section-heading">
+      <span>OUR LEADERSHIP</span>
+      <h2>Meet Our Leadership</h2>
+      <p>
+        Leadership and vision behind INSPECT CALLER.
+      </p>
+    </div>
+
+    <div class="leadership-grid">
+
+      <article class="leader-card">
+
+        <div class="leader-avatar">SS</div>
+
+        <h3>Sornika Sayoni Trisha</h3>
+
+        <div class="leader-role">
+          CHAIRMAN
         </div>
 
-
-        <div class="hero-badge">
-            ● GLOBAL DIGITAL FRAUD INTELLIGENCE
-        </div>
-
-
-        <h1>
-            Protect Yourself<br>
-            <span>From Digital Scams</span>
-        </h1>
-
-
-        <p class="hero-description">
-
-            Inspect Caller is building a global digital fraud
-            intelligence platform designed to help people detect,
-            analyze, report and respond to scams across online
-            platforms.
-
+        <p>
+          Providing leadership and strategic direction
+          toward the long-term vision and development
+          of INSPECT CALLER.
         </p>
 
+      </article>
 
-        <div class="hero-buttons">
+      <article class="leader-card">
 
-            <a href="scanner.html" class="btn btn-primary">
-                🔎 Scan Website
-            </a>
+        <div class="leader-avatar">MB</div>
 
-            <a href="report.html" class="btn btn-secondary">
-                🚨 Report Scam
-            </a>
+        <h3>Mohammad Sajedur Rahman Biplob</h3>
 
+        <div class="leader-role">
+          FOUNDER & CEO
         </div>
 
-
-        <p class="hero-note">
-            Bangladesh 🇧🇩 • Global Vision • Pre-Launch Startup
+        <p>
+          Founder and Chief Executive Officer focused on
+          developing INSPECT CALLER into a global digital
+          fraud intelligence and protection platform.
         </p>
 
+      </article>
+
     </div>
 
+  </div>
 </section>
 
 
-<!-- =====================================================
-     QUICK STATS
-===================================================== -->
+<!-- MISSION AND VISION -->
 
-<section class="quick-stats">
+<section class="section mission-section" id="mission">
+  <div class="container">
 
-    <div class="container stats-grid">
+    <div class="section-heading">
+      <span>OUR PURPOSE</span>
+      <h2>Mission & Vision</h2>
+      <p>
+        Building a safer and more informed digital environment.
+      </p>
+    </div>
 
-        <div class="stat-card">
+    <div class="mission-grid">
 
-            <strong>24/7</strong>
+      <article class="mission-card">
+        <h3>🎯 Our Mission</h3>
+        <p>
+          Our mission is to help individuals, families,
+          businesses and organizations recognize digital
+          fraud risks through accessible inspection tools,
+          intelligent analysis, fraud awareness and
+          community reporting.
+        </p>
+      </article>
 
-            <span>
-                Digital Protection
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <strong>AI</strong>
-
-            <span>
-                Fraud Intelligence
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <strong>Global</strong>
-
-            <span>
-                Scam Reporting
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <strong>Secure</strong>
-
-            <span>
-                Privacy First
-            </span>
-
-        </div>
+      <article class="mission-card">
+        <h3>🌍 Our Vision</h3>
+        <p>
+          Our vision is to build a globally accessible digital
+          fraud intelligence and protection ecosystem that
+          empowers people to make informed decisions and
+          contributes to a safer digital world.
+        </p>
+      </article>
 
     </div>
 
+  </div>
 </section>
 
 
-<!-- =====================================================
-     ABOUT
-===================================================== -->
+<!-- WHY INSPECT CALLER -->
 
-<section class="section">
+<section class="section why-section">
+  <div class="container">
 
-    <div class="container">
+    <div class="section-heading">
+      <span>WHY INSPECT CALLER</span>
+      <h2>Designed Around Digital Safety</h2>
+      <p>
+        Our platform focuses on accessibility, awareness
+        and practical digital protection.
+      </p>
+    </div>
 
-        <div class="section-heading">
+    <div class="why-grid">
 
-            <div class="section-label">
-                ABOUT THE PLATFORM
-            </div>
+      <article class="why-card">
+        <h3>🛡 Fraud Awareness</h3>
+        <p>
+          Help users understand common digital fraud methods
+          and recognize suspicious activities.
+        </p>
+      </article>
 
-            <h2>
-                Building a safer<br>
-                digital world.
-            </h2>
+      <article class="why-card">
+        <h3>🔍 Multiple Inspection Tools</h3>
+        <p>
+          Access different inspection tools from one
+          centralized digital platform.
+        </p>
+      </article>
 
-            <p>
-                Inspect Caller is a startup vision focused on
-                creating a unified digital fraud intelligence
-                and response ecosystem.
-            </p>
+      <article class="why-card">
+        <h3>🌐 Global Approach</h3>
+        <p>
+          Building a platform with the ambition to serve
+          users across different countries and communities.
+        </p>
+      </article>
 
-        </div>
+      <article class="why-card">
+        <h3>🤖 Intelligent Technology</h3>
+        <p>
+          Exploring AI-assisted analysis to make digital
+          threat information easier to understand.
+        </p>
+      </article>
 
+      <article class="why-card">
+        <h3>🚨 Community Reporting</h3>
+        <p>
+          Encouraging responsible reporting and sharing
+          information about suspected digital fraud.
+        </p>
+      </article>
 
-        <div class="about-box">
-
-            <p>
-
-                Digital fraud is becoming increasingly complex.
-                People encounter phishing links, fake profiles,
-                fraudulent phone numbers, fake marketplaces,
-                investment scams and other online threats every day.
-
-                Inspect Caller aims to bring detection,
-                intelligence, evidence and reporting together
-                in one platform.
-
-            </p>
-
-
-            <a href="about.html" class="btn btn-primary">
-                Learn More →
-            </a>
-
-        </div>
+      <article class="why-card">
+        <h3>🔐 User Awareness</h3>
+        <p>
+          Promoting safer online practices and responsible
+          handling of personal information.
+        </p>
+      </article>
 
     </div>
 
+  </div>
 </section>
 
 
-<!-- =====================================================
-     FEATURES
-===================================================== -->
+<!-- CALL TO ACTION -->
 
-<section class="section" id="features">
+<section class="cta-section">
+  <div class="container">
 
-    <div class="container">
+    <h2>Take Control of Your Digital Safety</h2>
 
-        <div class="section-heading center">
+    <p>
+      Explore digital protection tools, improve your
+      fraud awareness and make more informed decisions online.
+    </p>
 
-            <div class="section-label">
-                CORE FEATURES
-            </div>
+    <a href="register.html" class="primary-btn">
+      Create Your Account →
+    </a>
 
-            <h2>
-                Everything in one<br>
-                security ecosystem.
-            </h2>
+    <a href="features.html" class="secondary-btn">
+      Explore Platform
+    </a>
 
-            <p>
-                The platform is designed around multiple
-                digital fraud detection and reporting tools.
-            </p>
-
-        </div>
-
-
-        <div class="feature-grid">
-
-
-            <!-- CARD 01 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🤖
-                </div>
-
-                <h3>
-                    AI Scam Checker
-                </h3>
-
-                <p>
-                    Analyze suspicious messages, text and
-                    submitted content for potential scam signals.
-                </p>
-
-                <a href="ai-chat.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 02 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🌐
-                </div>
-
-                <h3>
-                    URL Scanner
-                </h3>
-
-                <p>
-                    Check suspicious websites and identify
-                    potential phishing or threat indicators.
-                </p>
-
-                <a href="scanner.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 03 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    📞
-                </div>
-
-                <h3>
-                    Phone Checker
-                </h3>
-
-                <p>
-                    Analyze phone numbers using available
-                    authorized intelligence and community reports.
-                </p>
-
-                <a href="phone-checker.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 04 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    📧
-                </div>
-
-                <h3>
-                    Email Checker
-                </h3>
-
-                <p>
-                    Inspect suspicious email addresses and
-                    identify potential risk indicators.
-                </p>
-
-                <a href="email-checker.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 05 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    📷
-                </div>
-
-                <h3>
-                    QR Scanner
-                </h3>
-
-                <p>
-                    Analyze QR destinations before users
-                    continue to potentially suspicious websites.
-                </p>
-
-                <a href="qr-scanner.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 06 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    🚨
-                </div>
-
-                <h3>
-                    Report a Scam
-                </h3>
-
-                <p>
-                    Submit fraud reports and evidence to help
-                    build a stronger community intelligence network.
-                </p>
-
-                <a href="report.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 07 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    📘
-                </div>
-
-                <h3>
-                    Facebook Intelligence
-                </h3>
-
-                <p>
-                    Designed for authorized public-profile and
-                    fraud-report intelligence integrations.
-                </p>
-
-                <a href="facebook-scanner.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 08 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    ✈️
-                </div>
-
-                <h3>
-                    Telegram Intelligence
-                </h3>
-
-                <p>
-                    Designed for authorized Telegram security
-                    and reporting integrations.
-                </p>
-
-                <a href="telegram-scanner.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-
-            <!-- CARD 09 -->
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-                    💬
-                </div>
-
-                <h3>
-                    WhatsApp Intelligence
-                </h3>
-
-                <p>
-                    Designed for authorized messaging-security
-                    integrations and fraud reporting.
-                </p>
-
-                <a href="whatsapp-scanner.html" class="card-button">
-                    Open →
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
+  </div>
 </section>
 
 
-<!-- =====================================================
-     PLATFORM
-===================================================== -->
+<!-- FAQ -->
 
-<section class="section platform-section">
+<section class="section faq-section" id="faq">
+  <div class="container">
 
-    <div class="container">
+    <div class="section-heading">
+      <span>HELP CENTER</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>
+        Find answers to common questions about INSPECT CALLER.
+      </p>
+    </div>
 
-        <div class="section-heading center">
+    <div class="faq-container">
 
-            <div class="section-label">
-                INSPECT CALLER PLATFORM
-            </div>
-
-            <h2>
-                A unified approach<br>
-                to digital fraud.
-            </h2>
-
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What is INSPECT CALLER?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          INSPECT CALLER is a digital fraud intelligence
+          and protection platform designed to help users
+          identify suspicious digital activities and
+          improve their online safety awareness.
         </div>
+      </div>
 
-
-        <div class="platform-grid">
-
-
-            <div class="platform-card">
-
-                <div class="platform-icon">
-                    🌍
-                </div>
-
-                <h3>
-                    Global Protection
-                </h3>
-
-                <p>
-                    Designed to support a global network
-                    of users and fraud intelligence.
-                </p>
-
-            </div>
-
-
-            <div class="platform-card">
-
-                <div class="platform-icon">
-                    📊
-                </div>
-
-                <h3>
-                    Scam Reports
-                </h3>
-
-                <p>
-                    Community-driven reporting can help
-                    identify emerging fraud patterns.
-                </p>
-
-            </div>
-
-
-            <div class="platform-card">
-
-                <div class="platform-icon">
-                    🧠
-                </div>
-
-                <h3>
-                    AI Analysis
-                </h3>
-
-                <p>
-                    AI-assisted analysis can help users
-                    understand suspicious digital signals.
-                </p>
-
-            </div>
-
-
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How does the Scam Link Scanner work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          The available scanner can inspect submitted URLs
+          for certain warning signs. More advanced threat
+          intelligence checks require external security
+          databases or integrated APIs.
         </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Can I report a suspected scam?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. You can visit the Report Fraud page and
+          submit relevant information through the available
+          reporting system.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Does INSPECT CALLER guarantee fraud detection?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          No. Automated tools can make mistakes and may
+          not detect every threat. Always verify suspicious
+          information independently before taking action.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is INSPECT CALLER available globally?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          INSPECT CALLER has a global vision. Availability
+          and functionality depend on the tools and services
+          currently implemented on the platform.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How can I contact INSPECT CALLER?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Visit our Contact page to find the available
+          communication and support information.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is Premium membership available?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Premium membership is currently not activated.
+          The platform is focused on developing its
+          core digital protection services.
+        </div>
+      </div>
 
     </div>
 
+  </div>
 </section>
 
 
-<!-- =====================================================
-     HOW IT WORKS
-===================================================== -->
+<!-- FOOTER -->
 
-<section class="section">
+<footer class="main-footer">
+  <div class="container">
 
-    <div class="container">
+    <div class="footer-grid">
 
-        <div class="section-heading center">
+      <div class="footer-about">
 
-            <div class="section-label">
-                HOW IT WORKS
-            </div>
-
-            <h2>
-                Detect. Understand. Report.
-            </h2>
-
+        <div class="footer-brand">
+          INSPECT CALLER
         </div>
 
+        <p>
+          Global Digital Fraud Intelligence & Protection.
 
-        <div class="steps-grid">
+          Our mission is to help build a safer digital
+          environment through fraud awareness, intelligent
+          analysis and community reporting.
+        </p>
 
+      </div>
 
-            <div class="step-card">
+      <div class="footer-column">
 
-                <div class="step-number">
-                    01
-                </div>
+        <h3>Quick Links</h3>
 
-                <h3>
-                    Submit
-                </h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="features.html">Our Features</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
 
-                <p>
-                    Submit a suspicious number, URL,
-                    email, message or evidence.
-                </p>
+      </div>
 
-            </div>
+      <div class="footer-column">
 
+        <h3>Protection Tools</h3>
 
-            <div class="step-card">
+        <a href="scanner.html">Scam Link Scanner</a>
+        <a href="phone-checker.html">Phone Checker</a>
+        <a href="email-checker.html">Email Checker</a>
+        <a href="facebook-scanner.html">Facebook Scanner</a>
+        <a href="qr-scanner.html">QR Scanner</a>
+        <a href="telegram-scanner.html">Telegram Scanner</a>
+        <a href="whatsapp-scanner.html">WhatsApp Scanner</a>
+        <a href="ai-chat.html">AI Assistant</a>
+        <a href="report.html">Report Fraud</a>
 
-                <div class="step-number">
-                    02
-                </div>
+      </div>
 
-                <h3>
-                    Analyze
-                </h3>
+      <div class="footer-column">
 
-                <p>
-                    The platform evaluates available
-                    threat and community signals.
-                </p>
+        <h3>Legal & Support</h3>
 
-            </div>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="contact.html">Help & Support</a>
 
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    03
-                </div>
-
-                <h3>
-                    Understand
-                </h3>
-
-                <p>
-                    Users receive a structured risk
-                    result and relevant information.
-                </p>
-
-            </div>
-
-
-            <div class="step-card">
-
-                <div class="step-number">
-                    04
-                </div>
-
-                <h3>
-                    Report
-                </h3>
-
-                <p>
-                    Confirmed or suspicious incidents
-                    can be submitted through the reporting system.
-                </p>
-
-            </div>
-
-        </div>
+      </div>
 
     </div>
 
-</section>
+    <div class="footer-bottom">
 
+      <p>
+        © <span id="currentYear">2026</span>
+        INSPECT CALLER. All Rights Reserved.
+      </p>
 
-<!-- =====================================================
-     STARTUP VISION
-===================================================== -->
+      <p>
+        Global Digital Fraud Intelligence & Protection |
+        Bangladesh
+      </p>
 
-<section class="section vision-section">
-
-    <div class="container">
-
-        <div class="vision-box">
-
-            <div class="section-label">
-                OUR VISION
-            </div>
-
-            <h2>
-                Make the digital world<br>
-                safer for everyone.
-            </h2>
-
-            <p>
-                Our long-term vision is to create a trusted
-                global security layer connecting people,
-                technology, intelligence and responsible
-                fraud-response systems.
-            </p>
-
-            <a href="about.html" class="btn btn-primary">
-                Discover Our Vision →
-            </a>
-
-        </div>
+      <p>
+        <a href="privacy-policy.html">Privacy</a> |
+        <a href="terms.html">Terms</a> |
+        <a href="disclaimer.html">Disclaimer</a>
+      </p>
 
     </div>
 
-</section>
-
-
-<!-- =====================================================
-     READY CTA
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-        <div class="cta-box">
-
-            <div class="section-label">
-                GET STARTED
-            </div>
-
-            <h2>
-                Ready to stay safer online?
-            </h2>
-
-            <p>
-                Explore the platform, check a suspicious
-                website or report a potential scam.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="register.html" class="btn btn-primary">
-                    Create Account
-                </a>
-
-                <a href="report.html" class="btn btn-secondary">
-                    Report Scam
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     LEADERSHIP TEAM
-===================================================== -->
-
-<section class="section team-section">
-
-    <div class="container">
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                LEADERSHIP
-            </div>
-
-            <h2>
-                Leadership Team
-            </h2>
-
-        </div>
-
-
-        <div class="team-grid">
-
-
-            <!-- FOUNDER -->
-
-            <div class="team-card">
-
-                <div class="team-avatar">
-                    👨‍💼
-                </div>
-
-                <h3>
-                    Mohammad Sajedur Rahman Biplob
-                </h3>
-
-                <div class="team-role">
-                    Founder & CEO
-                </div>
-
-                <p>
-                    Leading Inspect Caller's vision to build
-                    a global AI-powered digital fraud intelligence
-                    and protection platform.
-                </p>
-
-                <div class="founder-vision">
-                    “Building technology that helps people
-                    recognize digital threats before they
-                    become victims.”
-                </div>
-
-            </div>
-
-
-            <!-- CO-FOUNDER -->
-
-            <div class="team-card">
-
-                <div class="team-avatar">
-                    👩‍💼
-                </div>
-
-                <h3>
-                    Nila Akter
-                </h3>
-
-                <div class="team-role">
-                    Co-Founder & Team Leader
-                </div>
-
-                <p>
-                    Supporting operations, team coordination,
-                    growth and the development of Inspect Caller's
-                    global vision.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     LATEST UPDATE
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-        <div class="section-heading center">
-
-            <div class="section-label">
-                LATEST UPDATE
-            </div>
-
-            <h2>
-                Latest News & Updates
-            </h2>
-
-        </div>
-
-
-        <div class="news-card">
-
-            <div class="news-icon">
-                🚀
-            </div>
-
-            <div>
-
-                <h3>
-                    Inspect Caller Development
-                </h3>
-
-                <p>
-                    Inspect Caller is currently in its
-                    prototype and pre-launch stage. The platform
-                    is being developed with a focus on AI,
-                    fraud intelligence, reporting and global
-                    digital safety.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     CUSTOMER CARE
-===================================================== -->
-
-<section class="section">
-
-    <div class="container">
-
-        <div class="support-home-box">
-
-            <div>
-
-                <div class="section-label">
-                    CUSTOMER CARE
-                </div>
-
-                <h2>
-                    Need help?
-                </h2>
-
-                <p>
-                    Our Customer Care system is designed to
-                    help users with reports, account issues,
-                    suspicious activity and platform support.
-                </p>
-
-            </div>
-
-            <a href="contact.html" class="btn btn-primary">
-                Contact Support →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-</main>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    <div class="container footer-inner">
-
-        <div>
-
-            <a href="index.html" class="brand">
-                <span class="brand-logo">🛡️</span>
-                <span class="brand-name">
-                    INSPECT<span>CALLER</span>
-                </span>
-            </a>
-
-            <p class="footer-text">
-                Global Digital Fraud Intelligence & Protection
-            </p>
-
-            <p class="footer-text">
-                Founder & CEO:
-                Mohammad Sajedur Rahman Biplob
-            </p>
-
-            <p class="footer-text">
-                Co-Founder & Team Leader:
-                Nila Akter
-            </p>
-
-            <p class="footer-text">
-                🇧🇩 Bangladesh • Global Vision
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="about.html">
-                About
-            </a>
-
-            <a href="features.html">
-                Features
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
-            <a href="privacy-policy.html">
-                Privacy
-            </a>
-
-            <a href="terms.html">
-                Terms
-            </a>
-
-            <a href="cookie-policy.html">
-                Cookies
-            </a>
-
-            <a href="disclaimer.html">
-                Disclaimer
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="container footer-bottom">
-
-        © 2026 Inspect Caller. All rights reserved.
-
-    </div>
-
+  </div>
 </footer>
 
 
-<!-- =====================================================
-     CUSTOMER CARE FLOATING BUTTON
-===================================================== -->
-
-<button
-    class="support-button"
-    id="supportButton"
-    aria-label="Customer Care"
-    onclick="toggleSupport()"
->
-
-    💬
-
-    <span class="support-pulse"></span>
-
-</button>
-
-
-<!-- =====================================================
-     CUSTOMER CARE CHAT
-===================================================== -->
-
-<div
-    class="support-chat"
-    id="supportChat"
->
-
-    <div class="support-header">
-
-        <div class="support-avatar">
-            🛡️
-        </div>
-
-        <div class="support-title">
-
-            <strong>
-                Inspect Caller Support
-            </strong>
-
-            <small>
-                ● Customer Care
-            </small>
-
-        </div>
-
-        <button
-            class="support-close"
-            onclick="toggleSupport()"
-        >
-            ×
-        </button>
-
-    </div>
-
-
-    <div
-        class="support-body"
-        id="supportBody"
-    >
-
-        <div class="support-welcome">
-
-            Hello! 👋<br><br>
-
-            Welcome to Inspect Caller Customer Care.
-            How can we help you today?
-
-        </div>
-
-
-        <div class="support-time">
-            Customer Care • Online
-        </div>
-
-
-        <div class="quick-help">
-
-            <button onclick="quickMessage('I was scammed and need help.')">
-                🚨 I Was Scammed
-            </button>
-
-            <button onclick="quickMessage('I want to check a phone number.')">
-                📞 Check Number
-            </button>
-
-            <button onclick="quickMessage('I want to report a fraud.')">
-                📢 Report Fraud
-            </button>
-
-            <button onclick="quickMessage('I need help with my account.')">
-                👤 Account Help
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="support-footer">
-
-        <div class="support-input">
-
-            <input
-                id="supportInput"
-                type="text"
-                placeholder="Type your message..."
-                onkeydown="supportEnter(event)"
-            >
-
-            <button onclick="sendSupportMessage()">
-                ➤
-            </button>
-
-        </div>
-
-        <div class="support-note">
-            Customer support • Demo mode
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- =====================================================
-     INDEX JAVASCRIPT
-===================================================== -->
+<!-- JAVASCRIPT -->
 
 <script>
 
-function toggleSupport() {
+  // Mobile Navigation
 
-    const chat =
-        document.getElementById("supportChat");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-    chat.classList.toggle("active");
+  menuToggle.addEventListener("click", function() {
 
-}
+    const isOpen = navLinks.classList.toggle("show");
 
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
 
-function quickMessage(message) {
+  });
 
-    const input =
-        document.getElementById("supportInput");
+  // Close Mobile Menu After Clicking Link
 
-    input.value = message;
+  document.querySelectorAll("#navLinks a").forEach(function(link) {
 
-    input.focus();
+    link.addEventListener("click", function() {
 
-}
+      navLinks.classList.remove("show");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
 
+    });
 
-function supportEnter(event) {
+  });
 
-    if (event.key === "Enter") {
+  // FAQ Accordion
 
-        event.preventDefault();
+  document.querySelectorAll(".faq-question").forEach(function(button) {
 
-        sendSupportMessage();
+    button.addEventListener("click", function() {
 
-    }
+      const currentItem = button.parentElement;
+      const isActive = currentItem.classList.contains("active");
 
-}
+      document.querySelectorAll(".faq-item").forEach(function(item) {
 
+        item.classList.remove("active");
+        item.querySelector(".faq-question")
+          .setAttribute("aria-expanded", "false");
 
-function sendSupportMessage() {
+      });
 
-    const input =
-        document.getElementById("supportInput");
+      if (!isActive) {
 
-    const body =
-        document.getElementById("supportBody");
+        currentItem.classList.add("active");
 
-    const message =
-        input.value.trim();
+        button.setAttribute("aria-expanded", "true");
 
+      }
 
-    if (!message) {
-        return;
-    }
+    });
 
+  });
 
-    const userMessage =
-        document.createElement("div");
+  // Automatic Copyright Year
 
-    userMessage.className =
-        "support-user-message";
-
-    userMessage.textContent =
-        message;
-
-    body.appendChild(userMessage);
-
-
-    input.value = "";
-
-
-    const time =
-        document.createElement("div");
-
-    time.className =
-        "support-user-time";
-
-    time.textContent =
-        "You • Now";
-
-    body.appendChild(time);
-
-
-    body.scrollTop =
-        body.scrollHeight;
-
-
-    /*
-       Prototype response.
-
-       Real-time support will later be connected
-       with Firebase / Firestore.
-    */
-
-    setTimeout(() => {
-
-        const response =
-            document.createElement("div");
-
-        response.className =
-            "support-agent-message";
-
-        response.textContent =
-            "Thanks for contacting Inspect Caller. " +
-            "Your message has been received. " +
-            "Customer Care will assist you through the support system.";
-
-        body.appendChild(response);
-
-        body.scrollTop =
-            body.scrollHeight;
-
-    }, 700);
-
-}
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
 
 </script>
 
